@@ -1,5 +1,6 @@
 import type { Preview } from './preview'
-import { frameMeter,printBench } from './notebook'
+import { printBench } from './notebook'
+import { frameMeter } from './frameRate'
 import type { Slot } from './simulation'
 import { lamp } from './optics'
 import { photography } from './photography'
@@ -198,8 +199,15 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   const work=sandbox(primary,second,read,dispatch,request,()=>preset(false),()=>level()==='practice')
   const mouse=setupPointer(()=>request())
   function request(){
-    if(!raf)raf=requestAnimationFrame(draw)
+    if(!raf&&!document.hidden)raf=requestAnimationFrame(draw)
   }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      cancelAnimationFrame(raf)
+      raf=0
+      meter.stop()
+    }else request() // Draw the current state once, resuming any unfinished motion.
+  })
   function hidden(key:Part){
     return !!specimen||mouse.current()==='interact'||mouse.current()==='loupe'||mouse.current()==='force'||mouse.current()==='pan'||read().station!=='repair' || !labels || !visible(read(),key) || read().complete || (macro && !['shutter','detent','lens','helicoid'].includes(key))
   }
@@ -236,6 +244,8 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       if(preview)for(const u of primary.units)for(const mesh of u.meshes)
         primary.tint(mesh,false,u.family==='Taking lens')
       expose()
+      if(preview)meter.painted(prefs.fps,preview.fps)
+      else meter.stop()
       if(preview&&snapshot){snapshot(printBench(canvas));snapshot=undefined}
       return
     }
@@ -427,7 +437,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       renderer.setViewport(0,0,w,h)
     }
     expose()
-    meter(time,prefs.fps,again)
+    meter.painted(prefs.fps)
     if(snapshot){snapshot(printBench(canvas));snapshot=undefined}
     for(const el of hints){
       const key=el.dataset.anchor as Part
@@ -569,7 +579,12 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     cursor.set(e.clientX-bounds.left,e.clientY-bounds.top)
     inside=true
   }
-  canvas.onpointerleave=()=>{inside=false;over='';hover.textContent='';request()}
+  function hoverPart(id:string){
+    // A text label or cursor change alone needs no lighting or shadow pass.
+    if(mouse.current()==='loupe'||(id!==over&&prefs.highlight!=='off'))request()
+    over=id
+  }
+  canvas.onpointerleave=()=>{inside=false;hoverPart('');hover.textContent=''}
   function manipulate(id:string,part:Pick|undefined,mode:PointerMode){
     const s=read()
     const u=library.byId.get(id)
@@ -720,9 +735,9 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       const key=pick(e)
       const conceal=read().station==='repair'&&['technician','master'].includes(level())
       const unit=conceal?undefined:library.byId.get(picked)
-      hover.textContent=unit?unit.id+'  /  '+unit.name:''
-      if(picked!==over||mouse.current()==='loupe')request()
-      over=picked
+      const name=unit?unit.id+'  /  '+unit.name:''
+      if(hover.textContent!==name)hover.textContent=name
+      hoverPart(picked)
       const free=read().station==='sandbox'
       const movable=free&&unit&&!work.flat&&!work.solo
       const hand=key==='lever'?'ew-resize':key==='thread'||key==='speed'||key==='aperture'?'ns-resize':

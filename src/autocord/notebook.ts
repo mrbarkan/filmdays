@@ -1,3 +1,4 @@
+import { metrics } from './frameRate'
 import { release } from './release'
 import './notebook.css'
 import type { CameraState } from './simulation'
@@ -5,39 +6,14 @@ import { stageOf, type Ticket } from './orders'
 import { glyph } from './pointer'
 import { translate } from './language'
 
+// Older notebook exports use null when no active samples were available.
+type FrameInfo=Omit<ReturnType<typeof metrics>,'fps'>&{fps:number|null}
 type Page={
   id:string,at:number,photo:string,note:string,camera:CameraState,ticket:Ticket|null,
-  build?:string,stage:string,language:string,events:unknown[],performance:ReturnType<typeof metrics>,panel:string
+  build?:string,stage:string,language:string,events:unknown[],performance:FrameInfo,panel:string
 }
 const escapeText=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const clock=()=>new Date().toISOString()
-let last=0
-const frames:number[]=[]
-function metrics(){
-  const ms=frames.length?frames.reduce((a,b)=>a+b,0)/frames.length:0
-  return {width:innerWidth,height:innerHeight,pixelRatio:devicePixelRatio,
-    fps:ms?Math.round(1000/ms):null,averageMs:ms?Number(ms.toFixed(1)):null,samples:frames.length}
-}
-// Only count frames in continuous runs. The workbench sleeps when stationary.
-export function frameMeter(){
-  const output=document.getElementById('fps')!
-  let updated=0,continuous=false
-  return (time:number,enabled:boolean,continuing:boolean)=>{
-    const gap=time-last
-    last=time
-    if(gap>0&&(continuous||gap<38)&&gap<500){
-      frames.push(gap)
-      if(frames.length>60)frames.shift()
-    }
-    continuous=continuing
-    output.hidden=!enabled
-    if(enabled&&(time-updated>300||!output.textContent)){
-      updated=time
-      output.textContent=(metrics().fps??'—')+' FPS'
-    }
-  }
-}
-
 // Store photos apart from the small synchronous game saves.
 function archive(){
   const db=new Promise<IDBDatabase>((resolve,reject)=>{

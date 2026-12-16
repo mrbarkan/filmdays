@@ -392,3 +392,64 @@ test('dragging the tester preserves camera framing and the sweep ignores a secon
   await click('meterMode')
   await expect(el('meterDisplay').locator('tbody tr')).toHaveCount(1)
 })
+
+test('idle bench and preview stop drawing, wake on input, finish animations and suspend while hidden',async({page:p})=>{
+  // Count WebGL paints independently of the readout. Multiple passes for
+  // lighting, shadows and the loupe share a single animation timestamp.
+  await p.addInitScript(()=>{
+    const original=WebGL2RenderingContext.prototype.clear
+    let previous:number|null=null
+    WebGL2RenderingContext.prototype.clear=function(mask){
+      const canvas=this.canvas
+      if(canvas instanceof HTMLCanvasElement&&canvas.id==='model'&&document.timeline.currentTime!==previous){
+        previous=Number(document.timeline.currentTime)
+        canvas.dataset.paints=String(Number(canvas.dataset.paints??0)+1)
+      }
+      return original.call(this,mask)
+    }
+  })
+  await p.reload()
+  const click=buttons(p)
+  const model=p.locator('#model')
+  const paints=async()=>Number(await model.getAttribute('data-paints'))
+  await click('settings','set-fps')
+  await expect(p.locator('#previewFPS')).toHaveText('0 FPS')
+  const preview=await paints()
+  expect(preview).toBeGreaterThan(0)
+  await p.waitForTimeout(300)
+  expect(await paints()).toBe(preview)
+  await p.locator('#previewField').press('ArrowRight')
+  await paint(p)
+  expect(await paints()).toBeGreaterThan(preview)
+  await expect(p.locator('#previewFPS')).toHaveText(/[1-9]\d* FPS/)
+  await click('done','sandboxGame','mode-repair','labels')
+  const fps=p.locator('#fps')
+  await expect(fps).toHaveText('0 FPS')
+  const idle=await paints()
+  await p.mouse.move(190,290)
+  await p.mouse.move(810,290,{steps:18})
+  await paint(p)
+  expect(await paints()).toBe(idle)
+  await model.press('ArrowLeft')
+  await paint(p)
+  expect(await paints()).toBeGreaterThan(idle)
+  await click('motion','openTester','meterFire')
+  await expect(fps).toHaveText(/[1-9]\d* FPS/)
+  await expect(model).toHaveAttribute('data-shutter',/moving|open/)
+  await expect(model).toHaveAttribute('data-shutter','closed')
+  await expect(fps).toHaveText('0 FPS')
+  const settled=await paints()
+  // Emulate the visibility transition even when headless tabs stay foregrounded.
+  const visibility=(hidden:boolean)=>p.evaluate(hidden=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:hidden})
+    document.dispatchEvent(new Event('visibilitychange'))
+  },hidden)
+  await visibility(true)
+  await model.press('ArrowRight')
+  await paint(p)
+  expect(await paints()).toBe(settled)
+  await visibility(false)
+  await paint(p)
+  expect(await paints()).toBeGreaterThan(settled)
+  await expect(fps).toHaveText('0 FPS')
+})

@@ -67,11 +67,9 @@ export function cameraPreview(d:HTMLDialogElement,prefs:Preferences,refresh:()=>
   d.querySelector<HTMLButtonElement>('#previewIn')!.onclick=()=>zoom(.15)
   d.querySelector<HTMLButtonElement>('#previewReset')!.onclick=reset
 
-  // Sample a short run when FPS is enabled, then let the renderer sleep.
-  let last=0,samples=0,elapsed=0,warmup=0
   let demo=0
   return {
-    pose,
+    pose,fps,
     showMotion(){demo=performance.now()},
     frame(time:number){
       const duration=clamp((time-demo)/560,0,1)
@@ -83,21 +81,7 @@ export function cameraPreview(d:HTMLDialogElement,prefs:Preferences,refresh:()=>
       }
       const scale=Math.round(pose.zoom*100)+'%'
       if(percent.textContent!==scale)percent.textContent=scale
-      if(fps.hidden&&prefs.fps){warmup=10;last=samples=elapsed=0}
-      fps.hidden=!prefs.fps
-      if(prefs.fps){
-        const gap=time-last
-        if(last&&gap>0&&gap<250){
-          samples++;elapsed+=gap
-          if(samples>=8){
-            fps.textContent=Math.round(1000*samples/elapsed)+' FPS'
-            elapsed=samples=0
-          }
-        }else samples=elapsed=0
-        last=time
-        if(warmup)warmup--
-      }
-      if(start||demo||prefs.fps&&warmup)refresh()
+      if(start||demo)refresh()
       return demo?.19*Math.sin(Math.PI*duration)**2:0
     },
     close(){

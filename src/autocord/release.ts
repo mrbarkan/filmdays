@@ -5,6 +5,9 @@ export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
 
 export const repository='https://github.com/mrbarkan/filmdays'
 export const changelog=[
+  {build:'v0.5.10 · #006',changes:[
+    'The bench and Settings preview show 0 FPS at rest and skip unnecessary redraws.',
+  ]},
   {build:'v0.5.9 · #005',changes:[
     'Measure shutter speed with a virtual light sensor. Compare traces and export the last 20 readings.',
   ]},

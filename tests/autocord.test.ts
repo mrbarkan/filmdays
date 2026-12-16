@@ -1,3 +1,4 @@
+import { frameHistory } from '../src/autocord/frameRate'
 import { measure,lightAt,duration,errorPercent,nominal,effective,validLog } from '../src/autocord/photocell'
 import { fraction,markedValue,projectedTrack,scaleAt,selectorAngle,trackPoint } from '../src/autocord/travel'
 import { settings } from '../src/autocord/handling'
@@ -650,4 +651,17 @@ it('ties optical readings to successful dry cycles independent of the slowed dem
   expect(validLog([...current.readings!,dirty.readings![0]])).toBe(false)
   expect(validLog([{...dirty.readings![0],us:'<script>'}])).toBe(false)
   expect(validLog([{...dirty.readings![0],speed:2000}])).toBe(false)
+})
+
+it('counts only completed frames from the last second and expires a burst without another render',()=>{
+  const log=frameHistory()
+  expect(log.read(0)).toEqual({fps:0,samples:0,averageMs:null})
+  for(let i=0;i<120;i++)log.add(i*10)
+  expect(log.read(1190)).toEqual({fps:100,samples:100,averageMs:10})
+  expect(log.read(1690).fps).toBe(50)
+  expect(log.read(2190)).toEqual({fps:0,samples:0,averageMs:null})
+  log.add(10000)
+  expect(log.read(10000)).toEqual({fps:1,samples:1,averageMs:null})
+  log.clear()
+  expect(log.read(10001).fps).toBe(0)
 })

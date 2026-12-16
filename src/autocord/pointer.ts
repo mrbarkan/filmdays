@@ -38,13 +38,13 @@ export function setupPointer(change:(mode:PointerMode)=>void){
       if(mode){choose(mode);return}
       if(e.key==='Escape'&&chosen!=='select'){choose('select');e.stopImmediatePropagation();return}
     }
-    if(typing||document.querySelector('dialog[open]')){if(!down)set(chosen);return}
+    if(typing||document.querySelector('dialog[open]')){if(!down&&active!==chosen)set(chosen);return}
     const mode=e.altKey?'loupe':e.shiftKey?'pan':e.metaKey||e.ctrlKey?'interact':chosen
     if(mode!==active)set(mode)
   }
   document.addEventListener('keydown',keys,true)
   document.addEventListener('keyup',keys,true)
-  window.addEventListener('blur',()=>set(chosen))
+  window.addEventListener('blur',()=>{if(active!==chosen)set(chosen)})
   choose('select')
   return {current:()=>active,choose}
 }

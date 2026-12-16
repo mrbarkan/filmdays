@@ -128,7 +128,7 @@ ${sandboxShelf}${shelves}
     <kbd>${i+1}</kbd><svg viewBox="-3 -3 54 54" aria-hidden="true"><use href="#tool-${k==='driver'?'release':k}"/></svg>${tools[k]}
   </button>`).join('')}
 </footer>
-<div id="keyline"><button id="saveGame">Save</button><button id="journal">${icon('order')}Notebook</button><button id="instant" title="Add snapshot (F8)" aria-label="Add snapshot" aria-keyshortcuts="F8">+ F8</button><b id="modeName">Select</b><span><kbd>Shift</kbd> Pan</span><span><kbd>⌘ / Ctrl</kbd> Interact</span><span><kbd>Alt</kbd> Loupe</span><span id="hoverName">Autocord</span><output id="fps" hidden></output><output id="magnification">100%</output></div>
+<div id="keyline"><button id="saveGame">Save</button><button id="journal">${icon('order')}Notebook</button><button id="instant" title="Add snapshot (F8)" aria-label="Add snapshot" aria-keyshortcuts="F8">+ F8</button><b id="modeName">Select</b><span><kbd>Shift</kbd> Pan</span><span><kbd>⌘ / Ctrl</kbd> Interact</span><span><kbd>Alt</kbd> Loupe</span><span id="hoverName">Autocord</span><output id="fps" aria-live="off" hidden></output><output id="magnification">100%</output></div>
 <dialog id="report" aria-labelledby="titleReport"><button class="close" aria-label="Close report">${close}</button>
   <div id="reportCode" class="eyebrow"><i></i>AC–01 · Minolta Autocord</div>
   <h2 id="titleReport">Customer report</h2>${letter}
