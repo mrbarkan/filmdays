@@ -10,6 +10,7 @@ import './playtest.css'
 import './settings.css'
 import { notebook } from './notebook'
 import { language } from './language'
+import { meterButton,setupTester } from './tester'
 import { instrumentPanel } from './instruments'
 import { desk } from './desk'
 import { storage,type Preferences } from './saves'
@@ -118,7 +119,7 @@ get('lab').innerHTML=`${rack}${kit}
       <p role="status" id="status"></p>
       <p id="hint"></p>
     </section>
-    <div class="actions"><button id="test">${icon('shutter')}<span>Bench test</span><kbd>T</kbd></button></div>
+    <div class="actions">${meterButton}<button id="test">${icon('shutter')}<span>Bench test</span><kbd>T</kbd></button></div>
   </aside>
 </main>
 ${sandboxShelf}${shelves}
@@ -148,6 +149,7 @@ ${sandboxShelf}${shelves}
   <p>Use E to drag the red speed lever or silver aperture lever. Up gives a slower speed or a wider aperture. Tap a mark to set it. Turn the lock collar and press the center to test the release. Use W to rotate the camera.</p>
   <p>Sandbox has two independent cameras. Switch models above the parts list. Select any component or search by name. Drag with Interact to detach and move it. Click again with Interact to refit. Delete toggles removal, I isolates the selection. Use the exploded view to reach buried parts. Choose a mechanism on the shelf. Show mechanism hides unrelated parts. Move the second slider to test travel. Missing or broken drive parts block travel. Check assembly lists incomplete groups.</p>
   <p>Explore freely. Pick up the camera, open the finder and move Focus to bring the 10 ft chart into view. Click the hood, crank, release collar and button directly, or use Camera controls. Cock and unlock in either order. Try different speeds and listen to the return. The release runs a mechanical check without taking a photograph.</p>
+  <p>Press M in Repair to open the shutter speed tester. Drag the top to move it. Choose a speed and press Test, or cock, unlock and press the camera release. The dashed line shows the target. Positive error means a longer pulse. Log stores the last 20 readings for this camera.</p>
   <p>On a customer job, I opens Instruments. Each button takes one reading. Compare the shutter interval, selector click and lever travel with the reference. The far chart tests focus. The near chart tests vertical framing. Click a part under the loupe to inspect it. Press Q to return to Select.</p>
   <p>Before approval, T checks only shutter return. After approval, Bench test checks an assembled camera. With parts in the tray, Test shutter runs a dry cycle only. Use Macro to watch the exposed leaves in slow motion. Reassemble to sign off. You can start service at any time. Pick a tool from the rack or toolbar and click a part or its label. The tray on the mat works like the small one in the panel. Clear bench hides both 3D organizers. Drag to turn it. Macro centers the lower lens. Reset the view to recover hidden labels.</p>
   <p class="lesson">Driver moves screw sets. Hand lifts assemblies and worn parts. Click an occupied slot with the same tool to refit it. Use Replace in the tray to exchange a damaged part for a fresh one.</p>
@@ -291,6 +293,7 @@ function restore(redo:boolean){
   get('filmStatus').classList.remove('warning')
   render()
   sync({type:'history'})
+  tester.restore()
 }
 button('undo').onclick=()=>restore(false)
 button('redo').onclick=()=>restore(true)
@@ -307,6 +310,7 @@ window.addEventListener('keydown',e=>{
   }
 })
 
+const tester=setupTester(()=>state,dispatch,()=>motion)
 const renderControls=setupControls(dispatch)
 const renderStations=setupStations(()=>state,dispatch,()=>ticket)
 function render(){
@@ -398,6 +402,7 @@ function dispatch(a:Action){
   if(a.type==='transport'&&a.op!=='clear'&&transportBusy)return
   if(transportBusy&&a.type==='handle'&&a.control==='cock'){status.textContent='Winder moving. Let the handle return.';return}
   if(!active||menu.open)return
+  if(tester.enabled&&(a.type==='test'||a.type==='handle'&&a.control==='press'))a={...a,meter:true}
   const before=state
   const previous=ticket
   const clearHint=hintStep>0
@@ -473,6 +478,7 @@ function dispatch(a:Action){
     get('tray-'+a.part)?.animate([{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:200})
   }
   if(result.cue!=='blocked')sync(a)
+  if(a.type!=='rack'&&a.type!=='tune')tester.update(a,result)
   if(a.type==='use' && !result.open && result.cue!=='blocked' && guided){
     const step=ticket?guidance(ticket,state):next(state)
     if(step.test)test.focus({preventScroll:true})
@@ -500,7 +506,7 @@ get('glass').onpointerdown=e=>{
 test.onclick=()=>state.complete&&ticket?menu.sheet():dispatch({type:'test'})
 get('gameMenu').onclick=()=>menu.pause()
 get('orderSheet').onclick=()=>menu.sheet()
-get('openInstruments').onclick=instrumentPanel(()=>({ticket,camera:state}),dispatch)
+get('openInstruments').onclick=instrumentPanel(()=>({ticket,camera:state}),dispatch,tester.open)
 get('getHint').onclick=()=>{
   if(!ticket)return
   ticket=paperwork(ticket,state,{type:'hint'})
@@ -532,6 +538,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();menu.pause();return}
   const tool=toolIds[Number(e.key)-1]
   if(tool)button('choose-'+tool).click()
+  if(e.key.toLowerCase()==='m'&&!(e.target instanceof HTMLSelectElement))button('openTester').click()
   if(e.key.toLowerCase()==='i'&&ticket)button('openInstruments').click()
   if(e.key.toLowerCase()==='t')test.click()
 })
@@ -583,6 +590,7 @@ const menu=desk({
     sync({type:'refresh'})
   },
   load(job,camera){
+    tester.close()
     journal.clear()
     ticket=job
     state=camera

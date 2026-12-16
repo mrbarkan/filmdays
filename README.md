@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.8 · #004. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.9 · #005. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -46,11 +46,12 @@ Start with [New game](docs/previews/sprint4-menu.png). At the [service desk](doc
 
 ### Investigating a customer camera
 
-Try **AC–03 · A second too late** in Technician. Press **T** for a dry shutter cycle, then **I** for [Instruments](docs/previews/sprint5-timer.png). Each instrument button performs a test. The dashed green trace and reference number show the expected result. Orange shows your measurement. Measurements are game values.
+Try **AC–03 · A second too late** in Technician. Press **T** for a dry shutter cycle, then **I** for [Instruments](docs/previews/sprint5-timer.png). On the cycle timer, the dashed green trace shows the expected result and orange shows your measurement. Measurements are game values.
 
 | Test | What to look for |
 | --- | --- |
-| Shutter timer | Compare the interval between the two clicks with the reference. The milliseconds describe the slowed animation. Changing Speed or exposing the shutter changes the interval. |
+| Cycle timer | Compare the interval between the two clicks with the reference. The milliseconds describe the slowed animation. Changing Speed or exposing the shutter changes the interval. |
+| [Speed tester](docs/previews/shutter-tester.png) | Compare the simulated light pulse with the selected speed in microseconds. A sticky shutter leaves a tail on the graph. |
 | Speed dial | Turn the dial one stop. A missing click produces a flat trace. |
 | Travel gauge | Move the lever toward its near stop without forcing it. Compare how far it gets with full travel. |
 | [Far and near targets](docs/previews/sprint5-chart.png) | Check focus and vertical framing separately. Fit the lens and secure the cover first. |
@@ -58,6 +59,15 @@ Try **AC–03 · A second too late** in Technician. Press **T** for a dry shutte
 | [Film transport](docs/previews/sprint5-film.png) | On a walk-in, turn the crank and test the empty, latched back. Each sensor stays blank until checked. Repeat the test after fitting a replacement. |
 
 Healthy findings help rule things out. Your first observations stay in **Work order** and the customer report after service. Each proposed repair needs supporting evidence. You can also discover problems by handling the camera or doing the work before writing the estimate. Before approval, T tests shutter return only. After approval, T checks the whole assembled camera. Apprentice and Technician also get a service checklist at that point. Master keeps it hidden until sign-off.
+
+### Measuring shutter speed
+
+In **Repair**, press **M** or choose **Speed tester**. Drag the instrument by its top edge to keep the camera controls in reach. Leave the chamber empty and the back closed.
+
+1. Use **Slower** or **Faster** to set the camera to 1/125. Press the orange **Test** button, or cock the shutter, unlock it and press the camera release.
+2. Compare the green pulse with the dashed reference. At 1/125 the target is 8,000 µs. A reading of 10,000 µs would mean 1/100, or +25% longer than expected.
+3. Run the same test after cleaning. You can keep the lens and front cover in the tray. Refit the cover to change speeds. The final bench test is separate.
+4. Choose **[Log](docs/previews/shutter-log.png)** to see the latest 20 readings for this camera, newest first. **CSV** downloads them in chronological order. Choose **Trace** to return to the graph. Press **M** to put the tester away.
 
 ### Walk-in repairs
 
@@ -118,6 +128,7 @@ Open the [simulator](http://localhost:5173/autocord/) on a desktop browser with 
 | D, then click | Apply force once. Damage can block movement or a service test. Use Replace or Undo |
 | ⌘ or Ctrl + Z | Undo the last change. Add Shift to redo. A continuous lever drag counts as one change |
 | 1–7 / T | Pick a repair tool / test the shutter or run the approved bench test |
+| M | Open or close the shutter speed tester in Repair |
 | Home on the model | Recenter the view. The button between − and + does the same |
 
 In practice, **Assist** toggles the next step, highlighted tools and component explanations. With Assist off or in Master, dragging the stiff lever far beyond its stop can bend the arm. View navigation and tool changes do not consume undo steps. History spans the stations until you reload, restart a customer job or leave for the main menu.

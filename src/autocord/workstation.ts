@@ -126,6 +126,7 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
   function target(name:string,action:string,title:string,x:number,y:number,w:number,h:number){
     const b=document.createElement('button')
     b.id='physical-'+name
+    b.dataset.organizer=action.startsWith('tray-')?'tray':'rack'
     b.title=title
     b.setAttribute('aria-label',title)
     b.onclick=()=>document.getElementById(action)!.click()

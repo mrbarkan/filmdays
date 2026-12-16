@@ -1,5 +1,6 @@
 import type { Fault } from './orders'
 import { defective, type Intake, type Procedure } from './intake'
+import { capacity,measure,type Pulse } from './photocell'
 import { atRest, finderReading, settings, speedName, type Handling, type Control } from './handling'
 import { assembled, edit, type Component, type Assembly, type Edit } from './workspace'
 import { emptyFilm, operate, type Operation, type Film } from './transport'
@@ -28,6 +29,7 @@ export type CameraState = {
   drill?:readonly Fault[]
   extra?:Intake
   handling:Handling
+  readings?:readonly Pulse[]
   station:Station
   sandboxModel:Model
   other:Assembly
@@ -51,7 +53,7 @@ export type CameraState = {
 }
 export type Model='autocord'|'silent'
 export type Action =
-  | {type:'handle',control:Control,value?:number,drag?:'start'|'continue'}
+  | {type:'handle',control:Control,value?:number,drag?:'start'|'continue',meter?:boolean}
   | {type:'practice',faults:Fault[]}
   | {type:'model',model:Model}
   | {type:'edit',edit:Edit}
@@ -68,7 +70,7 @@ export type Action =
   | {type:'wipe'; spot:number}
   | {type:'tune'; gauge:Gauge; value:number}
   | {type:'chart'; gauge:Gauge}
-  | {type:'test'; shutterOnly?:boolean}
+  | {type:'test'; shutterOnly?:boolean,meter?:boolean}
   | {type:'reset'}
 type Cue = 'selected'|'inspect'|'remove'|'unlock'|'attach'|'lock'|'adjust'|'passed'|'failed'|'blocked'
 export type Result = {state:CameraState; message:string; cue:Cue; open?:'lens'|'alignment'|'diagnosis'}
@@ -159,6 +161,12 @@ function condition(s:CameraState,p:Part):string {
   }
 }
 export function change(s:CameraState,a:Action,catalog:readonly Component[]=[]):Result {
+  function fired(handling:Handling){
+    const attached=(a.type==='handle'||a.type==='test')&&a.meter
+    if(!attached||s.film.open||s.film.roll!=='empty')return {handling}
+    const readings=[...(s.readings??[]),measure(handling,s.clear)].slice(-capacity)
+    return {handling,readings}
+  }
   const ok = (patch:Partial<CameraState>,message:string,cue:Cue='adjust',open?:Result['open']):Result =>
     ({state:{...s,...patch},message,cue,open})
   const block = (message:string):Result => ({state:s,message,cue:'blocked'})
@@ -255,7 +263,7 @@ export function change(s:CameraState,a:Action,catalog:readonly Component[]=[]):R
         if(!h.cocked)return block('Shutter at rest. Wind to cock it.')
         if(s.damage.shutter)return block('Displaced shutter leaf. Replace or undo.')
         const film=f.stroke==='locked'?operate(f,'release').film:f
-        return ok({film,handling:{...h,cocked:false,cycles:h.cycles+1}},
+        return ok({film,...fired({...h,cocked:false,cycles:h.cycles+1})},
           speedName(h.speed)+' · '+(s.clear?'Crisp return.':'Late return. The leaves drag.'),s.clear?'lock':'failed')
       }
     }
@@ -274,16 +282,16 @@ export function change(s:CameraState,a:Action,catalog:readonly Component[]=[]):R
     if(shutterOnly && s.damage.shutter)return block('Displaced shutter leaf. Replace or undo.')
     if(!shutterOnly && Object.keys(s.damage).length)return block('Test blocked. Replace damaged parts or undo.')
     if(s.film.open||s.film.roll!=='empty')return block('Film transport · Remove the roll and close the back, or reset film.')
-    const handling={...s.handling,cocked:false,cycles:s.handling.cycles+1}
+    const cycle=fired({...s.handling,cocked:false,cycles:s.handling.cycles+1})
     if(shutterOnly){
-      return ok({handling},s.clear?'Shutter only · Crisp return.':'Shutter only · Late return. The leaves drag.',s.clear?'lock':'failed')
+      return ok(cycle,s.clear?'Shutter only · Crisp return.':'Shutter only · Late return. The leaves drag.',s.clear?'lock':'failed')
     }
     const failed=Object.entries(checks(s)).filter(([,pass])=>!pass).map(([name])=>name)
     if(failed.length){
       const symptoms=[!s.clear&&'late shutter',!clickRestored(s)&&'silent selector',!s.lubricated&&'stiff focus'].filter(Boolean)
-      return ok({tested:true,handling},'Failed · '+(symptoms.length?symptoms:failed).join(', ')+'.','failed')
+      return ok({tested:true,...cycle},'Failed · '+(symptoms.length?symptoms:failed).join(', ')+'.','failed')
     }
-    return ok({tested:true,handling,complete:true},'Passed · Shutter crisp. Selector clicks again.','passed')
+    return ok({tested:true,...cycle,complete:true},'Passed · Shutter crisp. Selector clicks again.','passed')
   }
   if(a.type==='use' && s.tool==='inspect'){
     const p=a.part

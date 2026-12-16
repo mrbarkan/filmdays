@@ -4,7 +4,7 @@ import { examined, guidance, type Ticket } from './orders'
 import { glyph, modes } from './pointer'
 
 const instruments={
-  shutter:{name:'Shutter timer',action:{type:'test',shutterOnly:true},symbol:'M2 16h5V7h10v9h5'},
+  shutter:{name:'Cycle timer',action:{type:'test',shutterOnly:true},symbol:'M2 16h5V7h10v9h5'},
   selector:{name:'Speed dial',action:{type:'handle',control:'speed'},symbol:'M3 17a10 10 0 0 1 18 0M12 16l5-6M5 14h2M12 8v2'},
   drive:{name:'Travel gauge',action:{type:'rack',position:100},symbol:'M2 7h20v10H2ZM6 7v5m4-5v3m4-3v5m4-5v3'},
   focus:{name:'Far target',action:{type:'chart',gauge:'focus'},symbol:'M3 12h18M6 9v6m12-6v6M12 3v6m0 6v6'},
@@ -44,7 +44,7 @@ function reading(id:Instrument,s:CameraState){
       (offset?'The marks are separated.':'The marks coincide.')}
 }
 
-export function instrumentPanel(read:()=>{ticket:Ticket|null,camera:CameraState},dispatch:(a:Action)=>Result|undefined){
+export function instrumentPanel(read:()=>{ticket:Ticket|null,camera:CameraState},dispatch:(a:Action)=>Result|undefined,openTester:()=>void){
   const panel=document.createElement('dialog')
   panel.id='instruments'
   panel.setAttribute('aria-labelledby','instrumentTitle')
@@ -63,7 +63,8 @@ export function instrumentPanel(read:()=>{ticket:Ticket|null,camera:CameraState}
       </div>
     </div>
     <p id="probeFeedback" role="status"></p>
-    <div class="probeLinks"><button id="useLoupe">${glyph(modes.loupe[2])} Loupe</button>
+    <div class="probeLinks"><button id="meterLink">${glyph('M2 14h5l2-9 4 14 3-10 2 5h4')} Speed tester</button>
+      <button id="useLoupe">${glyph(modes.loupe[2])} Loupe</button>
       <button id="openFilm">${glyph('M3 5h18v14H3zM7 5v14M17 5v14')} Film transport</button>
       <button id="toOrder">Work order →</button></div>`
   document.body.append(panel)
@@ -101,6 +102,7 @@ export function instrumentPanel(read:()=>{ticket:Ticket|null,camera:CameraState}
   function link(id:string,to:string){
     byId(id).onclick=()=>{panel.close();document.getElementById(to)!.click()}
   }
+  byId('meterLink').onclick=()=>{panel.close();openTester()}
   byId('useLoupe').onclick=()=>{
     panel.close()
     document.getElementById('pointer-loupe')!.click()

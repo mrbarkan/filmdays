@@ -1,6 +1,7 @@
 import { release } from './release'
 import { walkInId,walkIn,faults,levels,orders,correct,ready,type Ticket } from './orders'
 import { initial,off,parts,slots,tools,failures,type CameraState } from './simulation'
+import { validLog } from './photocell'
 import { settings } from './handling'
 import type { Assembly } from './workspace'
 
@@ -18,6 +19,7 @@ function assembly(a:Assembly){
 }
 function camera(s:CameraState){
   if(!s||!s.film||!s.handling||!s.damage||!assembly(s.work)||!assembly(s.other))return false
+  if(s.readings!==undefined&&!validLog(s.readings))return false
   if(s.drill!==undefined&&(!list(s.drill,faults)||!s.extra||!['bad','found','new','ok'].includes(s.extra.seal)||!['bad','found','new','ok'].includes(s.extra.winding)||typeof s.extra.mismatch!=='boolean'))return false
   const h=s.handling,f=s.film
   return Object.entries(initial()).every(([k,v])=>typeof s[k as keyof CameraState]===typeof v)&&

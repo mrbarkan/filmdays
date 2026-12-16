@@ -5,6 +5,9 @@ export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
 
 export const repository='https://github.com/mrbarkan/filmdays'
 export const changelog=[
+  {build:'v0.5.9 · #005',changes:[
+    'Measure shutter speed with a virtual light sensor. Compare traces and export the last 20 readings.',
+  ]},
   {build:'v0.5.8 · #004',changes:[
     'Interact keeps the camera still. Drag the levers along their tracks or tap a marked setting.',
   ]},

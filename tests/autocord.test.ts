@@ -1,3 +1,4 @@
+import { measure,lightAt,duration,errorPercent,nominal,effective,validLog } from '../src/autocord/photocell'
 import { fraction,markedValue,projectedTrack,scaleAt,selectorAngle,trackPoint } from '../src/autocord/travel'
 import { settings } from '../src/autocord/handling'
 import { faults, orders, receive, service } from '../src/autocord/orders'
@@ -606,4 +607,47 @@ it('operates the back directly on the repair bench without changing stations',()
   const r=change(s,{type:'transport',op:'back',direct:true})
   expect(r.state.station).toBe('repair')
   expect(r.state.film.open).toBe(true)
+})
+
+it('integrates each simulated centre pulse in microseconds across all marked speeds',()=>{
+  for(const speed of settings.speed)for(const clear of [false,true]){
+    const p=measure({...initial().handling,speed,cycles:2},clear)
+    const step=duration(p)/20000
+    let area=0
+    for(let i=0;i<20000;i++)area+=step*lightAt(p,step*(i+.5))
+    expect(Math.abs(area-p.us)).toBeLessThan(1)
+    expect(lightAt(p,-1)).toBe(0)
+    expect(lightAt(p,duration(p))).toBe(0)
+    if(clear)expect(Math.abs(errorPercent(p))).toBeLessThan(2)
+    else expect(errorPercent(p)).toBeGreaterThan(5)
+  }
+  const h=initial().handling
+  const wide=measure({...h,aperture:3.5},true),small=measure({...h,aperture:22},true)
+  expect(lightAt(small,550)).toBeGreaterThan(lightAt(wide,550))
+  expect(wide.us).toBe(small.us)
+  expect(nominal(125)).toBe(8000)
+  expect(effective({speed:125,aperture:8,cycle:1,us:8000,stall:0})).toBe('1/125')
+})
+
+it('ties optical readings to successful dry cycles independent of the slowed demonstration',()=>{
+  const s=initial()
+  const test={type:'test',shutterOnly:true,meter:true} as const
+  expect(change(s,{type:'test'}).state.readings).toBeUndefined()
+  const dirty=change(s,test).state
+  const bare=change({...s,tray:['lens']},test).state
+  expect(dirty.readings).toEqual(bare.readings)
+  expect(dirty.complete).toBe(false)
+  const clean=change({...dirty,clear:true},test).state
+  expect(clean.readings![1]!.us).toBeLessThan(dirty.readings![0]!.us)
+  for(const state of [{...s,film:{...s.film,open:true}},{...s,film:{...s.film,roll:'loaded' as const}},{...s,damage:{shutter:'SH-001'}}]){
+    expect(change(state,test).state.readings).toBeUndefined()
+  }
+  let current=clean
+  for(let i=0;i<26;i++)current=change(current,test).state
+  expect(current.readings).toHaveLength(20)
+  expect(current.readings![0]!.cycle).toBe(9)
+  expect(validLog(current.readings)).toBe(true)
+  expect(validLog([...current.readings!,dirty.readings![0]])).toBe(false)
+  expect(validLog([{...dirty.readings![0],us:'<script>'}])).toBe(false)
+  expect(validLog([{...dirty.readings![0],speed:2000}])).toBe(false)
 })

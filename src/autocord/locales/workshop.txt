@@ -343,3 +343,32 @@ Drag a control · W to orbit|Arraste um controle · W para girar|Arrastra un con
 End stop. Drag back to a lower setting.|Fim do curso. Arraste de volta para um valor menor.|Fin del recorrido. Arrastra hacia atrás para elegir un valor menor.|端まで来ました。小さい値の方へドラッグしてください。
 Interact keeps the camera still. Drag the levers along their tracks or tap a marked setting.|Ao interagir, a câmera fica parada. Arraste as alavancas pelas guias ou toque em uma marca da escala.|Al interactuar, la cámara queda fija. Arrastra las palancas por sus guías o toca una marca de la escala.|操作モードではカメラが固定されます。溝に沿ってレバーをドラッグするか、目盛りをタップしてください。
 Use E to drag the red speed lever or silver aperture lever. Up gives a slower speed or a wider aperture. Tap a mark to set it. Turn the lock collar and press the center to test the release. Use W to rotate the camera.|Use E para arrastar a alavanca vermelha de velocidade ou a prateada de abertura. Para cima, a velocidade diminui ou a abertura aumenta. Toque na marca desejada. Gire o anel da trava e pressione o centro para testar o disparador. Use W para girar a câmera.|Usa E para arrastrar la palanca roja de velocidad o la plateada de apertura. Hacia arriba, la velocidad disminuye o la apertura aumenta. Toca la marca deseada. Gira el anillo de bloqueo y pulsa el centro para probar el disparador. Usa W para girar la cámara.|Eで赤い速度レバーか銀色の絞りレバーをドラッグします。上に動かすと速度が遅くなるか、絞りが開きます。目盛りをタップしても設定できます。ロックリングを回し、中央を押してレリーズを試します。Wでカメラを回転します。
+Measure shutter speed with a virtual light sensor. Compare traces and export the last 20 readings.|Meça a velocidade do obturador com um sensor de luz virtual. Compare os gráficos e exporte as últimas 20 leituras.|Mide la velocidad del obturador con un sensor de luz virtual. Compara las curvas y exporta las últimas 20 lecturas.|仮想光センサーでシャッター速度を測定します。波形を比較し、直近20件の測定値を書き出せます。
+Speed tester|Medidor|Medidor|速度計
+Shutter speed tester|Medidor de velocidade do obturador|Medidor de velocidad del obturador|シャッター速度計
+Drag to move the tester|Arraste para mover o medidor|Arrastra para mover el medidor|ドラッグして速度計を移動
+Close tester|Fechar medidor|Cerrar medidor|速度計を閉じる
+Leaf · SIM|Lâm. · SIM|Hoja · SIM|羽根 · 模擬
+Last reading|Última med.|Última med.|前回の値
+Sensor ready|Sensor pronto|Sensor listo|測定準備完了
+Press Test or fire the shutter.|Use Teste ou acione o obturador.|Usa Prueba o acciona el obturador.|試験を押すかシャッターを切ります。
+Summary|Resumo|Resumen|測定一覧
+No readings yet.|Nenhuma leitura ainda.|Aún no hay lecturas.|測定値はありません。
+Newer|Novas|Nuevas|新しい
+Older|Antigas|Antig.|古い
+Trace|Gráfico|Curva|波形
+Slower|Lento|Lento|低速
+Faster|Rápido|Rápido|高速
+Log|Lista|Lista|一覧
+Newer readings|Leituras mais recentes|Lecturas más recientes|新しい測定値
+Older readings|Leituras anteriores|Lecturas anteriores|古い測定値
+Show pulse|Mostrar pulso|Mostrar pulso|波形を表示
+Export readings as CSV|Exportar leituras em CSV|Exportar lecturas en CSV|CSV形式で書き出す
+Slower shutter speed|Reduzir a velocidade do obturador|Reducir la velocidad del obturador|シャッターを遅くする
+Faster shutter speed|Aumentar a velocidade do obturador|Aumentar la velocidad del obturador|シャッターを速くする
+Show readings|Mostrar leituras|Mostrar lecturas|測定値を表示
+Test shutter speed|Testar velocidade do obturador|Probar la velocidad del obturador|シャッター速度を測定
+No signal|Sem sinal|Sin señal|信号なし
+Use an empty camera with the back closed.|Use a câmera sem filme e com a tampa traseira fechada.|Usa la cámara sin película y con la tapa trasera cerrada.|フィルムを取り出して裏蓋を閉じてください。
+Press M in Repair to open the shutter speed tester. Drag the top to move it. Choose a speed and press Test, or cock, unlock and press the camera release. The dashed line shows the target. Positive error means a longer pulse. Log stores the last 20 readings for this camera.|Em Reparo, pressione M para abrir o medidor. Arraste pela parte superior para mover. Selecione a velocidade e use Teste ou arme, destrave e aperte o disparador da câmera. A linha tracejada indica a referência. Um desvio positivo indica um pulso mais longo. A lista guarda as últimas 20 leituras desta câmera.|En Reparación, pulsa M para abrir el medidor. Arrástralo por la parte superior. Elige la velocidad y pulsa Prueba o arma, desbloquea y pulsa el disparador de la cámara. La línea discontinua indica la referencia. Un error positivo indica un pulso más largo. La lista guarda las últimas 20 lecturas de esta cámara.|修理画面でMを押すとシャッター速度計が開きます。上部をドラッグして移動できます。速度を選び、試験を押すか、カメラをチャージしてロックを解除し、レリーズを押します。破線が基準で、正の誤差はパルスが長いことを示します。一覧にはこのカメラの直近20件の測定値が保存されます。
+Cycle timer|Tempo do ciclo|Duración del ciclo|動作時間計

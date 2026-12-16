@@ -1,0 +1,117 @@
+/* The instrument sits over the mat. Its screen and keys remain live while
+   the rest of the bench is usable. */
+#service .actions{gap:6px}
+#service .actions button{min-width:0;gap:5px;font-size:13px}
+#service #openTester{color:#bce6eb;border-color:#556a70;background:#2b363b}
+#service #openTester:hover,#service #openTester[aria-pressed=true]{color:#abf6ff;border-color:#81d3e0;background:#204047}
+#openTester kbd{border-color:#9deafa66}
+#instruments .probeLinks{flex-wrap:wrap}
+#instruments .probeLinks button{gap:5px;padding-inline:8px;font-size:13px}
+:root:not(:lang(en)) #service .actions kbd{display:none}
+:root:not(:lang(en)) #service .actions button{font-size:12px}
+#tester{
+  --cyan:#73eafe;--green:#85f6b5;--amber:#ffad62;
+  position:absolute;right:16px;top:calc(50% - 14.3em);z-index:7;
+  font:500 clamp(13px,min(1.095vw,2.03vh),16px)/1.2 var(--mono);
+  width:20.1em;max-width:100%;padding:.16em 1.15em .7em;
+  color:#f2f1e8;user-select:none;isolation:isolate;
+  background:url(../assets/texture.svg),linear-gradient(115deg,#424649 0%,#292d30 45%,#202326);
+  background-blend-mode:overlay,normal;border:2px solid #141618;border-radius:1.02em;
+  box-shadow:inset 1px 2px 2px #b1b3b278,inset 0 -2px 2px #0c0e0f,
+    inset 0 0 0 5px #1214175c,inset 0 0 0 6px #ffffff15,0 4px 0 #151718,
+    0 7px 0 #101214,1px 10px 5px #11141870,8px 18px 24px #090c1159
+}
+#meterGrip,.meterPrint,.meterLine,.meterLegend,.meterResult>div{display:flex;align-items:center;justify-content:space-between}
+#meterGrip{height:3.25em;gap:.55em;cursor:grab;touch-action:none;text-shadow:0 1px #000}
+#meterGrip:active{cursor:grabbing}
+#meterGrip>.icon{width:1.7em;height:1.7em;color:var(--amber);stroke-width:2.1}
+#meterGrip strong{font:700 1.04em 'DM Sans Variable',sans-serif;letter-spacing:.035em}
+#meterGrip strong b{font:500 .92em var(--mono);color:#ced0ce;margin-left:.24em}
+#meterGrip:after{content:"";order:1;width:2.7em;height:10px;border-block:1px solid #141618;box-shadow:0 1px #fff2,inset 0 1px #fff2;background:linear-gradient(transparent 40%,#111 40% 55%,#fff2 55% 70%,transparent 70%)}
+#meterGrip i{order:2;width:.56em;height:.56em;border-radius:50%;background:#9dffc0;box-shadow:0 0 0 2px #121717,0 0 9px #85ffc68a;margin-left:auto}
+#tester.sampling #meterGrip i{background:#ffce79;box-shadow:0 0 7px #ff9420}
+#meterClose{order:3;width:2.1em;height:2.1em;color:#d1d6d6;margin-right:-.5em}
+#meterClose:hover{background:#17191b}
+.meterBezel{padding:.56em;border-radius:.5em;background:linear-gradient(150deg,#0e1012 14%,#202226 60%,#4f5356);box-shadow:0 1px 1px #ffffff45,0 -1px 2px #050608,inset 0 2px 3px #000}
+#meterDisplay{position:relative;border:1px solid #010508;box-shadow:0 0 0 2px #0c1013,inset 0 0 13px #01040c;color:#e6faff;text-shadow:0 0 4px #40bffe6b;height:15.45em;padding:.75em;background:linear-gradient(125deg,#122537,#06131f 35%,#031422);border-radius:3px}
+#meterDisplay:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,#0000000c 2px 3px),linear-gradient(115deg,transparent 70%,#acd4ff08 71%,transparent);pointer-events:none}
+.meterLine,.meterLegend,.meterResult span,#meterDisplay th{font-size:.82em;color:var(--cyan);text-transform:uppercase}
+.meterLine{height:1.6em;white-space:nowrap}
+.meterLine b{color:#d7f4ff;font-size:1.03em;font-weight:500;text-transform:none}
+#meterGraph{width:100%;height:5.8em;border:1px solid #477290;margin:.38em 0;display:block;background:#04101dc9}
+#meterGraph path{vector-effect:non-scaling-stroke}
+.meterReference,.meterSignal{stroke-width:1.7;fill:none;stroke-linejoin:round}
+.meterReference{stroke:var(--cyan);stroke-dasharray:4 3}
+.meterSignal{stroke:var(--green);stroke-width:2.25;filter:drop-shadow(0 0 2px #57e08d66)}
+.meterLight{fill:#76ffac24}
+.meterLegend{font-size:.74em;color:#abe2ef}
+.meterLegend span:first-child:before{content:"";display:inline-block;border-top:2px dashed var(--cyan);width:1.5em;vertical-align:middle;margin-right:.37em}
+.meterLegend span+span{text-transform:none}
+.meterResult,.meterAwait{margin-top:.52em;padding-top:.48em;border-top:1px solid #387193}
+.meterResult strong{font-size:1.67em;letter-spacing:-.06em}
+.meterResult>div+div{margin-top:.2em}
+#meterTime{font-size:1em;font-weight:500}
+#meterError,#meterDisplay td:last-child{color:var(--green)}
+[data-late=true] #meterError,#meterDisplay [data-late=true] td:last-child{color:var(--amber)}
+.meterAwait{text-align:center;display:grid;place-content:center;height:3.9em;gap:.33em;font-size:.92em}
+.meterAwait b{color:var(--green);text-transform:uppercase;font-size:1.1em}
+.meterAwait span{font:500 .98em 'DM Sans Variable',sans-serif;color:#d9eff7}
+.meterLine+.meterAwait{height:11em}
+.meterLine+.meterAwait b{color:var(--amber)}
+#meterDisplay table{width:100%;border-collapse:collapse;margin-top:.42em}
+#meterDisplay :is(th,td){text-align:right;padding:.37em 0;border-bottom:1px solid #2b4b5d}
+#meterDisplay :is(th,td):first-child{text-align:left}
+#meterDisplay td{font-size:.93em;padding-block:.42em}
+#meterDisplay th:nth-child(n+2){text-transform:none}
+#meterDisplay td:nth-child(2){color:#9ed9e6}
+#meterKeys{display:grid;grid-template-columns:repeat(4,1fr);gap:.15em;margin:.79em -.32em .8em}
+#meterKeys button{display:grid;justify-items:center;gap:.57em;min-width:0}
+#meterKeys span{font:500 .78em var(--mono);text-transform:uppercase;color:#e4e5e2;text-shadow:0 1px 1px #07080b}
+#meterKeys i{
+  display:grid;place-items:center;width:2.32em;height:2.32em;border-radius:50%;
+  background:linear-gradient(145deg,#575d60,#33373b 70%);
+  box-shadow:inset 1px 2px 1px #ffffff49,inset -1px -2px 2px #1116,0 2px 0 #191b1d,0 0 0 3px #101113,0 1px 2px 4px #ffffff33,0 4px 4px 3px #0e0e10
+}
+#meterKeys .icon{width:1.25em;height:1.25em;stroke-width:2.15}
+#meterKeys #meterFire i{background:linear-gradient(135deg,#ffb466,#f27c27);color:#311b0a}
+#tester:not([data-summary=true]) #meterFire .icon{display:none}
+#tester:not([data-summary=true]) #meterFire i:before{content:"";width:.8em;height:.8em;background:#4d250d;border-radius:50%;box-shadow:0 1px #fff5}
+#meterKeys button:enabled:hover i{filter:brightness(1.25)}
+#meterKeys button:active i,#tester.sampling:not([data-summary=true]) #meterFire i{transform:translateY(2px);filter:brightness(.87)}
+#meterKeys button:disabled{opacity:.44}
+.meterPrint{height:1.45em;margin-top:1.15em;gap:.38em}
+.meterPrint span{font:700 .72em 'DM Sans Variable',sans-serif;text-transform:uppercase;letter-spacing:.12em;color:#c7c7c4;text-align:center;text-shadow:0 1px #111}
+.meterPrint i{width:.7em;height:.7em;border-radius:50%;background:linear-gradient(45deg,#595f61,#383d41 40%,#060809 41% 56%,#63686b 57%,#121315);box-shadow:0 0 0 2px #151618,0 1px 1px 2px #fff3;flex-shrink:0}
+.meterPrint i:last-child{transform:rotate(101deg)}
+.meterCable{position:absolute;top:calc(100% + 7px);left:27%;width:1.9em;height:1.55em;border-radius:0 0 3px 3px;pointer-events:none;background:linear-gradient(#000b,transparent 35%),linear-gradient(90deg,#141719,#4b5054 22%,#25292c 64%,#101113);box-shadow:3px 5px 5px #0005}
+.meterCable:before,.meterCable:after{content:"";position:absolute;top:100%;background:linear-gradient(90deg,#111416,#555b5e 27%,#232629 65%,#101113)}
+.meterCable:before{left:20%;width:60%;height:1.1em;border-radius:0 0 3px 3px;box-shadow:inset 0 3px #0006,inset 0 -2px #0006}
+.meterCable:after{left:32%;width:36%;height:100vh;top:calc(100% + 1.05em);box-shadow:3px 3px 4px #0004}
+#tester.sampling .meterSweep{animation:meterSweep var(--sweep) linear both}
+@keyframes meterSweep{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@media(max-height:630px),(max-width:1090px){
+  #tester{font-size:12.4px;right:10px}
+  #service .actions button{font-size:12px}
+}
+@media(max-height:510px){
+  #tester{font-size:11px;top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  #tester.sampling .meterSweep{animation:none}
+}
+
+/* Let the pins remain clickable without label leaders ending under the case. */
+#stage:has(#tester:not([hidden])) .tag:not(:hover,:focus-visible) span,
+#stage:has(#tester:not([hidden])) .tag:after{opacity:0;pointer-events:none}
+#stage:has(#tester:not([hidden])) .tag:is(:hover,:focus-visible) span{left:10px;right:auto}
+#stage:has(#tester:not([hidden])) .tag:not(.west):is(:hover,:focus-visible) span{left:auto;right:10px}
+
+@media(min-width:1241px){
+  #stage:has(#tester:not([hidden])) #furniture{clip-path:inset(0 50% 0 0)}
+  #stage:has(#tester:not([hidden])) [data-organizer=tray]{display:none}
+}
+@media(max-width:1240px){
+  #tester{left:66px;right:auto}
+  #stage:has(#tester:not([hidden])) #furniture{clip-path:inset(0 0 0 50%)}
+  #stage:has(#tester:not([hidden])) [data-organizer=rack]{display:none}
+}
