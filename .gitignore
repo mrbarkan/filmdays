@@ -1,0 +1,12 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.DS_Store
+
+# Separate hosting checkout, packaging and local visual reference
+playtest-site/
+playtest-release*.tar.gz
+references/
+.env*
+tests/.share-*

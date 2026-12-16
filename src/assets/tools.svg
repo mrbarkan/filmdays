@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <linearGradient id="steel">
+      <stop stop-color="#665d54"/><stop offset=".25" stop-color="#f3e7ce"/><stop offset=".46" stop-color="#af9f88"/>
+      <stop offset=".85" stop-color="#70675e"/><stop offset="1" stop-color="#e4d3b1"/>
+    </linearGradient>
+    <linearGradient id="handle">
+      <stop stop-color="#913419"/><stop offset=".28" stop-color="#fe914c"/><stop offset=".52" stop-color="#d84b20"/><stop offset="1" stop-color="#72200e"/>
+    </linearGradient>
+    <linearGradient id="loupe" x2=".2" y2="1">
+      <stop stop-color="#445f66"/><stop offset=".7" stop-color="#a1cac0"/><stop offset="1" stop-color="#e9f7ce"/>
+    </linearGradient>
+    <g id="tool-inspect" stroke="#292018" stroke-width="1.7" transform="rotate(-43 24 24)">
+      <rect x="21" y="25" width="6" height="13" fill="url(#steel)"/>
+      <rect x="19" y="32" width="10" height="20" rx="4" fill="url(#drum)"/>
+      <path d="M20 37h8" stroke="#e9bc66" stroke-width="3"/>
+      <circle cx="24" cy="14" r="15" fill="url(#steel)"/>
+      <circle cx="24" cy="14" r="12" fill="url(#loupe)"/>
+      <path d="M16 11q1-6 10-5" stroke="#ffffef" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="tool-release" transform="rotate(43 24 24)" stroke="#31251f" stroke-width="1.7">
+      <path d="M21 15v27l-1 4v5h8v-5l-1-4V15Z" fill="url(#steel)"/>
+      <rect x="19" y="18" width="10" height="11" rx="2" fill="url(#brass)"/>
+      <rect x="16" y="-3" width="16" height="27" rx="6" fill="url(#handle)"/>
+      <path d="M17 16h14v5H17Z" fill="#412e26"/><path d="M20 2v10" stroke="#ffd295" stroke-linecap="round"/>
+    </g>
+    <g id="tool-hand" transform="rotate(-19 24 24)" stroke="#342417" stroke-width="2" stroke-linejoin="round">
+      <path d="m12 36-8-16q-1-7 5-5l5 7V8q2-7 7-2v11V5q2-7 7-1v13V8q4-6 7 0v11-7q5-5 7 1v15l-6 9Z" fill="#e1af73"/>
+      <path d="m19 33-2-9 4-3 14 1v10Z" stroke="#936434" fill="#c68f52" stroke-width="1.5"/>
+      <path d="M12 36h25v9H12Z" fill="url(#drum)"/><path d="M15 40h19" stroke="#fcc873"/>
+      <path d="M16 9v9M23 6v11M30 10v7" stroke="#ffe1a6"/>
+    </g>
+    <g id="tool-adjust" transform="rotate(42 24 24)" stroke="#35281e" stroke-width="1.8">
+      <path d="M21 50 15 11Q13-3 24-3T33 11L27 50 25 43 28 9Q24-1 20 9L23 43Z" fill="url(#steel)"/>
+      <path d="M15 11h18l-1 8H16Z" fill="#4f827b"/>
+      <path d="M19 13h9" stroke="#dae9c2"/>
+    </g>
+  </defs>
+</svg>

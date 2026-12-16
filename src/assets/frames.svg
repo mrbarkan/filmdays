@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="162" height="64" viewBox="0 0 162 64">
+  <defs>
+    <linearGradient id="sky" x2=".15" y2="1">
+      <stop stop-color="#544464"/><stop offset=".53" stop-color="#e78658"/><stop offset="1" stop-color="#ffda87"/>
+    </linearGradient>
+    <pattern id="holes" width="10" height="64" patternUnits="userSpaceOnUse">
+      <rect x="2" y="2" width="6" height="5" rx="1.2" fill="black"/>
+      <rect x="2" y="57" width="6" height="5" rx="1.2" fill="black"/>
+    </pattern>
+    <mask id="cut">
+      <rect width="162" height="64" fill="white"/><rect width="162" height="64" fill="url(#holes)"/>
+    </mask>
+    <g id="land">
+      <rect width="70" height="40" fill="url(#sky)"/>
+      <circle cx="43" cy="20" r="8" fill="#ffe8a2"/>
+      <path d="M0 25 14 14 21 17 33 12 42 18 53 23 70 19V40H0" fill="#764757" opacity=".8"/>
+      <path d="M0 14 12 20 20 20 32 26 46 28 58 24 70 11V40H0" fill="#382e41"/>
+      <path d="M0 26 10 23 26 32 35 34 49 33 70 19V40H0" fill="#1f2227"/>
+    </g>
+  </defs>
+  <rect width="162" height="64" fill="#241b19" mask="url(#cut)"/>
+  <use href="#land" x="7" y="12"/>
+  <use href="#land" transform="translate(155 12) scale(-1 1)"/>
+  <path d="M6 10h66m14 0h68M6 54h66m14 0h68" stroke="#cc7939" stroke-width=".65"/>
+</svg>

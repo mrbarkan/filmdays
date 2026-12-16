@@ -1,0 +1,303 @@
+import {expect,it} from 'vitest'
+import {orders,levels,receive,service,observe,paperwork,guidance,ready,stageOf,total, type Level} from '../src/autocord/orders'
+import {storage,validSave} from '../src/autocord/saves'
+import {spots,type Action} from '../src/autocord/simulation'
+import type {Component} from '../src/autocord/workspace'
+
+const catalog:Component[]=[{id:'FC-001',name:'Focus arm',family:'Focus'},{id:'BD-001',name:'Cover',family:'Body'}]
+function job(level:Level='apprentice',index=0){
+  let {ticket:t,camera:s}=receive(orders[index]!,level)
+  function act(a:Action){
+    const r=service(t,s,a,catalog)
+    t=observe(t,s,a,r)
+    s=r.state
+    return r
+  }
+  function desk(a:Parameters<typeof paperwork>[2]){t=paperwork(t,s,a)}
+  return {act,desk,get t(){return t},get s(){return s}}
+}
+for(const [index,order] of orders.entries())for(const level of Object.keys(levels) as Level[]){
+  it(order.id+' · '+level+' completes from intake through collection',()=>{
+    const g=job(level,index)
+    const act=(a:Action)=>{const r=g.act(a);expect(r.cue,r.message).not.toBe('blocked');return r}
+    expect(stageOf(g.t,g.s)).toBe('Inspection')
+    act({type:'test'})
+    for(const part of ['lens','leather','lever'] as const)act({type:'use',part})
+    act({type:'handle',control:'speed'})
+    act({type:'chart',gauge:'focus'})
+    act({type:'chart',gauge:'parallax'})
+    expect(g.t.observed.slice().sort()).toEqual([...order.faults].sort())
+    expect(stageOf(g.t,g.s)).toBe('Diagnosis')
+    for(const fault of order.faults)g.desk({type:'mark',fault})
+    g.desk({type:'diagnose'})
+    expect(stageOf(g.t,g.s)).toBe('Estimate')
+    expect(total(g.t)).toBe([145,42,65][index])
+    g.desk({type:'approve'})
+    expect(stageOf(g.t,g.s)).toBe('Repair')
+    for(let n=0;n<35&&!g.s.complete;n++){
+      const step=guidance(g.t,g.s)
+      expect(validSave({camera:g.s,ticket:g.t},g.t.id)).toBe(true)
+      if(step.test){expect(stageOf(g.t,g.s)).toBe('Test');act({type:'test'});continue}
+      expect(step.part,step.text).toBeTruthy()
+      act({type:'select',tool:step.tool!})
+      const r=act({type:'use',part:step.part!})
+      if(r.open==='lens')spots.forEach((_,spot)=>act({type:'wipe',spot}))
+      if(r.open==='alignment')for(const gauge of ['focus','parallax'] as const)act({type:'tune',gauge,value:0})
+    }
+    expect(ready(g.s)).toBe(true)
+    expect(stageOf(g.t,g.s)).toBe('Collection')
+    g.desk({type:'return'})
+    expect(g.t.phase).toBe('returned')
+    expect(g.act({type:'reset'}).cue).toBe('blocked')
+    expect(validSave({camera:g.s,ticket:g.t},g.t.id)).toBe(true)
+  })
+}
+
+it('requires inspection, a valid diagnosis and approval even when all repairs precede the estimate',()=>{
+  const g=job('master',1)
+  for(const fault of orders[1]!.faults)g.desk({type:'mark',fault})
+  g.desk({type:'diagnose'})
+  expect(g.t.phase).toBe('inspect')
+  g.act({type:'use',part:'lens'})
+  g.desk({type:'mark',fault:'winding'})
+  g.desk({type:'diagnose'})
+  g.desk({type:'approve'})
+  expect(g.t.phase).toBe('inspect')
+  g.desk({type:'mark',fault:'winding'})
+  g.act({type:'select',tool:'clean'})
+  g.act({type:'use',part:'lens'})
+  spots.forEach((_,spot)=>g.act({type:'wipe',spot}))
+  g.act({type:'select',tool:'adjust'})
+  for(const gauge of ['focus','parallax'] as const)g.act({type:'tune',gauge,value:0})
+  expect(ready(g.s)).toBe(true)
+  expect(g.act({type:'test'}).message).toContain('Shutter only')
+  expect(g.s.complete).toBe(false)
+  g.desk({type:'diagnose'})
+  g.desk({type:'revise'})
+  expect(g.t.phase).toBe('inspect')
+  g.desk({type:'diagnose'})
+  g.desk({type:'approve'})
+  g.desk({type:'return'})
+  expect(g.t.phase).toBe('approved')
+  expect(g.act({type:'test'}).state.complete).toBe(true)
+})
+
+it('changes damage protection and assistance in place, preserving existing faults',()=>{
+  const g=job()
+  const strain:Action={type:'rack',strain:true,position:100}
+  const strip:Action={type:'force',id:'BD-001',failure:'body'}
+  const bend:Action={type:'force',id:'FC-001',failure:'focus'}
+  expect(g.act(strip).cue).toBe('blocked')
+  expect(g.act(strain).state.damage).toEqual({})
+  g.desk({type:'difficulty',level:'technician'})
+  g.desk({type:'hint'})
+  expect(g.t.hints).toBe(1)
+  g.act(strip)
+  expect(g.act(bend).cue).toBe('blocked')
+  expect(g.act(strain).state.damage).toEqual({body:'BD-001'})
+  g.desk({type:'difficulty',level:'master'})
+  expect(g.act(strain).state.damage).toEqual({body:'BD-001',focus:'FC-001'})
+  g.desk({type:'hint'})
+  expect(g.t.hints).toBe(1)
+  g.desk({type:'difficulty',level:'apprentice'})
+  g.act({type:'remedy',failure:'body'})
+  expect(g.s.damage).toEqual({focus:'FC-001'})
+})
+
+it('rejects malformed saves and keeps session data when local storage throws',()=>{
+  const {ticket,camera}=receive(orders[0]!,'technician')
+  expect(validSave({ticket,camera:{...camera,position:999}},ticket.id)).toBe(false)
+  expect(validSave({ticket,camera:{...camera,tray:['board','board']}},ticket.id)).toBe(false)
+  const saves=storage(()=>{throw Error('denied')},false)
+  saves.save(ticket,camera)
+  expect(saves.persistent).toBe(false)
+  expect(saves.current()).toEqual({ticket,camera})
+})
+
+import {walkIn,walkInId,faults,orderOf} from '../src/autocord/orders'
+import {filmAdvice} from '../src/autocord/intake'
+
+it('keeps a deterministic mix of faults and rejects an invalid walk-in save',()=>{
+  const types=new Set<string>(),sizes=new Set<number>()
+  for(let n=1;n<=9999;n++){
+    const o=walkIn(n)
+    sizes.add(new Set(o.faults).size)
+    o.faults.forEach(f=>types.add(f))
+  }
+  expect([...types].sort()).toEqual([...faults].sort())
+  expect([...sizes].sort()).toEqual([2,3,4,5])
+  const save=receive(walkIn(327),'apprentice')
+  expect(orderOf(save.ticket).faults.sort()).toEqual(['mismatch','seal','winding'])
+  expect(validSave(save,walkInId)).toBe(true)
+  expect(validSave({...save,ticket:{...save.ticket,seed:10000}},walkInId)).toBe(false)
+  expect(validSave({...save,camera:{...save.camera,extra:undefined}},walkInId)).toBe(false)
+  expect(service(save.ticket,save.camera,{type:'reset'},catalog).state).toEqual(save.camera)
+})
+
+it('slips under load, keeps the paper stationary and requires rechecking both repairs',()=>{
+  const {ticket,camera}=receive(walkIn(327),'technician')
+  let s=camera
+  function act(a:Action){const r=service(ticket,s,a,catalog);s=r.state;return r.cue}
+  expect(act({type:'handle',control:'cock'})).toBe('failed')
+  expect(s.handling.cocked).toBe(false)
+  act({type:'station',station:'film'})
+  const film=(op:Extract<Action,{type:'transport'}>['op'])=>act({type:'transport',op})
+  expect(act({type:'maintain',op:'probe'})).toBe('failed')
+  expect(act({type:'maintain',op:'seal'})).toBe('blocked')
+  film('back');film('spool');film('load');film('thread')
+  expect(film('crank')).toBe('failed')
+  expect(s.film.marks).toBe(0)
+  expect(act({type:'maintain',op:'winding'})).toBe('blocked')
+  film('clear');film('back')
+  act({type:'maintain',op:'winding'});act({type:'maintain',op:'seal'})
+  film('back')
+  expect(s.extra).toMatchObject({winding:'new',seal:'new'})
+  film('crank');act({type:'maintain',op:'probe'})
+  expect(s.extra).toMatchObject({winding:'ok',seal:'ok'})
+  expect(s.film.turns).toBe(1)
+})
+
+it('can finish varied walk-ins through guidance, including combined faults',()=>{
+  for(let seed=1;seed<=400;seed++){
+    const order=walkIn(seed)
+    let {ticket:t,camera:s}=receive(order,'apprentice')
+    function act(a:Action){
+      const r=service(t,s,a,catalog)
+      if(r.cue==='blocked')throw Error(seed+' '+r.message)
+      t=observe(t,s,a,r)
+      s=r.state
+      if(r.open==='lens')spots.forEach((_,spot)=>act({type:'wipe',spot}))
+      if(r.open==='alignment')for(const gauge of ['focus','parallax'] as const)act({type:'tune',gauge,value:0})
+    }
+    for(let i=0;i<75&&!s.complete;i++){
+      if(s.station==='film'){act(filmAdvice(s,t.phase==='inspect')!.action);continue}
+      const step=guidance(t,s)
+      if(step.test)act({type:'test'})
+      else if(step.instrument==='drive')act({type:'rack',position:100})
+      else if(step.instrument==='selector')act({type:'handle',control:'speed'})
+      else if(step.instrument)act({type:'chart',gauge:step.instrument})
+      else if(step.part){act({type:'select',tool:step.tool!});act({type:'use',part:step.part})}
+      else if(step.text.includes('Film transport'))act({type:'station',station:'film'})
+      else if(t.phase==='inspect'){
+        expect(t.observed.slice().sort(),order.title).toEqual(order.faults.slice().sort())
+        for(const fault of t.observed)t=paperwork(t,s,{type:'mark',fault})
+        t=paperwork(paperwork(t,s,{type:'diagnose'}),s,{type:'approve'})
+      }
+    }
+    expect(paperwork(t,s,{type:'return'}).phase,order.title).toBe('returned')
+    expect(validSave({ticket:t,camera:s},walkInId)).toBe(true)
+  }
+})
+
+for(const level of Object.keys(levels) as Level[]){
+  it(level+' · a correct guess cannot quote a hidden walk-in fault',()=>{
+    const order=walkIn(327)
+    let {ticket:t,camera:s}=receive(order,level)
+    const act=(a:Action)=>{
+      const r=service(t,s,a,catalog)
+      t=observe(t,s,a,r)
+      s=r.state
+      return r
+    }
+    const test=act({type:'test'})
+    expect(test.message).toMatch(/Shutter only.*Crisp/)
+    expect(t.checked).toEqual(['shutter'])
+    expect(t.observed).toEqual([])
+    for(const fault of order.faults)t=paperwork(t,s,{type:'mark',fault})
+    const quote=()=>paperwork(t,s,{type:'diagnose'}).phase
+    expect(quote()).toBe('inspect')
+    act({type:'station',station:'film'})
+    act({type:'transport',op:'crank'})
+    act({type:'maintain',op:'probe'})
+    expect(quote()).toBe('inspect')
+    act({type:'station',station:'repair'})
+    expect(act({type:'use',part:'left'}).cue).toBe('blocked')
+    expect(quote()).toBe('inspect')
+    act({type:'select',tool:'hand'})
+    act({type:'use',part:'leather'})
+    act({type:'select',tool:'inspect'})
+    act({type:'use',part:'left'})
+    expect(quote()).toBe('estimate')
+  })
+}
+
+it('separates chart axes, keeps negative findings and rejects blocked measurements',()=>{
+  const g=job('master',1)
+  g.act({type:'use',part:'lever'})
+  g.act({type:'test'})
+  expect(g.t.checked).toEqual(['drive','shutter'])
+  expect(g.t.observed).toEqual([])
+  g.act({type:'chart',gauge:'focus'})
+  expect(g.t.observed).toEqual(['focus'])
+  g.act({type:'select',tool:'hand'})
+  g.act({type:'use',part:'leather'})
+  g.act({type:'select',tool:'driver'})
+  g.act({type:'use',part:'left'})
+  expect(g.act({type:'chart',gauge:'parallax'}).cue).toBe('blocked')
+  expect(g.t.observed).toEqual(['focus'])
+  g.act({type:'use',part:'left'})
+  g.act({type:'chart',gauge:'parallax'})
+  expect(g.t.observed).toEqual(['focus','parallax'])
+  expect(validSave({ticket:{...g.t,checked:['drive']},camera:g.s},g.t.id)).toBe(false)
+  expect(validSave({ticket:{...g.t,checked:undefined},camera:g.s},g.t.id)).toBe(true)
+})
+
+function localFiles(){
+  const data=new Map<string,string>()
+  let fail=''
+  const access=()=>({
+    getItem:(key:string)=>data.get(key)??null,
+    setItem:(key:string,value:string)=>{
+      if(key===fail)throw new Error('full')
+      data.set(key,value)
+    },
+    removeItem:(key:string)=>data.delete(key),
+  } as unknown as Storage)
+  return {access,data,stop:(id:string)=>{fail='fd.workshop.v1.'+id}}
+}
+
+it('adopts old browser slots and keeps a recovery snapshot once per release',()=>{
+  const {data,access}=localFiles(),g=job()
+  data.set('fd.workshop.v1.'+g.t.id,JSON.stringify({ticket:g.t,camera:g.s}))
+  const first=storage(access,false,'one')
+  expect(first.previous()?.build).toBe('legacy')
+  expect(first.current()?.ticket).toEqual(g.t)
+  first.save({...g.t,seconds:21},g.s)
+  first.save(null,{...g.s,position:19})
+  const second=storage(access,false,'two')
+  expect(second.sandbox.position).toBe(19)
+  expect(second.current()?.ticket.seconds).toBe(21)
+  expect(second.previous()?.build).toBe('one')
+  second.save({...g.t,seconds:36},g.s)
+  const reopened=storage(access,false,'two')
+  expect(reopened.previous()?.jobs[0]?.ticket.seconds).toBe(21)
+  expect(reopened.restore(JSON.stringify(reopened.previous()))).toBe(true)
+  expect(reopened.current()?.ticket.seconds).toBe(21)
+  expect(reopened.previous()?.jobs[0]?.ticket.seconds).toBe(36)
+})
+
+it('validates every imported slot, rolls failed writes back and keeps unrelated jobs',()=>{
+  const {data,access,stop}=localFiles(),dest=storage(access,false),src=storage(localFiles().access,false)
+  const a=job(),b=job('master',1),c=job('technician',2)
+  dest.save(a.t,a.s)
+  dest.save(c.t,c.s)
+  src.save({...a.t,seconds:70},a.s)
+  src.save(b.t,b.s)
+  const before=new Map(data),file=src.backup(),raw=JSON.stringify(file)
+  for(const bad of ['{',{...file,schema:2},{...file,recent:'wrong'},{...file,jobs:[file.jobs[0],file.jobs[0]]},
+    {...file,jobs:[file.jobs[0],{ticket:b.t,camera:{...b.s,tray:['lens']}}]}]){
+    expect(dest.restore(JSON.stringify(bad))).toBe(false)
+  }
+  stop(b.t.id)
+  expect(dest.restore(raw)).toBe(false)
+  expect(data).toEqual(before)
+  expect(dest.current()?.ticket.id).toBe(c.t.id)
+  expect(dest.jobs.get(a.t.id)?.ticket.seconds).toBe(0)
+  stop('')
+  expect(dest.restore(raw)).toBe(true)
+  const loaded=storage(access,false)
+  expect(loaded.jobs.size).toBe(3)
+  expect(loaded.jobs.get(a.t.id)?.ticket.seconds).toBe(70)
+  expect(loaded.current()?.ticket.id).toBe(b.t.id)
+  expect(loaded.jobs.get(c.t.id)?.ticket).toEqual(c.t)
+})

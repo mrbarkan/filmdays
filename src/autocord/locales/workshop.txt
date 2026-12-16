@@ -1,0 +1,340 @@
+New game|Novo jogo|Nueva partida|ニューゲーム
+Continue|Continuar|Continuar|続きから
+No open job|Nenhum serviço em andamento|Sin trabajos pendientes|作業中の依頼なし
+Sandbox|Modo livre|Modo libre|自由モード
+Settings|Configurações|Ajustes|設定
+Local saves|Progresso salvo no dispositivo|Guardado local|ローカル保存
+Storage unavailable|Sem armazenamento|Almacenamiento no disponible|保存できません
+Session only|Só nesta sessão|Solo esta sesión|このセッションのみ
+Language|Idioma|Idioma|言語
+Part highlight|Realce de peças|Resaltado de piezas|部品の強調表示
+None|Nenhum|Ninguno|なし
+Ice blue|Azul-gelo|Azul hielo|アイスブルー
+Classic amber|Âmbar clássico|Ámbar clásico|アンバー
+Mechanical sound|Sons mecânicos|Sonidos mecánicos|機械音
+Motion|Animações|Animaciones|アニメーション
+Frame rate|Mostrar FPS|Mostrar FPS|FPS 表示
+Tool rack and parts tray|Ferramentas e bandeja|Herramientas y bandeja|工具台と部品トレイ
+Lighting & controls|Luz e controles|Luz y controles|照明と操作
+Lamp brightness|Intensidade da luz|Intensidad de luz|明るさ
+Lamp position|Posição da luz|Posición de la luz|照明の角度
+Cool to warm|Fria a quente|Fría a cálida|寒色から暖色
+Rotation sensitivity|Sensibilidade da rotação|Sensibilidad de giro|回転感度
+Zoom sensitivity|Sensibilidade do zoom|Sensibilidad del zoom|ズーム感度
+Reset lighting|Restaurar luz|Restablecer luz|照明をリセット
+Done|Pronto|Listo|完了
+Service desk|Atendimento|Recepción|受付
+Work orders|Ordens de serviço|Órdenes de trabajo|修理依頼一覧
+Work order|Ordem de serviço|Orden de trabajo|修理伝票
+Incoming|Recebida|Recibida|新着
+Random repair|Reparo aleatório|Reparación aleatoria|ランダム修理
+The silent click|O clique perdido|El clic perdido|消えたクリック音
+Out of register|Fora de foco|Desenfoque|ピントのずれ
+A second too late|Um segundo de atraso|Un segundo tarde|一秒の遅れ
+Walk-in|Balcão|Sin cita|持ち込み
+Case|Caso|Caso|案件
+Shuffle|Sortear|Al azar|ランダム
+Preview|Prévia|Vista previa|プレビュー
+Receiving this camera replaces the previous walk-in receipt.|Receber esta câmera substitui o recibo anterior do balcão.|Al recibir esta cámara se sustituye el recibo anterior sin cita.|このカメラを受け付けると、前回の持ち込み修理の受領書が上書きされます。
+Apprentice|Aprendiz|Aprendiz|見習い
+Technician|Técnico|Técnico|技術者
+Master|Mestre|Maestro|職人
+Step-by-step guidance, named parts and suggested tools. Damage is prevented.|Guia passo a passo, nomes das peças e sugestões de ferramentas. Sem danos.|Guía paso a paso, nombres de piezas y herramientas sugeridas. Sin daños.|手順と部品名、おすすめの工具を表示。破損を防ぎます。
+Inspect to identify parts. Ask for hints when stuck. One damaged component at a time.|Inspecione para identificar peças. Peça dicas se precisar. Uma peça danificada por vez.|Inspecciona para identificar piezas. Pide pistas si lo necesitas. Una pieza dañada a la vez.|調べて部品を特定。困った時はヒントを表示。破損は一度に一か所まで。
+Work from the service notes and numbered points. All damage and overtravel are active.|Use as anotações e os pontos numerados. Forçar o curso pode causar danos em várias peças.|Usa las notas y los puntos numerados. Forzar el recorrido puede dañar varias piezas.|記録と番号だけが頼りです。無理な操作で複数の部品が破損します。
+Main menu|Menu principal|Menú principal|メインメニュー
+Receive camera|Receber câmera|Recibir cámara|受け付ける
+Resume order|Retomar serviço|Retomar trabajo|作業再開
+View receipt|Ver recibo|Ver recibo|受領書を見る
+Start over|Recomeçar|Volver a empezar|最初から
+Restart order|Reiniciar serviço|Reiniciar trabajo|依頼をやり直す
+This replaces the saved work for|Isso substitui o serviço salvo de|Esto reemplaza el trabajo guardado de|次の依頼の保存内容を上書きします
+Other orders stay intact.|As demais ordens não mudam.|Las demás órdenes se conservan.|他の依頼には影響しません。
+Changes apply immediately. Current repairs and damage are kept.|As mudanças são imediatas. Reparos e danos são mantidos.|Cambios inmediatos. Se conservan los arreglos y daños.|すぐに反映されます。修理と破損の状態はそのままです。
+Difficulty|Dificuldade|Dificultad|難易度
+Resume|Retomar|Reanudar|再開
+Progress saved on this browser.|Progresso salvo neste navegador.|Progreso guardado en este navegador.|このブラウザに進捗を保存しました。
+Progress lasts for this session.|O progresso dura só nesta sessão.|El progreso solo dura esta sesión.|進捗はこのセッションのみ有効です。
+Practice|Treino|Práctica|練習
+Back to bench|Voltar à bancada|Volver al banco|作業台に戻る
+Received|Recebida|Recibida|受付
+Inspect|Inspecionar|Inspeccionar|点検
+Diagnose|Diagnosticar|Diagnosticar|診断
+Estimate|Orçamento|Presupuesto|見積もり
+Repair|Reparo|Reparación|修理
+Test|Teste|Prueba|試験
+Return|Devolver|Devolver|返却
+Returned|Devolvida|Devuelta|返却済み
+Collection|Retirada|Entrega|引き渡し
+Diagnosis|Diagnóstico|Diagnóstico|診断
+Inspection|Inspeção|Inspección|点検
+Intake findings|Inspeção inicial|Inspección inicial|受付時の所見
+Inspect the parts or run a bench test to collect evidence.|Inspecione peças ou faça um teste de bancada para coletar pistas.|Inspecciona piezas o realiza una prueba de banco para reunir indicios.|部品を調べるか試験して、手がかりを集めましょう。
+Record diagnosis|Registrar diagnóstico|Registrar diagnóstico|診断を記録
+Observed|Identificado|Detectado|確認済み
+Ready for collection|Pronta para retirada|Lista para entregar|引き渡し可能
+Service estimate|Orçamento de serviço|Presupuesto de reparación|修理見積書
+Approved estimate|Orçamento aprovado|Presupuesto aprobado|承認済み見積書
+Total|Total|Total|合計
+credits|créditos|créditos|クレジット
+approved|aprovou|aprobó|承認済み
+Present this estimate to the customer for approval.|Apresente o orçamento para aprovação.|Presenta el presupuesto para su aprobación.|見積もりを提示し、承認をもらいましょう。
+All checks passed. The camera is assembled and the film chamber is empty.|Tudo certo. A câmera está montada e sem filme.|Todo correcto. La cámara está montada y sin película.|全項目合格。カメラは組み立て済みで、フィルムは入っていません。
+The customer approved the work. Run the final bench test when everything is fitted.|Serviço aprovado. Faça o teste final após a montagem.|Trabajo aprobado. Haz la prueba final tras el montaje.|修理が承認されました。組み立てたら最終試験を行いましょう。
+Return to customer|Entregar ao cliente|Entregar al cliente|お客様に返す
+Prepare estimate|Fazer orçamento|Preparar presupuesto|見積書を作る
+Request approval|Pedir aprovação|Pedir aprobación|承認を求める
+Continue service|Continuar serviço|Continuar trabajo|修理を続ける
+Revise|Revisar|Revisar|修正
+Camera collected|Câmera entregue|Cámara entregada|引き渡し完了
+Bench time|Tempo|Tiempo|作業時間
+Actions|Ações|Acciones|操作回数
+Hints|Dicas|Pistas|ヒント
+checks passed|testes aprovados|pruebas superadas|項目合格
+of|de|de|/
+Replay|Jogar de novo|Repetir|再挑戦
+Next walk-in|Próximo cliente|Siguiente cliente|次の持ち込み
+This was Dad’s camera. The dial stopped clicking, and at slow settings I hear the second sound much too late. There’s a mist on the bottom lens. The focus lever sticks and I keep cutting off the top of our shop sign. Please check the covering too. Keep Dad’s little marks on the body.|Era a câmera do meu pai. O seletor parou de clicar e, em velocidades baixas, o segundo som demora demais. A lente de baixo está embaçada. A alavanca de foco emperra e sempre corto o topo da placa da loja. Confira o revestimento também. Preserve as marquinhas do meu pai no corpo.|Era la cámara de papá. El dial ya no hace clic y, a velocidades lentas, el segundo sonido tarda demasiado. La lente inferior está empañada. La palanca de enfoque se atasca y siempre corto la parte superior del letrero de la tienda. Revisa el revestimiento y conserva las marcas de papá en el cuerpo.|父のカメラです。ダイヤルのクリック音が消え、低速では二度目の音がずいぶん遅れます。下のレンズが曇り、ピントレバーも引っかかります。店の看板の上がいつも切れてしまうんです。貼り革も見てください。父が付けた小さな傷は残してほしいです。
+There’s that little click again. And you kept the marks by the handle. Dad always held it there.|Voltou aquele clique! E as marquinhas perto da manivela ainda estão lá. Era onde o pai segurava.|¡Ha vuelto ese clic! Y siguen las marcas junto a la manivela. Papá siempre la sujetaba por ahí.|あの小さな音が戻りましたね。ハンドルの横の傷も残してくれて。父はいつもそこを握っていたんです。
+I use this one for close portraits. The lower glass looks cloudy and my near framing is off. I can turn the lever smoothly, but I wonder if I can trust the distances.|Uso esta câmera para retratos de perto. A lente de baixo parece embaçada e o enquadramento sai errado. A alavanca desliza bem, mas será que dá para confiar nas distâncias?|La uso para retratos de cerca. El cristal inferior parece turbio y el encuadre de cerca sale mal. La palanca se mueve bien, pero dudo de las distancias.|近くで人物を撮るのに使っています。下のレンズが曇っていて、近距離で構図がずれます。レバーは滑らかですが、距離の目盛りは信用できますか。
+The distance marks make sense again. I can finally line up the edge of that chart.|As distâncias voltaram a bater. Agora consigo alinhar a borda do alvo.|Las distancias vuelven a cuadrar. Por fin puedo alinear el borde de la carta.|距離の目盛りが合うようになりました。やっとチャートの端を合わせられます。
+After a winter in the cupboard, the shutter sounds slow coming back. The settings still click. Please check for anything else that has stiffened up.|Depois de um inverno no armário, o obturador parece demorar para fechar. Os ajustes ainda fazem clique. Veja se mais alguma coisa endureceu.|Tras pasar el invierno en el armario, el obturador suena lento al cerrar. Los ajustes aún hacen clic. Revisa si algo más se ha endurecido.|冬の間しまっていたら、シャッターの戻る音が遅くなりました。設定のクリック音はします。他に動きが渋い所がないか調べてください。
+That return sounds so much quicker. I hadn’t noticed how stiff the lever had become.|Agora fecha bem mais rápido. Nem tinha percebido como a alavanca estava dura.|Ahora cierra mucho más rápido. No me había dado cuenta de lo dura que estaba la palanca.|戻りがずっと速くなりましたね。レバーもこんなに重くなっていたとは。
+Even in bright light my prints look washed out. I’m losing detail in the shadows.|Mesmo com muita luz, as cópias saem desbotadas. Perco detalhes nas sombras.|Incluso con buena luz, las copias salen desvaídas. Pierdo detalle en las sombras.|明るい場所でもプリントが白っぽく、暗部の細部が見えません。
+I hear a long pause between the shutter clicks.|Ouço uma pausa longa entre os cliques do obturador.|Oigo una pausa larga entre los clics del obturador.|シャッターの二つの音の間が長いです。
+The dial turns without any stops I can feel.|O seletor gira sem encaixar nas posições.|El dial gira sin que se noten las posiciones.|ダイヤルを回しても手応えがありません。
+The covering has begun to split around the front.|O revestimento começou a rachar na frente.|El revestimiento delantero empieza a agrietarse.|前の貼り革が割れてきました。
+The lever catches halfway across the scale.|A alavanca trava no meio da escala.|La palanca se atasca a mitad de la escala.|レバーが目盛りの途中で引っかかります。
+When I line up a portrait, the wall behind my subject sometimes ends up sharper.|Às vezes, nos retratos, a parede atrás da pessoa sai mais nítida.|A veces, en los retratos, la pared del fondo sale más nítida que la persona.|人物より後ろの壁の方がくっきり写ることがあります。
+The near chart never lines up the way I expect.|O alvo de perto nunca fica alinhado como espero.|La carta cercana nunca se alinea como espero.|近くのチャートが思った位置に合いません。
+Sometimes the handle moves and nothing else does.|Às vezes a manivela gira em falso.|A veces la manivela gira en vacío.|時々ハンドルだけが空回りします。
+A pale streak keeps appearing on the same edge of the roll.|Sempre aparece uma faixa clara na mesma borda do filme.|Siempre aparece una franja clara en el mismo borde del rollo.|いつもフィルムの同じ端に白い筋が出ます。
+The last owner said they opened the front with whatever spare hardware they had.|O antigo dono disse que abriu a frente e usou as peças que tinha à mão.|El dueño anterior dijo que abrió el frontal y usó las piezas que tenía a mano.|前の持ち主は前面を開けて、手元にあった部品で留めたそうです。
+Someone already worked on the front. Could you check what they did?|Já mexeram na frente. Pode conferir o que fizeram?|Ya tocaron el frontal. ¿Puedes revisar qué hicieron?|前面に修理歴があります。そこも見てもらえますか。
+Please check the rest while it’s on the bench.|Aproveite para conferir o resto.|Aprovecha para revisar el resto.|ついでに他の所も見てください。
+Thanks for checking the whole camera. I’d have missed that extra problem.|Valeu por verificar a câmera inteira. Eu não teria notado esse outro problema.|Gracias por revisar toda la cámara. No habría visto ese otro problema.|全体を見てくれてありがとう。もう一つの不具合には気付きませんでした。
+Notebook|Caderno|Cuaderno|ノート
+Previous page|Página anterior|Página anterior|前のページ
+Next page|Próxima página|Página siguiente|次のページ
+Export notebook|Exportar caderno|Exportar cuaderno|ノートを書き出す
+Add snapshot|Adicionar foto|Añadir foto|写真を追加
+Close notebook|Fechar caderno|Cerrar cuaderno|ノートを閉じる
+Workbench snapshot|Foto da bancada|Foto del banco|作業台の写真
+Session details|Dados da sessão|Datos de sesión|セッション詳細
+Bench notes|Anotações|Notas del banco|作業メモ
+What did you notice?|O que você percebeu?|¿Qué has notado?|気付いたことは？
+Saving…|Salvando…|Guardando…|保存中…
+Export to keep|Exporte para guardar|Exporta para conservar|書き出して保存
+Saved locally|Salvo aqui|Guardado aquí|保存済み
+Saved on this browser.|Salvo neste navegador.|Guardado en este navegador.|このブラウザに保存しました。
+Keep this tab open.|Mantenha esta aba aberta.|Mantén esta pestaña abierta.|このタブを開いたままにしてください。
+Save|Salvar|Guardar|保存
+Close|Fechar|Cerrar|閉じる
+Cancel|Cancelar|Cancelar|キャンセル
+Restart|Reiniciar|Reiniciar|やり直す
+Reset|Reiniciar|Reiniciar|リセット
+Restart the repair?|Reiniciar o reparo?|¿Reiniciar la reparación?|修理をやり直しますか？
+This restarts the current order, including its inspection and estimate. This cannot be undone.|Reinicia a ordem atual, incluindo a inspeção e o orçamento. Não dá para desfazer.|Reinicia la orden actual, incluida la inspección y el presupuesto. No se puede deshacer.|点検と見積もりを含む依頼全体をやり直します。元には戻せません。
+This resets the practice case, film and both sandbox cameras. You can undo it.|Reinicia o treino, o filme e as duas câmeras do modo livre. Você pode desfazer.|Reinicia la práctica, la película y las dos cámaras del modo libre. Puedes deshacerlo.|練習、フィルム、自由モードの両機種をリセットします。取り消し可能です。
+Workshop menu|Menu da oficina|Menú del taller|工房メニュー
+Workbench views|Vistas da bancada|Vistas del banco|作業画面
+Undo|Desfazer|Deshacer|元に戻す
+Redo|Refazer|Rehacer|やり直す
+Assist off|Guia inativo|Sin guía|ガイドなし
+Assist|Guia|Guía|ガイド
+Manual|Manual|Manual|手引き
+Sound|Som|Sonido|音
+on|ligado|activado|オン
+off|desligado|desactivado|オフ
+Camera workbench|Bancada de reparo|Banco de reparación|カメラ作業台
+Drag or use arrows to rotate. Home resets the view.|Arraste ou use as setas para girar. Home restaura a vista.|Arrastra o usa las flechas para girar. Inicio restablece la vista.|ドラッグか矢印で回転。Home で視点を戻します。
+Workbench tools and parts|Ferramentas e peças|Herramientas y piezas|工具と部品
+Clear bench|Liberar mesa|Despejar|工具を隠す
+Show tools|Ver ferramentas|Ver útiles|工具を表示
+Show mechanism|Ver mecanismo|Ver mecanismo|機構を表示
+Show camera|Ver câmera|Ver cámara|全体を表示
+Show film path|Ver trajeto|Ver recorrido|フィルム経路
+Show back|Ver tampa|Ver tapa|裏蓋を表示
+Hide labels|Ocultar nomes|Sin rótulos|名称を隠す
+Show labels|Ver nomes|Ver rótulos|名称を表示
+Zoom out|Afastar|Alejar|縮小
+Zoom in|Aproximar|Acercar|拡大
+Reset view|Restaurar vista|Restablecer vista|視点を戻す
+Drag to rotate · Scroll to zoom|Arraste para girar · Role para ampliar|Arrastra para girar · Rueda para ampliar|ドラッグで回転・スクロールでズーム
+Drag to rotate|Arraste para girar|Arrastra para girar|ドラッグで回転
+Focus travel|Curso do foco|Recorrido de enfoque|ピント移動量
+Look down|Ver de cima|Desde arriba|上から見る
+Full view|Vista geral|Vista general|全体表示
+Macro|Macro|Macro|マクロ
+Pick up|Pegar|Levantar|持ち上げる
+Set down|Apoiar|Apoyar|置く
+Examine part|Examinar peça|Examinar pieza|部品を観察
+Examine|Examinar|Examinar|観察
+Back to camera|Voltar à câmera|Volver a la cámara|カメラに戻る
+Service complete|Serviço concluído|Trabajo terminado|修理完了
+Service order|Ordem de serviço|Orden de trabajo|修理伝票
+Hint|Dica|Pista|ヒント
+Instruments|Instrumentos|Instrumentos|測定器
+Service checklist|Lista de revisão|Lista de revisión|点検項目
+Checks|Testes|Pruebas|点検
+check|teste|prueba|点検
+Parts tray|Bandeja|Bandeja|部品トレイ
+Skin|Couro|Cuero|革
+Set A|Kit A|Kit A|組 A
+Set B|Kit B|Kit B|組 B
+Cover|Tampa|Tapa|カバー
+Lens|Lente|Lente|レンズ
+Bench test|Teste de bancada|Prueba de banco|動作試験
+Test shutter|Testar obturador|Probar obturador|シャッター試験
+Final bench test|Teste final|Prueba final|最終試験
+Return camera|Entregar câmera|Entregar cámara|カメラを返却
+Test passed|Teste aprovado|Prueba superada|合格
+Tools|Ferramentas|Herramientas|工具
+Select|Selecionar|Seleccionar|選択
+Orbit|Girar|Girar|回転
+Pan|Deslocar|Desplazar|移動
+Interact|Interagir|Interactuar|操作
+Loupe|Lupa|Lupa|ルーペ
+Force|Forçar|Forzar|力を加える
+can break parts|pode danificar peças|puede romper piezas|破損に注意
+Pointer modes|Modos do ponteiro|Modos del puntero|ポインター操作
+Customer report|Relato do cliente|Informe del cliente|依頼内容
+Service report|Relatório|Informe|修理報告
+Rosa’s report|Relato de Rosa|Informe de Rosa|ローザの依頼
+Theo’s report|Relato de Theo|Informe de Theo|テオの依頼
+Mei’s report|Relato de Mei|Informe de Mei|メイの依頼
+’s report| · Relato| · Informe|の依頼
+Close report|Fechar relatório|Cerrar informe|報告を閉じる
+Shutter return · slowed down|Retorno em câmera lenta|Retorno a cámara lenta|シャッターの戻り・低速再生
+Compare the interval from opening to closing.|Compare o intervalo entre abertura e fechamento.|Compara el intervalo entre apertura y cierre.|開いてから閉じるまでの時間を比べます。
+Return to bench|Voltar à bancada|Volver al banco|作業台に戻る
+Shutter diagnosis|Diagnóstico do obturador|Diagnóstico del obturador|シャッター診断
+Close diagnosis|Fechar diagnóstico|Cerrar diagnóstico|診断を閉じる
+Close manual|Fechar manual|Cerrar manual|手引きを閉じる
+Workshop notes|Notas da oficina|Notas del taller|工房メモ
+Clean, lubricate & adjust|Limpar, lubrificar e ajustar|Limpiar, lubricar y ajustar|清掃・注油・調整
+Close lens|Fechar lente|Cerrar lente|レンズを閉じる
+Optics|Óptica|Óptica|光学系
+Wipe across the marks or select them individually.|Passe sobre as manchas ou selecione uma por vez.|Frota las manchas o selecciónalas de una en una.|汚れをなぞるか、一つずつ選びます。
+Clean mark|Limpar mancha|Limpiar mancha|汚れを拭く
+Close alignment|Fechar alinhamento|Cerrar alineación|調整を閉じる
+Optical bench|Banco óptico|Banco óptico|光学試験台
+Check the shop sign|Confira a placa da loja|Comprueba el letrero|店の看板を確認
+The finder sits higher than the taking lens. Compare near and far. Adjust focus and the bench overlay until the near sign fits its outline.|O visor fica acima da lente de captura. Compare perto e longe. Ajuste foco e paralaxe até a placa próxima caber no contorno.|El visor está sobre el objetivo de toma. Compara cerca y lejos. Ajusta enfoque y paralaje hasta encajar el letrero cercano en el contorno.|ファインダーは撮影レンズより上にあります。遠近を比べ、近くの看板が枠に合うまでピントと視差を調整します。
+Near sign|Placa perto|Letrero cercano|近い看板
+Far sign|Placa longe|Letrero lejano|遠い看板
+Parallax overlay|Correção de paralaxe|Corrección de paralaje|視差補正
+Offset negligible|Desvio mínimo|Desvío mínimo|ずれは微小
+Check vertical offset|Confira o desvio vertical|Revisa el desvío vertical|上下のずれを確認
+Awaiting inspection.|Aguardando inspeção.|Pendiente de inspección.|点検待ち。
+Intake|Entrada|Entrada|受付時
+Current|Atual|Actual|現在
+Reference|Referência|Referencia|基準
+Crisp|Preciso|Nítido|正常
+Delayed|Atrasado|Tardío|遅れ
+Change reapplied.|Ação refeita.|Acción rehecha.|やり直しました。
+Change undone.|Ação desfeita.|Acción deshecha.|取り消しました。
+Last note|Última nota|Última nota|直近の記録
+Test a control or inspect a part to start your notes.|Teste um controle ou inspecione uma peça para começar.|Prueba un control o inspecciona una pieza para empezar.|操作か点検をすると記録を開始します。
+Change difficulty|Mudar dificuldade|Cambiar dificultad|難易度変更
+Toggle guidance|Alternar guia|Alternar guía|ガイド切替
+Point|Ponto|Punto|箇所
+Signed off|Concluído|Finalizado|完了
+Mechanism|Mecanismo|Mecanismo|機構
+Parts service|Peças em revisão|Revisión de piezas|部品整備
+Verification|Verificação|Verificación|確認
+Service|Revisão|Revisión|整備
+Open the service report for Rosa’s collection note.|Abra o relatório para ler a nota de entrega de Rosa.|Abre el informe para ver la nota de entrega de Rosa.|報告を開いてローザへの引き渡しメモを確認。
+Guidance off|Guia inativo|Sin guía|ガイドなし
+Inspect parts for clues.|Inspecione as peças para encontrar pistas.|Inspecciona las piezas para hallar pistas.|部品を調べて手がかりを探します。
+Open Work order for collection.|Abra a ordem de serviço para entregar.|Abre la orden para entregar la cámara.|伝票からカメラを返却します。
+Use the service notes and your findings.|Use as notas e suas observações.|Usa las notas y tus observaciones.|依頼内容と所見を参考にしましょう。
+Compare the intake symptoms with your findings.|Compare os sintomas com suas observações.|Compara los síntomas con tus observaciones.|症状と所見を比べましょう。
+Check your service results.|Confira os resultados.|Comprueba los resultados.|作業結果を確認。
+Inspect a point to identify it.|Inspecione um ponto para identificá-lo.|Inspecciona un punto para identificarlo.|番号の位置を点検して特定します。
+Check the|Confira|Revisa|確認
+New|Novo|Nuevo|新品
+Lens clear|Lente limpa|Lente limpia|レンズはきれいです
+mark remaining|mancha restante|mancha pendiente|か所の汚れ
+marks remaining|manchas restantes|manchas pendientes|か所の汚れ
+Aligned|Alinhado|Alineado|一致
+Winder moving. Let the handle return.|Aguarde o retorno da manivela.|Espera a que vuelva la manivela.|クランクが戻るまで待ちます。
+Film chamber empty. Back latched.|Câmara vazia. Tampa fechada.|Cámara vacía. Tapa cerrada.|フィルム室は空で裏蓋は閉まっています。
+Ready for inspection.|Pronta para inspeção.|Lista para inspección.|点検できます。
+Check the advance and return.|Confira o avanço e o retorno.|Comprueba el avance y el retorno.|巻き上げと戻りを確認。
+Camera controls|Controles|Controles|カメラ操作
+Open finder|Abrir visor|Abrir visor|ファインダーを開く
+Close finder|Fechar visor|Cerrar visor|ファインダーを閉じる
+Unlock release|Destravar|Desbloquear|ロック解除
+Lock release|Travar botão|Bloquear|ボタンをロック
+Cock shutter|Armar obturador|Armar obturador|シャッターを巻く
+Press release|Acionar botão|Pulsar disparador|ボタンを押す
+Shutter speed|Velocidade|Velocidad|シャッター速度
+Speed|Veloc.|Veloc.|速度
+Iris|Íris|Iris|絞り
+Cocked|Armado|Armado|作動待ち
+At rest|Repouso|Reposo|待機
+Locked|Travado|Bloqueado|ロック
+Unlocked|Livre|Libre|解除
+Sharp|Nítido|Nítido|鮮明
+Slightly soft|Pouco nítido|Algo borroso|ややぼけ
+Out of focus|Desfocado|Desenfocado|ピンぼけ
+Work surface|Superfície|Superficie|作業面
+Studio|Estúdio|Estudio|スタジオ
+Cutting mat|Base de corte|Base de corte|カッティングマット
+Silicone mat|Base de silicone|Base de silicona|シリコンマット
+Graphite mat|Base grafite|Base grafito|グラファイトマット
+White|Branco|Blanco|白
+Grey|Cinza|Gris|灰
+Black|Preto|Negro|黒
+Diagnostic bench|Bancada de diagnóstico|Banco de diagnóstico|診断台
+Shutter timer|Tempo do obturador|Tiempo de obturación|シャッター計時
+Speed dial|Seletor de velocidade|Selector de velocidad|速度ダイヤル
+Travel gauge|Medidor de curso|Medidor de recorrido|移動量計
+Far target|Alvo distante|Blanco lejano|遠距離チャート
+Near target|Alvo próximo|Blanco cercano|近距離チャート
+Measured|Medição|Medición|測定値
+Slowed cycle.|Ciclo em câmera lenta.|Ciclo a cámara lenta.|低速再生。
+The second click trails the reference.|O segundo clique vem após a referência.|El segundo clic llega después de la referencia.|二度目の音が基準より遅れています。
+The two intervals match.|Os intervalos coincidem.|Los intervalos coinciden.|間隔が一致しています。
+Resistance stops the lever early.|A resistência limita o curso da alavanca.|La resistencia limita el recorrido de la palanca.|抵抗があり途中で止まります。
+The lever reaches the near stop freely.|A alavanca chega ao fim sem resistência.|La palanca llega al tope sin resistencia.|最短距離まで滑らかに動きます。
+1 click|1 clique|1 clic|クリック1回
+Silent|Sem clique|Sin clic|無音
+Advanced the speed dial to|Velocidade ajustada para|Velocidad ajustada a|速度を変更
+The stop engaged.|O seletor encaixou.|El selector encajó.|手応えあり。
+The dial moved without a click.|O seletor girou sem clicar.|El dial giró sin hacer clic.|クリック音なし。
+Far chart|Alvo distante|Carta lejana|遠距離
+Horizontal focus error.|Erro horizontal de foco.|Error de enfoque horizontal.|横方向のピント誤差。
+Near chart|Alvo próximo|Carta cercana|近距離
+Vertical framing error.|Erro vertical de enquadramento.|Error de encuadre vertical.|縦方向の構図のずれ。
+The marks are separated.|As marcas estão separadas.|Las marcas están separadas.|印がずれています。
+The marks coincide.|As marcas coincidem.|Las marcas coinciden.|印が一致しています。
+Close instruments|Fechar instrumentos|Cerrar instrumentos|測定器を閉じる
+Run a measurement|Fazer medição|Realizar medición|測定する
+checked|verificado|verificado|確認済み
+suggested|sugerido|sugerido|推奨
+Click a part to inspect under the loupe. Press Q to return.|Clique na peça para inspecionar com a lupa. Q para voltar.|Pulsa una pieza para examinarla con la lupa. Q para volver.|ルーペで調べる部品をクリック。Q で戻ります。
+Ready · Simulated readings|Pronto · Valores simulados|Listo · Lecturas simuladas|測定準備完了・模擬値
+Try the|Experimente|Prueba|推奨
+Compare the orange reading with the dashed reference.|Compare a medição laranja com a referência tracejada.|Compara la lectura naranja con la referencia discontinua.|オレンジの測定値と破線の基準を比較。
+Select a test to take a reading. Check the crank and back in Film transport. Use Inspect to record visual clues.|Escolha um teste. Confira a manivela e a tampa em Transporte de filme. Use Inspecionar para registrar pistas.|Elige una prueba. Revisa manivela y tapa en Transporte de película. Usa Inspeccionar para registrar indicios.|測定項目を選びます。フィルム送りでクランクと裏蓋を確認。目視の手がかりは点検で記録します。
+Silent Click|O clique perdido|El clic perdido|消えたクリック音
+Film Days|Film Days|Film Days|Film Days
+Progress saves automatically in this browser. Download a copy before switching devices or clearing site data.|O progresso é salvo neste navegador. Baixe uma cópia antes de mudar de dispositivo ou apagar os dados do site.|El progreso se guarda en este navegador. Descarga una copia antes de cambiar de dispositivo o borrar los datos del sitio.|進捗はこのブラウザに自動保存されます。端末変更やサイトデータの削除前にコピーをダウンロードしてください。
+Includes orders and practice. Export the notebook separately.|Inclui ordens e treino. Exporte o caderno separadamente.|Incluye órdenes y práctica. Exporta el cuaderno por separado.|依頼と練習を含みます。ノートは別に書き出してください。
+Download save|Baixar progresso|Descargar partida|セーブをダウンロード
+Import save|Importar progresso|Importar partida|セーブを読み込む
+Restore previous save|Restaurar cópia anterior|Restaurar copia anterior|前のセーブを復元
+Replace matching saves|Substituir dados indicados|Reemplazar datos indicados|該当するセーブを上書き
+Invalid or incompatible save. No changes made.|Arquivo inválido ou incompatível. Nada foi alterado.|Archivo no válido o incompatible. Sin cambios.|無効または非対応のデータです。変更はありません。
+Only matching slots will be replaced.|Apenas os itens indicados serão substituídos.|Solo se reemplazarán los datos indicados.|該当するデータのみ上書きします。
+Could not restore. Check browser storage.|Falha ao restaurar. Confira o armazenamento do navegador.|No se pudo restaurar. Revisa el almacenamiento del navegador.|復元できません。ブラウザの保存領域を確認してください。
+Save restored.|Progresso restaurado.|Partida restaurada.|復元しました。
+Live preview|Prévia ao vivo|Vista previa en vivo|ライブプレビュー
+About|Sobre|Acerca de|このゲームについて
+Changelog|Histórico de versões|Historial de cambios|更新履歴
+Rotate and zoom the Autocord in Settings. Watch the light, lens highlight and tools change as you adjust them.|Gire a Autocord e ajuste o zoom nas Configurações. Veja as mudanças na luz, no realce da lente e nas ferramentas em tempo real.|Gira la Autocord y ajusta el zoom en Ajustes. Observa los cambios de luz, resaltado de la lente y herramientas en tiempo real.|設定画面でオートコードの回転とズームが可能に。照明やレンズの強調表示、工具の表示をその場で確認できます。
+Updated dropdowns and added the About screen.|Menus de seleção renovados e nova tela Sobre.|Se mejoraron los menús desplegables y se añadió la pantalla Acerca de.|プルダウンメニューを改善し、ゲーム情報画面を追加しました。
+First shared playtest with repair orders, the sandbox and the F8 notebook.|Primeiro teste público com ordens de serviço, modo livre e caderno (F8).|Primera prueba pública con órdenes de trabajo, modo libre y cuaderno (F8).|修理依頼、自由モード、ノート（F8）を含む初の公開テストです。
+Added local save backups, imports and recovery after updates.|Cópia de segurança, importação e recuperação do progresso após atualizações.|Copias de seguridad locales, importación y recuperación tras las actualizaciones.|ローカルセーブのバックアップ、読み込み、更新後の復元に対応しました。

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <linearGradient id="drum"><stop stop-color="#101010"/><stop offset=".3" stop-color="#67594b"/><stop offset="1" stop-color="#151414"/></linearGradient>
+  <linearGradient id="brass"><stop stop-color="#bd742d"/><stop offset=".45" stop-color="#ffe396"/><stop offset="1" stop-color="#b27029"/></linearGradient>
+  <g id="tool-clean" stroke="#2a2118" stroke-width="1.6" transform="rotate(36 24 24)">
+    <path d="M20 25L21 1Q24-5 27 1L28 25Z" fill="url(#handle)"/>
+    <path d="M18 29L30 29L38 47Q25 52 10 47Z" fill="#eac185"/>
+    <path d="M18 46L21 32M24 49V31M30 47L28 32" stroke="#946947"/>
+    <rect x="16" y="19" width="16" height="13" rx="2" fill="url(#steel)"/>
+  </g>
+  <g id="tool-oil" stroke="#281f1d" stroke-width="1.6" transform="rotate(18 24 24)">
+    <path d="M22 19L24 -1L27 19Z" fill="url(#steel)"/>
+    <rect x="10" y="19" width="28" height="28" rx="6" fill="url(#brass)"/>
+    <rect x="15" y="13" width="18" height="9" rx="2" fill="url(#drum)"/>
+    <path fill="#53412b" d="M10 26H38V41H10Z"/>
+    <path fill="#abe1d0" d="M24 26Q13 40 24 40T24 26Z"/>
+  </g>
+  <g id="tool-replace" stroke="#31271c" stroke-width="1.4">
+    <circle cx="24" cy="24" r="18" fill="url(#brass)"/>
+    <circle cx="24" cy="24" r="19" fill="none" stroke="#e4a854" stroke-width="7" stroke-dasharray="5 5"/>
+    <circle cx="24" cy="24" r="13" fill="url(#steel)"/>
+    <circle cx="24" cy="24" r="7" fill="#292822"/>
+  </g>
+</defs>
+</svg>

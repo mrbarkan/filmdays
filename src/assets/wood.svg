@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="158" viewBox="0 0 780 158">
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .35" numOctaves="4" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer><feFuncA type="linear" slope=".8"/></feComponentTransfer>
+  </filter>
+  <rect width="780" height="158" filter="url(#grain)" opacity=".62"/>
+  <g fill="none" stroke="#481f0d" opacity=".13">
+    <path stroke-width="3" d="M0 10q180 0 314 5T780 10M0 21Q100 20 305 25T780 21M0 84q177 0 295-11T780 84M0 140q90 0 340 6T780 140"/>
+    <path d="M0 30Q190 30 249 45T780 30M0 34Q190 34 249 48T780 34M0 50q190-1 271 4T780 50M0 57q220-1 317 1T780 57M0 77q177 0 295-11T780 77M0 91q177 0 295-11T780 91M0 98Q440 83 583 115T780 98M0 106Q440 91 583 122T780 106M0 117Q440 102 583 128T780 117M0 126Q440 111 583 134T780 126"/>
+    <path stroke-width="2" d="M0 157h780"/>
+  </g>
+</svg>

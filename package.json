@@ -1,0 +1,28 @@
+{
+  "name": "film-days-workshop",
+  "private": true,
+  "version": "0.5.6",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run tests/engine.test.ts tests/autocord.test.ts tests/orders.test.ts",
+    "test:browser": "playwright test",
+    "build:playtest": "tsc --noEmit && vite build --config vite.playtest.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.181.0",
+    "typescript": "5.9",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "three": "^0.181.2"
+  },
+  "playtestBuild": 2
+}

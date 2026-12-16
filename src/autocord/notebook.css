@@ -1,0 +1,28 @@
+#notebook{border:0;background:transparent;box-shadow:none;padding:8px 18px 25px;overflow:auto;width:min(1110px,97vw);max-width:97vw;max-height:98dvh;color:#f8f4e9}
+#notebook::backdrop{background:#070e0fc4;backdrop-filter:blur(5px)}
+#notebook .bookBar,#notebook .folio,#notebook figcaption,#notebook strong{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#notebook .bookBar{padding:0 4px 15px;font:500 14px var(--mono)}
+#notebook strong{margin-right:auto;font:600 21px 'DM Sans Variable',sans-serif}
+#notebook .bookBar button,#recordView button{background:#2e3838;border:1px solid #ffffff26;padding:8px 12px;color:#fff9ec}
+#notebook button:disabled{opacity:.45}
+#notebook .bookBar button:enabled:hover{background:#4e5b58}
+#notebook #downloadBook{margin-left:auto;color:#ffc284}
+#notebook .binding{display:grid;grid-template-columns:1fr 1fr;border:9px solid #68432d;border-radius:11px;background:#6c4c32;box-shadow:0 8px 0 #3b271f,0 13px 28px #0008,0 0 0 1px #af8862;height:clamp(438px,71dvh,685px);color:#393933;position:relative}
+#notebook .binding:after{content:'';position:absolute;inset:0 48.5%;pointer-events:none;background:linear-gradient(90deg,transparent,#40331d30 44%,#24180775 50%,#ffffff45 53%,transparent)}
+#notebook .binding section{background:url(../assets/texture.svg),#f3eddc;background-blend-mode:soft-light;display:flex;flex-direction:column;padding:6% 8%;box-shadow:inset -20px 0 27px -19px #51380b59,0 4px #b2a487,0 6px #ede4cf;border-radius:4px 13px 5px 3px;min-width:0;min-height:0;justify-content:space-between}
+#notebook .binding .notesPage{background-color:#fbf5e6;box-shadow:inset 24px 0 32px -17px #6a541e5c,0 4px #c7bb9e,0 6px #eee5cf;border-radius:13px 3px 3px 6px}
+#notebook .folio{font:500 clamp(11px,1vw,14px)/1.35 var(--mono);color:#7d4a37;text-transform:uppercase;letter-spacing:.05em;min-height:30px}
+#notebook .folio:first-child{padding-bottom:10px;border-bottom:1px solid #90674e65}
+#notebook .folio button{font:inherit;color:#275c5b;border-bottom:1px solid #35665d;padding:4px 0;border-radius:0}
+#notebook #finishNote{background:#245b52;color:white;padding:8px 16px;border-radius:3px}
+#notebook figure{background:#fffef7;padding:4% 4% 0;box-shadow:0 1px 1px #75603f63,1px 5px 9px #44271442;transform:rotate(-3deg);position:relative;margin:0 auto;width:94%;height:min(75%,41vw);display:flex;flex-direction:column}
+#notebook figure:before{content:'';position:absolute;top:-4%;width:38%;height:10%;left:31%;transform:rotate(7deg);background:repeating-linear-gradient(0deg,#a9813e20 0 1px,transparent 1px 4px),#d9c798aa;box-shadow:0 2px 2px #8562261a;clip-path:polygon(1% 0,100% 0,98% 26%,100% 54%,99% 82%,100% 100%,0 99%,1% 76%,0 50%,2% 34%,0 12%)}
+#notebook img{width:100%;min-height:0;flex:1;object-fit:contain;background:#242b29}
+#notebook figcaption{height:18%;font:italic 17px Georgia,serif;color:#2b3e51}
+#notebook figcaption span{border:1px solid #aa5345;padding:4px;color:#9e493d;font:500 12px var(--mono);transform:rotate(3deg)}
+#notebook textarea{flex:1;border:0;background:repeating-linear-gradient(transparent 0 31px,#788f963f 31px 32px);resize:none;font:italic 19px/32px Georgia,serif;margin:17px 0;padding:0 5px;color:#193c56;caret-color:#a43c2f;scrollbar-width:thin}
+#notebook textarea:focus{outline:none;background-color:#fff3}
+#notebook textarea::placeholder{color:#74796f}
+#recordView{background:#1d282c;color:#f7f2e5;width:min(635px,88vw);max-height:80vh;overflow:auto;padding:20px;border:1px solid #ffffff45}
+#recordView pre{font:13px/1.4 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+#recordView button{position:sticky;top:0;margin-left:auto}

@@ -1,0 +1,158 @@
+/* The title uses the live camera on its own pool of bench light. */
+#lab[data-title]{display:block;min-height:0;height:100dvh;overflow:hidden}
+#lab[data-title] > :not(main),#lab[data-title] main > :not(#stage),#lab[data-title] #stage > :not(#model){display:none!important}
+#lab[data-title] main,#lab[data-title] #stage{display:block;height:100%;width:100%;min-height:0}
+#lab[data-title] #stage{
+  background:
+    radial-gradient(ellipse at 70% 42%,#8aaca42e,transparent 58%),
+    linear-gradient(90deg,#14211f 0%,transparent 75%),
+    repeating-linear-gradient(0deg,#e5ffee10 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(90deg,#e5ffee10 0 1px,transparent 1px 34px),
+    radial-gradient(ellipse at 72% 35%,#34695b,#122725 72%);
+}
+#lab[data-title] #stage:before{content:"";position:absolute;inset:0;background:url(../assets/texture.svg);mix-blend-mode:soft-light;opacity:.55}
+#lab[data-title] #stage #model{left:20%;top:-1%;pointer-events:none;filter:drop-shadow(5px 8px 6px #06110fa6) drop-shadow(20px 39px 27px #02100fb8)}
+#desk{color:#f5f2e8;background:#212528;padding:32px;border:1px solid #4c5355;border-radius:9px;max-height:94dvh;width:min(745px,94vw);scrollbar-color:#657070 transparent}
+#desk::backdrop{background:#080d10a3}
+#desk.welcome{position:fixed;inset:0;max-height:none;max-width:none;height:100dvh;width:100vw;background:linear-gradient(90deg,#0d1515db,transparent 65%),radial-gradient(ellipse at 63% 42%,transparent 41%,#0308089e 100%);border:0;border-radius:0;margin:0;padding:0;box-shadow:none}
+#desk.welcome::backdrop{background:transparent}
+#desk.welcome[open]{display:flex;align-items:center}
+#desk .menuBody{margin:0 0 3vh 10vw;width:min(31vw,395px)}
+.wordmark{display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.4vw,36px);font-weight:740;letter-spacing:-.055em}
+.wordmark svg{color:var(--gold);width:1.36em;height:1.36em}
+#desk h1{font:740 clamp(58px,7.5vw,142px)/1.04 'DM Sans Variable',sans-serif;letter-spacing:-.077em;margin:10px 0 clamp(32px,7.5vh,87px) -5px}
+#desk h1 span{color:var(--gold)}
+.menuLinks{display:grid;gap:7px}
+#desk button{font:600 15px/1.25 'DM Sans Variable',sans-serif;border-radius:5px;min-height:43px;padding:10px 15px}
+#desk .menuLinks button{min-height:clamp(50px,7.3vh,76px);border:1px solid transparent;justify-content:flex-start;gap:15px;padding:10px 19px;background:#ecfff709;text-align:left;font-size:clamp(17px,1.45vw,24px);letter-spacing:-.025em}
+#desk .menuLinks button .icon{width:1.15em;height:1.15em}
+#desk .menuLinks button svg:last-child{margin-left:auto}
+#desk .menuLinks button:disabled{background:none;color:#8b9693}
+#desk button:enabled:hover{background:#465052}
+#desk button:focus-visible{outline:2px solid #fff4d3;outline-offset:3px}
+#desk button.primary{color:#1a1d1d;background:#ffa050}
+#desk button.primary:hover{background:#ffb878}
+#desk em{font:500 12px/1.25 var(--mono);margin-left:auto;letter-spacing:.01em}
+#desk .menuLinks span em{display:block;margin-top:4px}
+.menuBase{display:flex;justify-content:space-between;align-items:center;position:absolute;bottom:0;left:5%;right:5%;border-top:1px solid #e4fff22b;height:8vh}
+.menuBase,#desk .code,#desk .orderList span{font:500 clamp(11px,.85vw,14px)/1.35 var(--mono);color:#bfcac6;letter-spacing:.095em;text-transform:uppercase}
+.menuBase span:before{content:"";display:inline-block;border-radius:50%;background:var(--gold);width:6px;height:6px;margin:0 10px 2px 0}
+.menuBase span+span:before{display:none}
+#desk .code{color:#ffad68}
+#desk h2{font-size:clamp(31px,3vw,46px);font-weight:670;letter-spacing:-.05em;line-height:1.07;margin:9px 0 22px}
+#desk h3{font-size:16px;margin:0 0 12px}
+#desk .deskActions{display:flex;align-items:center;gap:9px;margin-top:22px;border-top:1px solid var(--line);padding-top:19px}
+#desk .deskActions button:first-child{margin-right:auto;padding-left:6px}
+#desk .deskActions button:not(.primary){color:#d4d9d8}
+#desk .deskActions button:hover:not(.primary){color:#ffb781;background:transparent}
+#desk.intake,#desk.paper{width:min(860px,94vw)}
+.files{display:grid;grid-template-columns:32% 1fr;gap:20px}
+.orderList,.levelList{display:grid;gap:7px}
+#desk .orderList button,#desk .levelList button{display:flex;flex-direction:column;align-items:start;gap:3px;text-align:left;font-size:13px;background:#191d20;color:#a9b6b6;border:1px solid #41484c;line-height:1.35}
+#desk .orderList b,#desk .levelList b{font-size:17px;letter-spacing:-.02em;font-weight:640;color:#f7f4ef}
+#desk .orderList span{font-size:11px;letter-spacing:.055em}
+#desk .orderList button[aria-pressed=true],#desk .levelList button[aria-pressed=true]{background:#372f28;border-color:#ff9a47;color:#f2dac7}
+#desk .orderList button[aria-pressed=true] span,#desk .levelList button[aria-pressed=true] i{color:#ffb070}
+#desk .files button:hover,#desk .levelList button:hover{border-color:#ffc89b}
+#desk .orderNote{background:#eee9db url(../assets/texture.svg);background-blend-mode:soft-light;color:#25292a;box-shadow:1px 3px 4px #0003;display:flex;flex-direction:column;align-items:start;justify-content:center;padding:24px 30px;border-radius:2px}
+#desk .orderNote .code{color:#805633}
+#desk .orderNote blockquote{font:500 clamp(16px,1.32vw,21px)/1.5 'DM Sans Variable',sans-serif;letter-spacing:-.01em;margin:14px 0;padding:0}
+#desk .levelList{grid-template-columns:repeat(3,1fr);margin-top:18px}
+#desk .levelList button{justify-content:start;padding:16px;gap:6px}
+#desk .levelList i{font:600 14px var(--mono);letter-spacing:1px;color:#808e90}
+#desk.pause,#desk.receipt{width:min(450px,92vw)}
+#desk .saveStatus{margin:20px 0 0;font-size:13px}
+#desk .switches{border-top:1px solid var(--line);margin-bottom:27px}
+#desk label{cursor:pointer;font-size:15px;color:#e5e8e6;display:flex;align-items:center;gap:10px}
+#desk .switches label{justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+#desk input[type=checkbox]{margin:0;appearance:auto;accent-color:var(--gold);width:17px;height:17px;cursor:pointer}
+#desk .lighting{margin-top:17px;display:grid;grid-template-columns:auto auto;gap:5px}
+#desk .lighting output{text-align:right;font:500 13px var(--mono)}
+#desk .lighting input{width:100%;grid-column:span 2;accent-color:var(--gold);appearance:auto}
+#desk .path{display:flex;gap:5px;margin:0 0 24px}
+.path span{flex:1;color:#a5adb2;border-top:3px solid #434a50;padding-top:8px;font-size:13px}
+.path span.here{border-color:var(--gold);color:var(--gold)}
+.path span.past{border-color:#72bda7;color:var(--teal)}
+.paper .files{grid-template-columns:1fr 1.1fr;gap:30px}
+#desk .brief p{font-size:14px;margin:0 0 18px;line-height:1.52}
+.billing{background:#171b1e;padding:18px;border-radius:5px}
+#desk .billing label,.quoteLine{padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.billing i{margin-left:auto;color:#8cdac3;font:500 11px var(--mono)}
+.quoteLine{display:flex;justify-content:space-between}
+.quoteLine b{font-family:var(--mono)}
+.quoteLine.sum{color:#ffb071;font-weight:700}
+#desk .billing p{font-size:13px;margin:10px 0 0}
+#deskMessage:not(:empty){padding-top:12px;color:#ffb578;font-size:14px}
+.receiptMark{margin:16px 0;width:56px;height:56px;background:#264b40;color:var(--teal);border-radius:50%;display:grid;place-items:center;font-size:28px}
+.summary{display:flex;justify-content:space-between;color:#bac4c6;font-size:13px;margin:24px 0 0;border-block:1px solid var(--line);padding:17px 0}
+.summary b{display:block;color:white;font:500 18px var(--mono);margin-top:6px}
+#desk.receipt .deskActions button{padding-inline:8px;font-size:14px}
+#lab #gameMenu svg:last-child{width:16px;color:#aeb5be}
+#lab #gameMenu:hover{color:var(--gold)}
+#saveGame{color:var(--teal);font:500 11px var(--mono)}
+#saveGame:hover{text-decoration:underline}
+#lab #job{display:flex;align-items:center;gap:6px;padding-block:8px}
+#orderSheet,#getHint{display:flex;font-size:13px;color:#ffb071;border-radius:4px;background:#3c3128;border:1px solid #815733;padding:8px;min-height:34px}
+#orderSheet{flex:1;justify-content:flex-start}
+#orderSheet b{margin-left:auto;font:500 11px var(--mono)}
+#orderSheet:hover,#getHint:hover{background:#58402b}
+#lab[data-level=master] .lesson{display:none}
+#lab:not([data-level=practice]) #service #readReport{padding:0;background:none;color:var(--gold)}
+@media(max-height:825px){
+  #lab:not([data-level=practice]) #service>section:not(.feedback),#lab:not([data-level=practice]) #service>.heading{padding-block:6px}
+  #lab:not([data-level=practice]) #service .feedback{min-height:54px;padding-top:6px}
+  #lab:not([data-level=practice]) #service .actions{padding-block:6px}
+  #lab:not([data-level=practice]) #service .sectionTitle{margin-bottom:5px}
+  #lab:not([data-level=practice]) #service #status,#lab:not([data-level=practice]) #service #hint{font-size:12px;line-height:1.3}
+}
+@media(max-width:1150px){#lab .brand b,#lab .brand svg:last-child{display:none}}
+@media(max-width:900px){
+  #desk .menuBody{width:39vw;margin-left:6vw}
+  #desk{padding:21px}
+  #desk .levelList button{padding:12px}
+}
+@media(max-width:650px){
+  #desk.welcome{background:linear-gradient(#0a121237,#0a1414da 40%,#0b1414)}
+  #lab[data-title] #stage #model{left:10%;top:-26%}
+  #desk .menuBody{width:82vw;margin:20vh auto 0}
+  #desk h1{font-size:16vw;margin-bottom:20px}
+  #desk .menuBase span+span{display:none}
+  #desk .files,#desk .levelList{grid-template-columns:1fr}
+  #desk .deskActions,#desk .path{flex-wrap:wrap}
+  #lab #gameMenu{display:flex;font-size:16px}
+}
+#lab:not([data-level=practice]) #guideMode{color:#ffba78;background:#ed893b15}
+@media(min-height:790px) and (max-height:985px){
+  #lab:not([data-level=practice]) #service>section:not(.feedback),#lab:not([data-level=practice]) #service>.heading,#lab:not([data-level=practice]) #service>.actions{padding-block:clamp(8px,calc(6vh - 41px),16px)}
+}
+@media(min-height:966px) and (max-height:1100px){
+  #lab:not([data-level=practice]) #service>section:not(.feedback),#lab:not([data-level=practice]) #service>.heading,#lab:not([data-level=practice]) #service>.actions{padding-block:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body:has(#motion[aria-pressed=true]) #desk .menuLinks button,body:has(#motion[aria-pressed=true]) #desk .menuLinks svg:last-child{transition:transform .17s,background-color .17s}
+  body:has(#motion[aria-pressed=true]) #desk .menuLinks button:hover svg:last-child{transform:translateX(4px)}
+  body:has(#motion[aria-pressed=true]) #desk .receiptMark{animation:collected .28s ease-out}
+}
+@keyframes collected{from{opacity:.1;transform:scale(1.7) rotate(-22deg)}to{opacity:1;transform:none}}
+
+#desk .casePicker{display:flex;align-items:center;gap:9px;margin:18px 0 6px;padding-top:12px;border-top:1px solid #2b2b2b38;width:100%;flex-wrap:wrap}
+#desk .casePicker label{font-weight:650;color:#41372e}
+#desk .casePicker input,#desk .casePicker button{font-size:14px;min-height:35px;border-radius:4px;padding:7px 12px}
+#desk .casePicker input{font-family:var(--mono);width:88px;color:#211e1d;background:#fffcf7;border:1px solid #8f8577}
+#desk .casePicker button{background:#343d40;color:white}
+#desk .casePicker button:hover{background:#535f62}
+#desk .casePicker :focus-visible{outline:3px solid #99521a;outline-offset:2px}
+#filmService{display:flex;flex-wrap:wrap;gap:5px;padding:0 18px 8px}
+#filmService button{font-size:13px;background:#393f47;padding:7px 10px;border-radius:4px}
+#filmService button:hover{background:#50585f}
+#lab[data-level] #service #checks:has(:nth-child(9)){grid-template-columns:repeat(3,auto);font-size:12px}
+#service #checks:has(:nth-child(9)) span{gap:4px}
+@media(max-height:810px){
+  #desk.intake,#desk.paper{padding:20px 26px}
+  #desk.intake h2,#desk.paper h2{margin:5px 0 14px;font-size:31px}
+  #desk .orderList button{padding:6px 13px;gap:0}
+  #desk .levelList button{padding:10px 14px;gap:4px}
+  #desk .deskActions{margin-top:14px;padding-top:12px}
+  #desk .billing label{padding-block:5px}
+  #transport:has(#filmService:not([hidden])) .readings{padding-block:5px 10px}
+}

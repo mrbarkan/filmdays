@@ -1,0 +1,53 @@
+#instrumentRow{display:flex;align-items:center;gap:10px}
+#instrumentRow button,#instruments button:not(.close){background:#343a40;color:#f1f4f5;border:1px solid #4a5259;padding:9px 11px;min-height:36px;border-radius:4px;font-size:14px;gap:9px}
+#instrumentRow button{flex:1;justify-content:flex-start}
+#instrumentRow button kbd{margin-left:auto;color:#cad1d5}
+#instrumentRow button.prompt,#instrumentRow button:hover,#instruments button:not(.close):hover{color:#ffb378;border-color:var(--gold);background:#3a312b}
+#instrumentRow .eyebrow{letter-spacing:0}
+#instrumentRow p{margin:0;font-size:12px;color:#ccd2d8;line-height:1.4}
+#lab #service #instrumentRow{flex-wrap:wrap;padding-block:10px}
+#instrumentRow p{width:100%}
+#instruments{width:min(740px,94vw);max-width:94vw;padding:28px 30px;border:1px solid #535961;border-radius:9px}
+#instruments h2{margin:7px 0 20px;font:670 34px/1.08 'DM Sans Variable',sans-serif;letter-spacing:-.045em}
+.instrumentBody{display:grid;grid-template-columns:30% 1fr;gap:16px}
+.probes{display:grid;gap:6px}
+#instruments .probes button{justify-content:flex-start;min-height:46px;text-align:left}
+#instruments .probes button[aria-pressed=true]{color:#ffae69;background:#42342a;border-color:#ff9e50}
+.probes button span{margin-left:auto;color:#92d9c6}
+.scope{background:#111e20;border:1px solid #475858;box-shadow:inset 0 2px 14px #070e0e;border-radius:6px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.scopeLabel,.scopeValues{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#bdcecb}
+.scopeValues{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.scopeValues b{color:#9be2cf;font:500 21px var(--mono);text-transform:none;display:block;margin-top:3px}
+.scopeValues #reading{color:#ffae69}
+#plot{width:100%;margin:10px auto;background:linear-gradient(#6dd6b41c 1px,transparent 1px),linear-gradient(90deg,#6dd6b41c 1px,transparent 1px);background-size:5% 12.5%;border:1px solid #43605b}
+#plot path{fill:none;stroke-linejoin:round;stroke-width:2.2}
+#plot .nominal{stroke:#88d2bc;stroke-dasharray:5 4}
+#plot .measured{stroke:#ffae69;stroke-width:3;filter:drop-shadow(0 0 3px #ffab6859)}
+#instruments #probeFeedback{margin:15px 0;color:#d8e2e5;font-size:15px;min-height:42px}
+.probeLinks{display:flex;gap:9px;border-top:1px solid #464c50;padding-top:18px}
+#instruments #toOrder{margin-left:auto;background:#ffa04f;color:#17191c}
+#instruments #toOrder:hover{background:#ffbc82}
+#service #work #openInstruments{background:none;color:#ffc286;font-size:12px;padding:0 2px;height:18px;min-height:0;gap:4px}
+#work #openInstruments kbd{display:none}
+#sensorBar{display:flex;margin:4px 18px 10px;border:1px solid #435856;border-radius:4px;background:#122123}
+#sensorBar div{flex:1;padding:7px 9px;font-size:12px;color:#b5c5c3}
+#sensorBar div+div{border-left:1px solid #435856}
+#sensorBar output{display:block;font:500 12px var(--mono);color:#94e3cd}
+@media(max-height:810px){
+  #transport #filmService{padding-inline:14px;gap:4px}
+  #transport #filmService button{padding:7px 6px;font-size:12px}
+  #transport:has(#sensorBar:not([hidden])) .actions{padding-block:8px}
+  #transport:has(#sensorBar:not([hidden])) .heading{padding-block:8px}
+  #transport:has(#sensorBar:not([hidden])) .heading p{display:none}
+  #transport:has(#sensorBar:not([hidden])) .readings div{padding-block:3px}
+  #transport:has(#sensorBar:not([hidden])) .meter{margin-block:8px}
+}
+@media(max-height:820px){
+  #lab:not([data-level=practice]) #service #instrumentRow{padding-block:5px;gap:5px}
+  #instrumentRow button{min-height:29px;padding-block:4px}
+}
+@media(max-width:680px){
+  .instrumentBody{grid-template-columns:1fr}
+  .probes{grid-template-columns:1fr 1fr}
+  .probeLinks{flex-wrap:wrap}
+}

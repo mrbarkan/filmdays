@@ -1,0 +1,16 @@
+import { version,playtestBuild } from '../../package.json'
+
+// Increment the public build for a release, never for local test compiles.
+export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
+
+export const repository='https://github.com/mrbarkan/filmdays'
+export const changelog=[
+  {build:'v0.5.6 · #002',changes:[
+    'Rotate and zoom the Autocord in Settings. Watch the light, lens highlight and tools change as you adjust them.',
+    'Updated dropdowns and added the About screen.',
+  ]},
+  {build:'v0.5.5 · #001',changes:[
+    'First shared playtest with repair orders, the sandbox and the F8 notebook.',
+    'Added local save backups, imports and recovery after updates.',
+  ]},
+]

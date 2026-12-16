@@ -1,0 +1,439 @@
+Hazy taking lens|Lente de captura embaçada|Objetivo de toma turbio|撮影レンズの曇り
+Clean lower glass|Limpar lente inferior|Limpiar lente inferior|下レンズ清掃
+Haze on the lower glass.|Névoa na lente inferior.|Velo en la lente inferior.|下のレンズに曇り。
+Delayed shutter|Obturador lento|Obturador lento|シャッター遅延
+Service shutter leaves|Revisar lâminas|Revisar láminas|羽根の整備
+The shutter closes late.|O obturador fecha tarde.|El obturador tarda en cerrar.|閉じるのが遅い。
+Silent selector|Seletor sem clique|Selector sin clic|ダイヤル無音
+Replace spring detent|Trocar trava de mola|Cambiar retén con muelle|ばね爪交換
+No click between settings.|Sem clique entre posições.|Sin clic entre posiciones.|設定間のクリック音なし。
+Cracked covering|Revestimento rachado|Revestimiento agrietado|貼り革のひび
+Renew front leather|Trocar couro frontal|Cambiar cuero frontal|前面貼り革交換
+Cracks in the front covering.|Rachaduras na frente.|Grietas en el frontal.|前面の貼り革にひび。
+Stiff focus travel|Foco duro|Enfoque duro|ピント操作が重い
+Service focus drive|Revisar foco|Revisar enfoque|ピント機構整備
+The focus lever binds.|A alavanca de foco emperra.|La palanca de enfoque se atasca.|ピントレバーが引っかかる。
+Focus error|Erro de foco|Error de enfoque|ピントずれ
+Calibrate focus|Calibrar foco|Calibrar enfoque|ピント調整
+The distance scale and chart disagree.|A escala não bate com o alvo.|La escala no coincide con la carta.|距離目盛りとチャートが不一致。
+Framing error|Erro de enquadramento|Error de encuadre|構図のずれ
+Correct parallax|Corrigir paralaxe|Corregir paralaje|視差補正
+The near target sits off center.|Alvo próximo fora do centro.|Blanco cercano descentrado.|近距離で中心がずれる。
+Slipping advance|Avanço patinando|Avance que patina|巻き上げ滑り
+Replace winding arm|Trocar braço de avanço|Cambiar brazo de avance|巻き上げアーム交換
+The crank slips without moving the spool.|A manivela gira em falso.|La manivela gira sin mover la bobina.|クランクが空回りする。
+Light leak|Entrada de luz|Filtración de luz|光漏れ
+Renew back seal|Trocar vedação|Cambiar junta|裏蓋遮光材交換
+Light enters beside the back.|Entra luz pela lateral da tampa.|Entra luz por el lateral de la tapa.|裏蓋の脇から光漏れ。
+Mismatched screw|Parafuso incorreto|Tornillo incorrecto|ねじ違い
+Replace screw set A|Trocar parafusos A|Cambiar tornillos A|ねじ A 組交換
+A brass screw protrudes in set A.|Parafuso de latão saliente no kit A.|Sobresale un tornillo de latón en el kit A.|組 A の真ちゅうねじが突出。
+Lower glass clear.|Lente inferior limpa.|Lente inferior limpia.|下レンズは透明。
+Shutter returns on time.|Retorno no tempo certo.|Retorno a tiempo.|シャッターの戻り正常。
+Positive click at each stop.|Clique em cada posição.|Clic en cada posición.|各位置でクリック音あり。
+Front covering intact.|Revestimento frontal intacto.|Revestimiento frontal intacto.|前面貼り革は良好。
+Full focus travel.|Curso de foco completo.|Recorrido de enfoque completo.|ピント全域可動。
+Far target centered.|Alvo distante centralizado.|Blanco lejano centrado.|遠距離で中心一致。
+Near target centered.|Alvo próximo centralizado.|Blanco cercano centrado.|近距離で中心一致。
+Crank engaged.|Manivela engatada.|Manivela engranada.|クランク連動。
+Chamber stays dark.|Câmara sem luz.|Cámara a oscuras.|フィルム室は暗い。
+Screw heads match.|Parafusos iguais.|Tornillos iguales.|ねじ頭一致。
+Inspect the camera or run a test before diagnosing it.|Inspecione a câmera ou faça um teste antes do diagnóstico.|Inspecciona la cámara o haz una prueba antes de diagnosticar.|診断前に点検か試験を行ってください。
+A proposed repair has no supporting observation. Check your intake findings.|Falta evidência para um reparo proposto. Confira a inspeção inicial.|Faltan indicios para una reparación. Revisa la inspección inicial.|提案した修理に裏付けがありません。受付時の所見を確認してください。
+The findings do not explain the full condition.|As observações não explicam tudo.|Los indicios no lo explican todo.|所見だけではすべての症状を説明できません。
+Something is missing. Check the controls, front parts, optics and film transport.|Falta algo. Confira controles, frente, óptica e transporte do filme.|Falta algo. Revisa mandos, frontal, óptica y transporte de película.|見落としがあります。操作部、前面、光学系、フィルム送りを確認。
+Order returned.|Câmera entregue.|Cámara entregada.|返却済み。
+Order restarted.|Ordem reiniciada.|Orden reiniciada.|依頼をやり直しました。
+Apprentice protection · No damage.|Proteção de aprendiz. Sem danos.|Protección de aprendiz. Sin daños.|見習い保護で破損を防ぎました。
+Replace the damaged part before applying more force.|Troque a peça danificada antes de forçar outra.|Sustituye la pieza dañada antes de forzar otra.|破損部品を交換してから力を加えてください。
+All checks passed. Ready for|Tudo aprovado. Entregar a|Todo aprobado. Entregar a|全項目合格。引き渡し先
+No movement. Check access and tool choice.|Não se move. Confira o acesso e a ferramenta.|No se mueve. Revisa el acceso y la herramienta.|動きません。工具と作業箇所を確認。
+Open Work order to return the camera.|Abra a ordem de serviço para entregar a câmera.|Abre la orden para entregar la cámara.|伝票を開いて返却します。
+Open Work order to confirm the estimate.|Abra a ordem para confirmar o orçamento.|Abre la orden para confirmar el presupuesto.|伝票を開いて見積もりを確認。
+Open Work order to record your diagnosis.|Abra a ordem para registrar seu diagnóstico.|Abre la orden para registrar el diagnóstico.|伝票を開いて診断を記録。
+Press T to time the shutter, or inspect any part.|Pressione T para medir o obturador ou inspecione uma peça.|Pulsa T para medir el obturador o inspecciona una pieza.|T でシャッターを計測するか、部品を点検します。
+Inspect the taking lens for haze.|Verifique se a lente de captura está embaçada.|Comprueba si el objetivo de toma está turbio.|撮影レンズの曇りを確認。
+Inspect the front leather for wear.|Veja se há desgaste no couro frontal.|Busca desgaste en el cuero frontal.|前面貼り革の摩耗を点検。
+Press T to listen for a late shutter return.|Pressione T e escute se o retorno atrasa.|Pulsa T y escucha si se retrasa el retorno.|T を押し、戻り音の遅れを確認。
+Open Instruments and run the travel gauge.|Abra Instrumentos e use o medidor de curso.|Abre Instrumentos y usa el medidor de recorrido.|測定器で移動量を測ります。
+Refit the cover to test the dial, or inspect the exposed detent.|Recoloque a tampa para testar o seletor ou inspecione a trava exposta.|Monta la tapa para probar el dial o inspecciona el retén visible.|カバーを戻してダイヤルを試すか、露出した爪を点検。
+Change Speed and listen for a positive click.|Mude a velocidade e ouça se há um clique.|Cambia la velocidad y escucha si hay un clic.|速度を変えてクリック音を確認。
+Refit the lens and secure the cover for the alignment chart.|Recoloque a lente e fixe a tampa para testar o alinhamento.|Monta la lente y fija la tapa para comprobar la alineación.|レンズとカバーを取り付け、チャートを確認。
+Measure the far target in Instruments.|Meça o alvo distante em Instrumentos.|Mide el blanco lejano en Instrumentos.|測定器で遠距離チャートを測ります。
+Measure the near target in Instruments.|Meça o alvo próximo em Instrumentos.|Mide el blanco cercano en Instrumentos.|測定器で近距離チャートを測ります。
+Open Film transport to check the crank and light seal.|Abra Transporte de filme e confira a manivela e a vedação.|Abre Transporte de película y revisa manivela y sellado.|フィルム送りでクランクと遮光材を確認。
+Use Hand to lift the leather and check for an earlier repair.|Use a Mão para levantar o couro e buscar reparos anteriores.|Usa la Mano para levantar el cuero y buscar reparaciones previas.|手で革を外し、修理跡を確認。
+Inspect screw set A for mismatched hardware.|Confira se os parafusos A combinam.|Comprueba si coinciden los tornillos A.|ねじ A 組に違うねじがないか点検。
+Replace the damaged part or undo before testing.|Troque a peça danificada ou desfaça antes de testar.|Sustituye la pieza dañada o deshaz antes de probar.|試験前に破損部品を交換するか元に戻します。
+All checks passed. Service complete.|Tudo aprovado. Serviço concluído.|Todo aprobado. Trabajo terminado.|全項目合格。修理完了。
+Try the controls or inspect the front cover.|Teste os controles ou inspecione a tampa frontal.|Prueba los mandos o inspecciona la tapa frontal.|操作部を試すか前カバーを点検。
+Try the shutter or run a bench test.|Teste o obturador ou faça um teste de bancada.|Prueba el obturador o haz una prueba de banco.|シャッターか動作試験を試します。
+Lift the front leather with Hand to reach screws A.|Use a Mão para levantar o couro e acessar os parafusos A.|Levanta el cuero con la Mano para acceder a los tornillos A.|手で貼り革を外し、ねじ A 組を出します。
+Use Driver to lift the mismatched set A.|Use a Chave para retirar o kit A incorreto.|Usa el destornillador para retirar el kit A incorrecto.|ドライバーでねじ A 組を外します。
+Use Replace on set A in the tray.|Use Trocar no kit A da bandeja.|Usa Sustituir en el kit A de la bandeja.|トレイの組 A を交換。
+Open Film transport to check the light seal and winding arm.|Abra Transporte de filme e confira a vedação e o braço de avanço.|Abre Transporte de película y revisa la junta y el brazo de avance.|フィルム送りで遮光材と巻き上げアームを確認。
+Use Clean on the taking lens in the tray.|Use Limpar na lente de captura da bandeja.|Usa Limpiar en el objetivo de toma de la bandeja.|トレイの撮影レンズを清掃。
+Use Clean on the taking lens. Wipe each mark.|Use Limpar na lente de captura. Remova cada mancha.|Usa Limpiar en el objetivo de toma. Borra cada mancha.|撮影レンズを清掃し、汚れを一つずつ拭きます。
+Use Hand to lift the front leather.|Use a Mão para levantar o couro frontal.|Usa la Mano para levantar el cuero frontal.|手で前面貼り革を外します。
+Use Hand to lift the cracked front leather.|Use a Mão para levantar o couro rachado.|Usa la Mano para levantar el cuero agrietado.|手でひび割れた貼り革を外します。
+Use Driver on screws A.|Use a Chave nos parafusos A.|Usa el destornillador en los tornillos A.|ねじ A にドライバーを使います。
+Use Driver on either set of screws.|Use a Chave em qualquer kit de parafusos.|Usa el destornillador en cualquier grupo de tornillos.|どちらかのねじにドライバーを使います。
+Use Driver on screws B.|Use a Chave nos parafusos B.|Usa el destornillador en los tornillos B.|ねじ B にドライバーを使います。
+Use Hand to lift the front cover.|Use a Mão para retirar a tampa frontal.|Usa la Mano para retirar la tapa frontal.|手で前カバーを外します。
+Use Hand to lift the taking lens into the tray.|Use a Mão para pôr a lente de captura na bandeja.|Usa la Mano para poner el objetivo en la bandeja.|手で撮影レンズをトレイへ。
+Inspect the leaf shutter. Compare the two faults.|Inspecione o obturador central e compare as duas falhas.|Inspecciona el obturador central y compara ambos fallos.|レンズシャッターを点検し、二つの不具合を比較。
+Use Clean to free the shutter leaves.|Use Limpar para soltar as lâminas do obturador.|Usa Limpiar para liberar las láminas del obturador.|シャッター羽根を清掃して動きを戻します。
+Use Hand to lift the worn detent.|Use a Mão para retirar a trava gasta.|Usa la Mano para retirar el retén gastado.|手で摩耗した爪を外します。
+Use Replace on the detent in the tray.|Use Trocar na trava da bandeja.|Usa Sustituir en el retén de la bandeja.|トレイの爪を交換。
+Use Hand on the tray to fit the new detent.|Use a Mão na bandeja para encaixar a trava nova.|Usa la Mano en la bandeja para montar el retén nuevo.|手でトレイから新品の爪を取り付けます。
+Use Lubricate on the focus helicoid.|Use Lubrificar no helicoide de foco.|Usa Lubricar en el helicoide de enfoque.|ピントヘリコイドに注油します。
+Use Hand to refit the taking lens.|Use a Mão para recolocar a lente de captura.|Usa la Mano para montar el objetivo de toma.|手で撮影レンズを戻します。
+Use Hand to refit the front cover.|Use a Mão para recolocar a tampa frontal.|Usa la Mano para montar la tapa frontal.|手で前カバーを戻します。
+Use Driver to refit screws A.|Recoloque os parafusos A com a Chave.|Monta los tornillos A con el destornillador.|ドライバーでねじ A を戻します。
+Use Driver to refit screws B.|Recoloque os parafusos B com a Chave.|Monta los tornillos B con el destornillador.|ドライバーでねじ B を戻します。
+Use Hand to lift the worn leather.|Retire o couro gasto com a Mão.|Retira el cuero gastado con la Mano.|手で摩耗した革を外します。
+Use Replace on the leather in the tray.|Use Trocar no couro da bandeja.|Usa Sustituir en el cuero de la bandeja.|トレイの貼り革を交換。
+Use Hand to fit the new front leather.|Use a Mão para instalar o couro novo.|Usa la Mano para instalar el cuero nuevo.|手で新しい貼り革を取り付けます。
+Use Adjust on the focus lever to check both targets.|Use Ajustar na alavanca de foco e confira os dois alvos.|Usa Ajustar en la palanca de enfoque y revisa ambos blancos.|ピントレバーの調整で両チャートを確認。
+Run the final bench test to sign off.|Faça o teste final para concluir.|Haz la prueba final para terminar.|最終試験で仕上げます。
+An oversized brass screw sits proud in set A.|Parafuso grande de latão saliente no kit A.|Sobresale un tornillo grande de latón en el kit A.|組 A に大きな真ちゅうねじが突出。
+The heads match the seats in the cover.|As cabeças encaixam na tampa.|Las cabezas encajan en la tapa.|ねじ頭がカバーの座に合っています。
+Front cover inspected. It carries the control scales.|Tampa frontal verificada. Ela contém as escalas.|Tapa frontal revisada. Lleva las escalas.|前カバーを確認。操作目盛りがあります。
+Upper lens · Sends light to the finder via a mirror.|Lente superior. Leva luz ao visor por um espelho.|Lente superior. Envía luz al visor mediante un espejo.|上レンズから鏡を介してファインダーへ光を送ります。
+Taking lens clear. This lens forms the image on film.|Lente de captura limpa. Forma a imagem no filme.|Objetivo de toma limpio. Forma la imagen en la película.|撮影レンズは透明。フィルムに像を結びます。
+Lower lens · Haze on the film side of the optical pair.|Lente inferior. Névoa na lente de captura.|Lente inferior. Velo en el objetivo de toma.|下の撮影レンズに曇り。
+Fresh spring and pin.|Mola e pino novos.|Muelle y pasador nuevos.|新品のばねとピン。
+The detent pin has lost its spring pressure.|O pino perdeu a pressão da mola.|El pasador ha perdido la presión del muelle.|爪のピンにばね圧がありません。
+New covering, no cracks.|Revestimento novo, sem rachaduras.|Revestimiento nuevo, sin grietas.|新しい貼り革。ひびなし。
+Cracked leather covers the screws.|O couro rachado cobre os parafusos.|El cuero agrietado cubre los tornillos.|ひび割れた革がねじを覆っています。
+Leaves return freely.|As lâminas voltam livremente.|Las láminas vuelven libremente.|羽根が滑らかに戻ります。
+Residue slows the overlapping shutter leaves.|Resíduos atrasam as lâminas sobrepostas.|Los residuos frenan las láminas superpuestas.|付着物で羽根の動きが遅れています。
+The threaded focus drive moves freely.|A rosca de foco gira livremente.|La rosca de enfoque gira libremente.|ピントねじは滑らかです。
+The threaded drive resists the focus lever.|A rosca resiste à alavanca de foco.|La rosca ofrece resistencia a la palanca.|ねじ部に抵抗があります。
+Lever moves freely. Check alignment against the chart.|Alavanca livre. Confira o alinhamento no alvo.|Palanca libre. Comprueba la alineación en la carta.|レバーは滑らか。チャートで位置を確認。
+The lever resists near the end of its travel.|Resistência no fim do curso.|Resistencia al final del recorrido.|レバーの終端近くで抵抗があります。
+in the tray|na bandeja|en la bandeja|トレイ内
+in tray|na bandeja|en bandeja|トレイ内
+hold the outer cover.|fixam a tampa.|sujetan la tapa.|外カバーを固定。
+New work order.|Nova ordem de serviço.|Nueva orden de trabajo.|新規依頼。
+Back at the repair bench.|De volta à bancada.|De vuelta al banco.|作業台に戻りました。
+Mechanism selected.|Mecanismo selecionado.|Mecanismo seleccionado.|機構を選択。
+Select another sandbox camera.|Escolha outra câmera no modo livre.|Elige otra cámara en modo libre.|別の機種を選択。
+Camera selected.|Câmera selecionada.|Cámara seleccionada.|カメラを選択。
+Open Sandbox first.|Abra o modo livre primeiro.|Abre primero el modo libre.|自由モードを開いてください。
+No change to the selected part.|Peça sem alteração.|Pieza sin cambios.|部品に変化なし。
+Part deformed. Replace it or undo.|Peça deformada. Troque ou desfaça.|Pieza deformada. Sustituye o deshaz.|部品が変形。交換するか元に戻します。
+Replacement fitted.|Substituição concluída.|Sustitución realizada.|交換完了。
+Assembly restored.|Montagem restaurada.|Montaje restaurado.|組立状態を復元。
+All parts moved to the tray.|Todas as peças na bandeja.|Todas las piezas en la bandeja.|全部品をトレイへ。
+Parts returned to their seats.|Peças recolocadas.|Piezas montadas.|部品を戻しました。
+Part detached.|Peça removida.|Pieza retirada.|取り外し完了。
+Part seated.|Peça encaixada.|Pieza encajada.|取り付け完了。
+Use the sandbox controls.|Use os controles do modo livre.|Usa los mandos del modo libre.|自由モードの操作を使用。
+Use Sandbox after sign-off.|Use o modo livre após concluir.|Usa el modo libre tras finalizar.|完了後は自由モードへ。
+Already damaged. Replace or undo.|Já há danos. Troque ou desfaça.|Ya hay daños. Sustituye o deshaz.|破損済み。交換か取り消しを。
+Replace or undo.|Troque ou desfaça.|Sustituye o deshaz.|交換するか元に戻してください。
+Select a component.|Selecione uma peça.|Selecciona una pieza.|部品を選択。
+Part intact.|Peça intacta.|Pieza intacta.|部品は正常です。
+Select Focus drive to move the lever.|Abra Mecanismo de foco para mover a alavanca.|Abre Mando de enfoque para mover la palanca.|ピント機構でレバーを動かします。
+Stiff travel. Service the helicoid before moving closer.|Movimento duro. Revise o helicoide antes de aproximar.|Movimiento duro. Revisa el helicoide antes de acercarte.|動きが重いため先にヘリコイドを整備。
+Focus lever moved.|Alavanca de foco movida.|Palanca de enfoque movida.|ピントレバーを移動。
+Select Film transport on a walk-in order.|Escolha Transporte de filme em um serviço de balcão.|Elige Transporte de película en un trabajo sin cita.|持ち込み依頼でフィルム送りを選択。
+Remove or reset the practice roll first.|Remova ou reinicie o rolo de treino.|Retira o reinicia el rollo de práctica.|練習用フィルムを外すかリセット。
+Latch the back for the light test.|Feche a tampa para testar a vedação.|Cierra la tapa para la prueba de luz.|遮光試験のため裏蓋を閉じます。
+Light enters at the side of the back. Seal split.|Entra luz pela lateral. Vedação rompida.|Entra luz por el lateral. Junta rota.|裏蓋の脇から光漏れ。遮光材が破損。
+Dark chamber. Light seal passed.|Câmara escura. Vedação aprovada.|Cámara oscura. Sellado correcto.|フィルム室は暗く遮光合格。
+Open the empty back first.|Abra a tampa sem filme primeiro.|Abre primero la tapa sin película.|フィルムを抜き裏蓋を開けます。
+Run the light check first.|Teste a vedação primeiro.|Prueba primero el sellado.|先に遮光試験を実施。
+Check the advance with the crank first.|Teste o avanço com a manivela.|Prueba el avance con la manivela.|まずクランクで送りを確認。
+Seal fitted. Close the back and check again.|Vedação instalada. Feche e teste de novo.|Junta instalada. Cierra y vuelve a probar.|遮光材装着。閉じて再確認。
+Arm fitted. Wind once to check engagement.|Braço instalado. Gire para testar o engate.|Brazo instalado. Gira para comprobar el engrane.|アーム装着。一度巻いて連動を確認。
+Winding arm slips. The spool stays still.|O braço patina. O carretel não gira.|El brazo patina. La bobina no gira.|アームが滑り、スプールが回りません。
+Select Film transport first.|Abra Transporte de filme primeiro.|Abre primero Transporte de película.|先にフィルム送りを選択。
+Arm engaged. Advance passed.|Braço engatado. Avanço aprovado.|Brazo engranado. Avance correcto.|アーム連動。送り合格。
+Return to Repair for service actions.|Volte a Reparo para fazer manutenção.|Vuelve a Reparación para intervenir.|整備は修理画面で行います。
+Finder folded.|Visor fechado.|Visor plegado.|ファインダー収納。
+at the test chart.|no alvo de teste.|en la carta de prueba.|試験チャート。
+Release unlocked.|Botão destravado.|Disparador desbloqueado.|ロック解除。
+Release locked.|Botão travado.|Disparador bloqueado.|ボタンをロック。
+Choose a marked setting.|Escolha uma posição marcada.|Elige una posición marcada.|目盛りのある設定を選択。
+The setting levers are on the removed cover.|As alavancas estão na tampa removida.|Las palancas están en la tapa retirada.|設定レバーは外したカバーにあります。
+Positive click.|Clique firme.|Clic firme.|クリック音あり。
+No click between stops.|Sem clique entre posições.|Sin clic entre posiciones.|クリック音なし。
+Already cocked. Press the release.|Já armado. Pressione o botão.|Ya armado. Pulsa el disparador.|準備済み。ボタンを押します。
+Use Film transport to advance the practice roll.|Use Transporte de filme para avançar o rolo.|Usa Transporte de película para avanzar el rollo.|フィルム送りで練習用フィルムを進めます。
+Shutter cocked. Release locked.|Obturador armado. Botão travado.|Obturador armado. Disparador bloqueado.|チャージ完了。ボタンはロック中。
+Shutter cocked. Release ready.|Obturador armado. Botão livre.|Obturador armado. Disparador listo.|チャージ完了。ボタンを押せます。
+Turn the collar to unlock.|Gire o anel para destravar.|Gira el aro para desbloquear.|環を回して解除。
+Shutter at rest. Wind to cock it.|Obturador em repouso. Gire para armar.|Obturador en reposo. Gira para armarlo.|待機中。巻き上げてください。
+Crisp return.|Retorno preciso.|Retorno nítido.|正常に戻りました。
+Late return. The leaves drag.|Retorno lento. Lâminas presas.|Retorno lento. Las láminas rozan.|戻りが遅く、羽根に抵抗があります。
+Reset to start again.|Reinicie para recomeçar.|Reinicia para empezar.|リセットで再開。
+selected|selecionado|seleccionado|選択済み
+Replace damaged optical or focus parts before measuring.|Troque as peças ópticas ou de foco danificadas antes de medir.|Sustituye las piezas ópticas o de enfoque dañadas antes de medir.|測定前に光学系やピント部の破損部品を交換。
+Refit the lens and secure the front cover for the chart.|Recoloque a lente e fixe a tampa para usar o alvo.|Monta el objetivo y fija la tapa para usar la carta.|チャートを使うにはレンズと前カバーを固定。
+Height|Altura|Altura|高さ
+offset|desvio|desvío|ずれ
+divisions|divisões|divisiones|目盛り
+centered|centralizado|centrado|中央
+Test blocked. Replace damaged parts or undo.|Teste bloqueado. Troque as peças danificadas ou desfaça.|Prueba bloqueada. Sustituye las piezas dañadas o deshaz.|試験不可。破損部品を交換するか取り消します。
+Remove the roll and close the back, or reset film.|Remova o rolo e feche a tampa ou reinicie o filme.|Retira el rollo y cierra la tapa o reinicia la película.|フィルムを外して裏蓋を閉じるかリセットします。
+Shutter only|Só obturador|Solo obturador|シャッターのみ
+late shutter|obturador lento|obturador lento|シャッター遅延
+stiff focus|foco duro|enfoque duro|ピント操作が重い
+Failed|Falhou|Fallo|不合格
+Passed|Aprovado|Correcto|合格
+Shutter crisp. Selector clicks again.|Obturador preciso. Seletor com clique.|Obturador preciso. El selector hace clic.|シャッター正常。クリック音あり。
+That part is covered.|A peça está coberta.|La pieza está cubierta.|部品が隠れています。
+Inspect the exposed shutter.|Inspecione o obturador exposto.|Inspecciona el obturador expuesto.|露出したシャッターを点検。
+Correct. The spring presses a pin into each notch. The leaves control timing.|Correto. A mola empurra o pino nas ranhuras. As lâminas controlam o tempo.|Correcto. El muelle empuja el pasador en las muescas. Las láminas controlan el tiempo.|正解。ばねがピンを溝に押し込みます。羽根は時間を制御します。
+Sticky leaves explain the delay. What would make a control click between settings?|Lâminas presas explicam o atraso. O que faria o seletor clicar?|Las láminas pegadas explican el retraso. ¿Qué haría que el selector emitiese un clic?|羽根の粘りは遅れの原因です。クリック音を出す部品は？
+Haze reduces contrast. Look for the part that engages each notch.|A névoa reduz o contraste. Procure a peça que encaixa nas ranhuras.|El velo reduce el contraste. Busca la pieza que encaja en las muescas.|曇りはコントラストを下げます。溝に入る部品を探しましょう。
+Replace the cracked glass first.|Troque primeiro o vidro trincado.|Cambia primero el cristal agrietado.|まず割れたガラスを交換。
+Select a remaining mark.|Selecione uma mancha restante.|Elige una mancha restante.|残った汚れを選択。
+Taking lens clear.|Lente de captura limpa.|Objetivo limpio.|撮影レンズは透明。
+Deposit removed.|Mancha removida.|Mancha eliminada.|汚れ除去。
+Service the drive and secure the cover first.|Revise o mecanismo e fixe a tampa primeiro.|Revisa el mecanismo y fija primero la tapa.|機構を整備し、カバーを固定。
+Optical bench updated.|Banco óptico atualizado.|Banco óptico actualizado.|光学試験台を更新。
+Unknown action.|Ação desconhecida.|Acción desconocida.|不明な操作。
+Move set A to the tray with Driver first.|Leve o kit A à bandeja com a Chave.|Lleva el kit A a la bandeja con el destornillador.|先にドライバーで組 A をトレイへ。
+Matching screws ready in set A.|Parafusos corretos no kit A.|Tornillos correctos en el kit A.|組 A のねじが揃いました。
+No replacement needed here.|Não precisa de troca.|No hace falta sustituir.|交換不要です。
+Lift the worn part into the tray with Hand first.|Leve a peça gasta à bandeja com a Mão.|Lleva la pieza gastada a la bandeja con la Mano.|手で摩耗した部品をトレイに移します。
+Already replaced.|Já foi trocado.|Ya se ha sustituido.|交換済み。
+Fresh front leather ready in the tray.|Couro novo na bandeja.|Cuero nuevo en la bandeja.|新品の前面貼り革がトレイにあります。
+Fresh detent ready in the tray.|Trava nova na bandeja.|Retén nuevo en la bandeja.|新品の爪がトレイにあります。
+refitted.|de volta ao lugar.|en su sitio.|装着済み。
+moved to the tray.|na bandeja.|en la bandeja.|トレイに移動。
+Replace the stripped fastener first.|Troque primeiro o parafuso espanado.|Cambia primero el tornillo pasado.|破損したねじを先に交換。
+Use Driver on the screws.|Use a Chave nos parafusos.|Usa el destornillador en los tornillos.|ねじにはドライバーを使用。
+Refit the cover before its screws.|Recoloque a tampa antes dos parafusos.|Monta la tapa antes de los tornillos.|ねじより先にカバーを戻します。
+The lens is already clear.|A lente já está limpa.|La lente ya está limpia.|レンズは清掃済み。
+Wipe the deposits.|Limpe as manchas.|Limpia las manchas.|汚れを拭きます。
+Use Hand to lift or refit this part.|Use a Mão para retirar ou recolocar a peça.|Usa la Mano para retirar o montar la pieza.|手で部品を取り外し、取り付けます。
+Secure both screw sets before the leather.|Fixe os dois kits antes do couro.|Fija ambos grupos de tornillos antes del cuero.|革の前に両方のねじを固定。
+Both screw sets must be in the tray.|Os dois kits devem estar na bandeja.|Ambos grupos deben estar en la bandeja.|両方のねじをトレイへ。
+Refit the taking lens first.|Recoloque primeiro a lente de captura.|Monta primero el objetivo de toma.|撮影レンズを先に戻します。
+The front cover still surrounds the lens.|A tampa frontal ainda envolve a lente.|La tapa frontal aún rodea el objetivo.|前カバーがレンズを囲んでいます。
+Refit the detent first.|Recoloque primeiro a trava.|Monta primero el retén.|先に爪を戻します。
+This lens feeds the finder. The lower lens needs service.|Esta lente é do visor. Revise a inferior.|Esta lente es del visor. Revisa la inferior.|これはファインダー用です。下のレンズを整備。
+Use Adjust for optical alignment.|Use Ajustar para o alinhamento óptico.|Usa Ajustar para la alineación óptica.|光軸合わせには調整を使用。
+Secure both screw sets before adjusting.|Fixe os dois kits antes do ajuste.|Fija ambos grupos antes de ajustar.|調整前に両方のねじを固定。
+The focus drive still binds. Check the helicoid.|O foco ainda emperra. Confira o helicoide.|El enfoque aún se atasca. Revisa el helicoide.|まだ引っかかります。ヘリコイドを確認。
+Compare the two viewing positions.|Compare as duas posições.|Compara las dos posiciones.|二つの位置を比較。
+Replace the displaced leaf first.|Troque a lâmina deslocada primeiro.|Cambia primero la lámina desplazada.|ずれた羽根を先に交換。
+Clean the leaves. Lubricant here would add drag.|Limpe as lâminas. Lubrificar aqui aumentaria a resistência.|Limpia las láminas. Lubricarlas aumentaría la resistencia.|羽根を清掃。ここに注油すると抵抗が増えます。
+Shutter already clean.|Obturador já limpo.|Obturador ya limpio.|シャッター清掃済み。
+Leaves free. Watch the test cycle.|Lâminas livres. Observe o teste.|Láminas libres. Observa la prueba.|羽根が動きます。試験を観察。
+Use Lubricate on the focus drive.|Use Lubrificar no mecanismo de foco.|Usa Lubricar en el mando de enfoque.|ピント機構に注油します。
+Helicoid already serviced.|Helicoide já revisado.|Helicoide ya revisado.|ヘリコイド整備済み。
+The helicoid now moves both lenses smoothly.|O helicoide move as duas lentes suavemente.|El helicoide mueve ambas lentes con suavidad.|両レンズが滑らかに動くようになりました。
+Open Sandbox for individual parts.|Abra o modo livre para ver peças individuais.|Abre el modo libre para ver piezas individuales.|個別の部品は自由モードで確認。
+Practice camera ready.|Câmera de treino pronta.|Cámara de práctica lista.|練習用カメラの準備完了。
+Open Sandbox from the main menu.|Abra o modo livre no menu principal.|Abre el modo libre en el menú principal.|メインメニューから自由モードを選択。
+Film transport controls|Controles do filme|Controles de película|フィルム操作
+Film transport|Transporte de filme|Transporte de película|フィルム送り
+Winder test|Teste de avanço|Prueba de avance|巻き上げ試験
+Reusable 120 practice roll|Rolo 120 de treino reutilizável|Rollo 120 de práctica reutilizable|再利用可能な練習用120フィルム
+Frame|Quadro|Fotograma|コマ
+Camera back|Tampa traseira|Tapa trasera|裏蓋
+Film path|Trajeto do filme|Recorrido|フィルム経路
+Interlock test|Teste da trava|Prueba de bloqueo|ロック試験
+Light detector|Detector de luz|Detector de luz|光センサー
+Crank drive|Manivela|Manivela|クランク
+Reset film|Reiniciar filme|Reiniciar película|フィルムリセット
+Travel test|Teste de curso|Prueba de recorrido|移動試験
+Follow the brass collar as it turns inside the fixed seat.|Observe o aro de latão girando na base fixa.|Observa el aro de latón girar en el asiento fijo.|固定座の中で回る真ちゅうの環を観察。
+Lever travel|Curso da alavanca|Recorrido de palanca|レバー移動量
+Cutaway on|Em corte|En corte|断面表示
+Cutaway off|Sem corte|Sin corte|外観表示
+Back to repair|Voltar ao reparo|Volver a reparar|修理に戻る
+Focus drive controls|Controles de foco|Controles de enfoque|ピント操作
+Infinity|Infinito|Infinito|無限遠
+Drag to move the standard|Arraste para mover o suporte|Arrastra para mover el soporte|ドラッグでレンズ台を移動
+Near stop|Limite próximo|Tope cercano|最短距離
+Before testing, remove the roll and close the back in Film transport.|Antes de testar, remova o rolo e feche a tampa em Transporte de filme.|Antes de probar, retira el rollo y cierra la tapa en Transporte de película.|試験前にフィルム送りでロールを外し裏蓋を閉じます。
+Film|Filme|Película|フィルム
+Front|Frente|Frontal|正面
+Threads|Rosca|Rosca|ねじ部
+Crank|Manivela|Manivela|クランク
+Drag the leader down|Puxe a ponta do papel para baixo|Arrastra la punta del papel hacia abajo|紙の先端を下にドラッグ
+Click or turn the crank|Clique ou gire a manivela|Pulsa o gira la manivela|クリックかクランク回転
+Retest|Retestar|Repetir|再試験
+Light detected|Luz detectada|Luz detectada|光を検出
+Dark|Escuro|Oscuro|暗い
+Jammed|Travado|Atascado|固着
+Slip|Patina|Patina|滑り
+Engaged|Engatada|Engranada|連動
+No roll|Sem rolo|Sin rollo|未装填
+End|Fim|Fin|終了
+Open|Aberta|Abierta|開
+Latched|Fechada|Cerrada|閉
+Spool above|Carretel em cima|Bobina arriba|上にスプール
+Ready to load|Pronto para carregar|Listo para cargar|装填可能
+Loose leader|Ponta solta|Punta suelta|先端が緩い
+Tail wound|Ponta enrolada|Cola enrollada|巻き取り済み
+Threaded|Encaixado|Enhebrado|差し込み済み
+Taut|Esticado|Tenso|張りあり
+On rails|Nos trilhos|Sobre guías|レール上
+Slipping|Patinando|Patinando|滑り
+At stop|No limite|En el tope|停止位置
+Released|Liberado|Liberado|解除
+Free|Livre|Libre|自由
+Pending|Pendente|Pendiente|未確認
+Winder jammed.|Avanço travado.|Avance atascado.|巻き上げ固着。
+Check the paper and the counter.|Confira o papel e o contador.|Revisa el papel y el contador.|紙とカウンターを確認。
+Drag the lever or use the slider|Arraste a alavanca ou use o controle|Arrastra la palanca o usa el control|レバーをドラッグするかスライダーを操作
+10 ft chart|Alvo a 10 pés|Carta a 10 pies|10フィートのチャート
+Bent arm|Braço torto|Brazo doblado|アーム変形
+Smooth|Suave|Suave|滑らか
+Stiff|Duro|Duro|重い
+Serviced|Revisado|Revisado|整備済み
+Dried grease|Graxa seca|Grasa seca|グリス固化
+Full travel restored.|Curso completo restaurado.|Recorrido completo recuperado.|全域の動作が回復。
+Binding at 55% travel.|Trava em 55% do curso.|Se atasca al 55% del recorrido.|55%で引っかかります。
+Resistance in the threads.|Resistência na rosca.|Resistencia en la rosca.|ねじに抵抗あり。
+Forcing the lever can bend the arm.|Forçar a alavanca pode entortar o braço.|Forzar la palanca puede doblar el brazo.|無理に動かすとアームが曲がります。
+Move the lever between both stops. Watch the carrier slide on the guides.|Mova a alavanca entre os limites. Veja o suporte deslizar.|Mueve la palanca entre los topes. Observa deslizarse el soporte.|両端までレバーを動かしてレンズ台の移動を観察。
+Move the lever to feel the limit. In Repair, lift the front cover and lubricate the helicoid.|Sinta o limite. Em Reparo, retire a tampa frontal e lubrifique o helicoide.|Busca el límite. En Reparación, retira la tapa frontal y lubrica el helicoide.|レバーの限界を確認。修理で前カバーを外しヘリコイドに注油。
+Check light seal|Testar vedação|Probar junta|遮光試験
+Fit new seal|Trocar vedação|Cambiar junta|遮光材交換
+Replace arm|Trocar braço|Cambiar brazo|アーム交換
+Open back|Abrir tampa|Abrir tapa|裏蓋を開く
+Close back|Fechar tampa|Cerrar tapa|裏蓋を閉じる
+Move spool|Mover carretel|Mover bobina|スプール移動
+Load 120|Carregar 120|Cargar 120|120装填
+Thread leader|Prender ponta|Insertar punta|先端を差す
+Wind crank|Girar manivela|Girar manivela|巻き上げ
+Test interlock|Testar trava|Probar bloqueo|ロック試験
+Remove roll|Retirar rolo|Retirar rollo|取り出す
+Return crank|Voltar manivela|Volver al inicio|クランクを戻す
+Wind off|Terminar rolo|Acabar rollo|巻き取る
+Repair bench|Bancada|Banco|作業台
+Reset the practice roll for a dry check. Repairs are kept.|Reinicie o rolo para testar sem filme. Os reparos ficam.|Reinicia el rollo para probar sin película. Se conservan los arreglos.|空で試験するためフィルムをリセット。修理は保持されます。
+Turn the empty crank and check for slip.|Gire sem filme e veja se patina.|Gira sin película y comprueba si patina.|空のまま回して滑りを確認。
+Check for light around the closed back.|Verifique se entra luz pela tampa fechada.|Busca entradas de luz con la tapa cerrada.|裏蓋を閉じ光漏れを確認。
+Latch the back to finish the inspection.|Feche a tampa para concluir a inspeção.|Cierra la tapa para terminar la inspección.|裏蓋を閉じて点検終了。
+Findings recorded. Return to Repair to complete the diagnosis.|Dados registrados. Volte a Reparo para concluir o diagnóstico.|Datos registrados. Vuelve a Reparación para terminar el diagnóstico.|所見を記録。修理に戻って診断を完了。
+Open the empty chamber for service.|Abra a câmara vazia para o reparo.|Abre la cámara vacía para reparar.|空のフィルム室を開き整備します。
+Replace the leaking seal along the back.|Troque a vedação da tampa traseira.|Sustituye la junta de la tapa trasera.|裏蓋の遮光材を交換。
+Exchange the slipping winding arm.|Troque o braço que patina.|Cambia el brazo que patina.|滑る巻き上げアームを交換。
+Latch the back before testing.|Feche a tampa antes do teste.|Cierra la tapa antes de probar.|試験前に裏蓋を閉じる。
+Check the closed back for light.|Teste a vedação com a tampa fechada.|Comprueba el sellado con la tapa cerrada.|裏蓋を閉じて遮光確認。
+Turn the crank to verify the new arm.|Gire a manivela para testar o braço novo.|Gira la manivela para probar el brazo nuevo.|クランクで新しいアームを確認。
+Film checks clear. Return to Repair or try the practice roll.|Testes aprovados. Volte a Reparo ou use o rolo de treino.|Pruebas superadas. Vuelve a Reparación o usa el rollo de práctica.|試験合格。修理に戻るか練習用フィルムを試します。
+Lift the wound roll out of the lower chamber.|Retire o rolo da câmara inferior.|Retira el rollo de la cámara inferior.|下の室から巻き取ったロールを取り出します。
+The tail is clear. Open the back to retrieve the roll.|Ponta livre. Abra a tampa para retirar o rolo.|Cola libre. Abre la tapa para retirar el rollo.|巻き取り完了。裏蓋を開いて取り出します。
+Open the back to check the film path.|Abra a tampa para conferir o trajeto do filme.|Abre la tapa para revisar el recorrido.|裏蓋を開けて経路を確認。
+Move the empty spool to the lower take-up chamber.|Mova o carretel vazio para a câmara inferior.|Mueve la bobina vacía al compartimento inferior.|空スプールを下の巻き取り室へ移動。
+Seat the 120 practice roll in the upper chamber.|Coloque o rolo 120 de treino na câmara superior.|Coloca el rollo 120 de práctica arriba.|上の室に練習用120フィルムを装填。
+Feed the paper leader down into the take-up slot.|Encaixe a ponta do papel na fenda inferior.|Inserta la punta del papel en la ranura inferior.|紙の先端を下の溝へ差します。
+The arrows meet the red dots. Close the back.|Setas nos pontos vermelhos. Feche a tampa.|Flechas en los puntos rojos. Cierra la tapa.|矢印が赤点に一致。裏蓋を閉じる。
+Wind until the start arrows meet the red dots.|Gire até alinhar as setas aos pontos vermelhos.|Gira hasta alinear las flechas con los puntos rojos.|開始矢印が赤点に合うまで巻きます。
+The forward stop caught. Return the handle to its rest.|Chegou ao limite. Volte a manivela ao repouso.|Llegaste al tope. Devuelve la manivela al inicio.|停止位置です。ハンドルを元に戻します。
+Test the interlock to free the crank without exposing film.|Teste a trava para liberar a manivela sem expor o filme.|Prueba el bloqueo para liberar la manivela sin exponer película.|感光させずロック試験でクランクを解除。
+Wind the last of the paper onto the lower spool.|Enrole o restante do papel no carretel inferior.|Enrolla el papel restante en la bobina inferior.|残りの紙を下のスプールに巻き取ります。
+Wind forward to the next frame stop.|Gire até o próximo quadro.|Avanza al siguiente fotograma.|次のコマまで巻き上げます。
+Practice roll reset. Repair progress kept.|Rolo reiniciado. Reparos mantidos.|Rollo reiniciado. Reparaciones guardadas.|フィルムをリセット。修理は保持。
+The leader is loose. Thread it first.|Ponta solta. Prenda primeiro.|Punta suelta. Insértala primero.|先端を先に差し込んでください。
+Match the arrows to the red dots first.|Alinhe primeiro as setas aos pontos vermelhos.|Alinea primero las flechas con los puntos rojos.|先に矢印と赤点を合わせます。
+Back latched. Pressure plate seated.|Tampa fechada. Placa de pressão encaixada.|Tapa cerrada. Placa de presión encajada.|裏蓋を閉じ、圧板が密着。
+Roll in transit. Finish winding or reset the practice roll.|Rolo em uso. Termine de enrolar ou reinicie.|Rollo en uso. Termina de enrollar o reinicia.|巻き取りを終えるかリセットします。
+Back open. Counter reset.|Tampa aberta. Contador zerado.|Tapa abierta. Contador a cero.|裏蓋開。カウンターをリセット。
+Open the back to reach the spool.|Abra a tampa para acessar o carretel.|Abre la tapa para llegar a la bobina.|裏蓋を開けてスプールへ。
+Take-up spool already seated.|Carretel já encaixado.|Bobina ya colocada.|巻き取りスプール装着済み。
+Empty spool seated below.|Carretel vazio embaixo.|Bobina vacía abajo.|空スプールを下に装着。
+Open the back to load film.|Abra a tampa para carregar o filme.|Abre la tapa para cargar película.|装填前に裏蓋を開けます。
+A roll is already in the camera.|Já há um rolo na câmera.|Ya hay un rollo en la cámara.|ロールが入っています。
+Move the empty spool down first.|Mova o carretel vazio para baixo primeiro.|Baja primero la bobina vacía.|空スプールを下へ。
+120 roll seated. Leader free.|Rolo 120 colocado. Ponta livre.|Rollo 120 colocado. Punta libre.|120装填。紙の先端は未固定。
+Open the back and seat a fresh roll first.|Abra a tampa e coloque um rolo novo.|Abre la tapa y coloca un rollo nuevo.|裏蓋を開け新しいロールを装填。
+Leader engaged in the lower slot.|Ponta presa na fenda inferior.|Punta insertada en la ranura inferior.|下の溝に先端を固定。
+Free rotation. No film to engage the frame stop.|Giro livre. Sem filme para acionar a trava.|Giro libre. Sin película para activar el tope.|フィルムがなく自由回転。
+The take-up spool has no grip on the leader.|O carretel não prendeu a ponta.|La bobina no sujeta la punta.|先端がスプールに掛かっていません。
+End of roll. The tail is free.|Fim do rolo. Ponta livre.|Fin del rollo. Cola libre.|ロール終了。末端が外れました。
+Start marks aligned.|Marcas alinhadas.|Marcas alineadas.|開始位置が一致。
+Close the back.|Feche a tampa.|Cierra la tapa.|裏蓋を閉じます。
+Leader taut. Keep winding.|Papel esticado. Continue girando.|Papel tenso. Sigue girando.|紙に張りがあります。さらに巻きます。
+Crank locked. Test the interlock first.|Manivela bloqueada. Teste a trava.|Manivela bloqueada. Prueba el bloqueo.|クランク固定中。ロック試験を行います。
+Handle home.|Manivela em repouso.|Manivela en reposo.|ハンドル復帰。
+Tail wound. Tension released.|Ponta enrolada. Tensão liberada.|Cola enrollada. Tensión liberada.|巻き取り完了。張りがなくなりました。
+Frame stop engaged.|Trava de quadro acionada.|Tope de fotograma activado.|コマ止め作動。
+Wind forward and return the handle first.|Avance e volte a manivela primeiro.|Avanza y devuelve la manivela primero.|先に巻いてハンドルを戻してください。
+Interlock passed. Advance released.|Trava aprovada. Avanço livre.|Bloqueo correcto. Avance libre.|ロック試験合格。巻き上げ可能。
+Open the back first.|Abra a tampa primeiro.|Abre la tapa primero.|裏蓋を先に開きます。
+No film to remove.|Sem filme para retirar.|No hay película que retirar.|フィルムがありません。
+Full roll removed. Empty spool above.|Rolo retirado. Carretel vazio em cima.|Rollo retirado. Bobina vacía arriba.|ロール取り出し。空スプールは上。
+Practice roll removed. Take-up spool below.|Rolo de treino retirado. Carretel embaixo.|Rollo de práctica retirado. Bobina abajo.|練習用ロール取り出し。スプールは下。
+F8 adds a bench snapshot to your notebook. Double-click a component with Select to center it. Examine lets you rotate a tray part. Home restores the view.|F8 guarda uma foto da bancada no caderno. Com Selecionar, clique duas vezes na peça para centralizar. Examinar permite girar peças da bandeja. Home restaura a vista.|F8 guarda una foto del banco en el cuaderno. Con Seleccionar, haz doble clic para centrar una pieza. Examinar permite girar piezas de la bandeja. Inicio restaura la vista.|F8 で作業台の写真をノートに保存。選択中に部品をダブルクリックすると中央に拡大。観察でトレイの部品を回転できます。Home で視点を戻します。
+Q selects. Drag to orbit or press W for orbit only. Hold Shift to pan, ⌘ / Ctrl to interact, or Option / Alt for the moving loupe. E, P and L latch these tools. Scroll under the loupe to vary magnification. X applies force on your next click and can break a part. Undo with ⌘ / Ctrl + Z. Add Shift to redo.|Q seleciona. Arraste para girar ou use W só para girar. Segure Shift para deslocar, ⌘ / Ctrl para interagir e Option / Alt para a lupa. E, P e L fixam esses modos. Role para ajustar a lupa. X força o próximo clique e pode quebrar a peça. ⌘ / Ctrl + Z desfaz. Acrescente Shift para refazer.|Q selecciona. Arrastra para girar o pulsa W solo para girar. Mantén Mayús para desplazar, ⌘ / Ctrl para interactuar y Option / Alt para la lupa. E, P y L fijan estos modos. La rueda ajusta la lupa. X fuerza el próximo clic y puede romper la pieza. ⌘ / Ctrl + Z deshace. Añade Mayús para rehacer.|Q で選択、ドラッグで回転。W は回転専用。Shift で移動、⌘ / Ctrl で操作、Option / Alt でルーペ。E、P、L で各モードに固定します。スクロールで倍率変更。X の次のクリックは力を加えるため破損に注意。⌘ / Ctrl + Z で取り消し、Shift を加えてやり直し。
+Sandbox has two independent cameras. Switch models above the parts list. Select any component or search by name. Drag with Interact to detach and move it. Click again with Interact to refit. Delete toggles removal, I isolates the selection. Use the exploded view to reach buried parts. Choose a mechanism on the shelf. Show mechanism hides unrelated parts. Move the second slider to test travel. Missing or broken drive parts block travel. Check assembly lists incomplete groups.|No modo livre há duas câmeras independentes. Escolha o modelo acima da lista. Busque uma peça pelo nome. Arraste com Interagir para soltar e mover. Clique de novo para recolocar. Delete remove ou repõe. I isola a peça. A vista explodida revela peças ocultas. Escolha um mecanismo, use Ver mecanismo e mova o segundo controle para testar. Danos ou peças ausentes bloqueiam o movimento. Verificar montagem lista grupos incompletos.|El modo libre tiene dos cámaras independientes. Elige el modelo encima de la lista. Busca una pieza por nombre. Arrastra con Interactuar para soltarla y moverla. Pulsa otra vez para montarla. Supr quita o repone. I aísla la pieza. La vista de despiece revela piezas ocultas. Elige un mecanismo, pulsa Ver mecanismo y mueve el segundo control. Los daños y las ausencias bloquean el movimiento. Verificar montaje muestra grupos incompletos.|自由モードの2台は独立しています。一覧の上で機種を変更し、名前で部品を検索。操作モードでドラッグして外し、もう一度クリックして戻します。Delete で着脱、I で単体表示。分解図で内部を確認。機構を選んで表示し、2番目のスライダーで動きを試します。欠品や破損で動作が止まります。組立確認で不備のある箇所を表示。
+Explore freely. Pick up the camera, open the finder and move Focus to bring the 10 ft chart into view. Click the hood, crank, release collar and button directly, or use Camera controls. Cock and unlock in either order. Try different speeds and listen to the return. The release runs a mechanical check without taking a photograph.|Explore à vontade. Pegue a câmera, abra o visor e ajuste o foco no alvo a 10 pés. Use os controles ou clique no visor, na manivela, no anel e no botão. Arme e destrave em qualquer ordem. Varie a velocidade e escute o retorno. O teste não tira fotos.|Explora libremente. Levanta la cámara, abre el visor y enfoca la carta a 10 pies. Usa los controles o pulsa el visor, la manivela, el aro y el botón. Arma y desbloquea en cualquier orden. Cambia la velocidad y escucha el retorno. La prueba no toma fotos.|自由に試せます。カメラを持ち上げファインダーを開き、10フィートのチャートにピントを合わせます。操作部またはフード、クランク、ロック環、ボタンを直接クリック。巻き上げと解除は順不同です。速度を変えて戻り音を確認。撮影は行いません。
+On a customer job, I opens Instruments. Each button takes one reading. Compare the shutter interval, selector click and lever travel with the reference. The far chart tests focus. The near chart tests vertical framing. Click a part under the loupe to inspect it. Press Q to return to Select.|Em uma ordem, I abre Instrumentos. Cada botão faz uma medição. Compare o tempo, o clique e o curso com a referência. O alvo distante testa o foco e o próximo testa o enquadramento vertical. Clique sob a lupa para inspecionar. Q volta a Selecionar.|En una orden, I abre Instrumentos. Cada botón mide una vez. Compara el tiempo, el clic y el recorrido con la referencia. El blanco lejano prueba el enfoque y el cercano el encuadre vertical. Pulsa bajo la lupa para inspeccionar. Q vuelve a Seleccionar.|依頼中は I で測定器を開きます。各ボタンで1回測定。シャッター時間、クリック音、移動量を基準と比較します。遠距離はピント、近距離は縦の構図を確認。ルーペでクリックして点検し、Q で選択に戻ります。
+Before approval, T checks only shutter return. After approval, Bench test checks an assembled camera. With parts in the tray, Test shutter runs a dry cycle only. Use Macro to watch the exposed leaves in slow motion. Reassemble to sign off. You can start service at any time. Pick a tool from the rack or toolbar and click a part or its label. The tray on the mat works like the small one in the panel. Clear bench hides both 3D organizers. Drag to turn it. Macro centers the lower lens. Reset the view to recover hidden labels.|Antes da aprovação, T testa só o retorno do obturador. Depois, o teste de bancada verifica a câmera montada. Com peças na bandeja, só o obturador é testado. Use Macro para ver as lâminas em câmera lenta. Monte tudo antes de concluir. Pode começar a qualquer momento. Escolha a ferramenta e clique na peça ou no nome. As duas bandejas funcionam igual. Liberar mesa oculta os organizadores. Arraste para girar. Macro centraliza a lente inferior. Restaure a vista para recuperar os nomes.|Antes de la aprobación, T solo prueba el retorno del obturador. Después, la prueba de banco verifica la cámara montada. Con piezas en la bandeja solo se prueba el obturador. Usa Macro para ver las láminas a cámara lenta. Monta todo antes de terminar. Puedes empezar en cualquier momento. Elige herramienta y pulsa la pieza o su nombre. Ambas bandejas funcionan igual. Despejar oculta los organizadores. Arrastra para girar. Macro centra la lente inferior. Restablece la vista para recuperar los nombres.|承認前は T でシャッターの戻りのみ試験。承認後は組み立てたカメラを試験します。トレイに部品があればシャッターのみです。マクロで下レンズを中心に羽根を低速で観察。完了前に組み立てます。いつでも工具を選んで部品や名前をクリックできます。両トレイの操作は同じです。工具を隠すと整理台が消えます。ドラッグで回転。視点を戻すと名称が再表示されます。
+Driver moves screw sets. Hand lifts assemblies and worn parts. Click an occupied slot with the same tool to refit it. Use Replace in the tray to exchange a damaged part for a fresh one.|A Chave move parafusos. A Mão retira conjuntos e peças gastas. Use a mesma ferramenta na bandeja para recolocar. Use Trocar na bandeja para substituir peças.|El destornillador mueve tornillos. La Mano retira conjuntos y piezas gastadas. Usa la misma herramienta en la bandeja para montarlos. Usa Sustituir en la bandeja para cambiar piezas.|ドライバーはねじ、手はユニットや摩耗した部品に使います。トレイで同じ工具を使い元に戻します。交換で新品にします。
+Inspect the exposed mechanism for clues. Clean clears deposits. Lubricate frees the threaded focus drive. Use Adjust on the focus lever for both alignment checks. Compare the slowed shutter traces in the report. Test again after reassembly.|Use Inspecionar para procurar pistas, Limpar para remover resíduos e Lubrificar para liberar a rosca. Use Ajustar na alavanca de foco para os dois alvos. Compare os gráficos do obturador no relatório. Teste após remontar.|Usa Inspeccionar para buscar indicios, Limpiar para quitar residuos y Lubricar para soltar la rosca. Usa Ajustar en la palanca de enfoque para ambos blancos. Compara las gráficas del informe. Prueba tras montar.|点検で手がかりを探し、清掃で汚れを取り、注油でねじを滑らかにします。ピントレバーを調整し両方のチャートを確認。報告でシャッター波形を比較し、組立後に再試験。
+Focus drive shows a temporary cutaway. Drag the lever or use its slider. The front moves along its guides as the brass thread turns. Removing the taking lens in Repair also exposes the drive. In Master or practice with Assist off, forcing the lever can bend the arm. Service the drive for full travel.|Mecanismo de foco mostra um corte. Arraste a alavanca ou use o controle. A frente desliza enquanto a rosca gira. Retirar a lente de captura também revela o mecanismo. Em Mestre ou no treino sem guia, forçar pode entortar o braço. Revise o mecanismo para recuperar o curso.|Mando de enfoque muestra una sección. Arrastra la palanca o usa el control. El frontal se desplaza al girar la rosca. Quitar el objetivo también revela el mecanismo. En Maestro o en práctica sin guía, forzar puede doblar el brazo. Revisa el mecanismo para recuperar el recorrido.|ピント機構は断面表示です。レバーかスライダーを動かすとねじが回り前板が移動。撮影レンズを外しても機構が見えます。職人か練習でガイドなしの場合、無理な操作でアームが曲がります。整備して全域を動かせるようにします。
+Film transport uses a reusable 120 roll. Move the empty spool down, load the upper chamber, thread the leader and wind to the red marks. Close the back, wind forward, return the crank and test its interlock. Use Show film path to see each frame advance with the back latched. Repeat for all 12 frames or use Reset film. No images are taken.|O transporte usa um rolo 120 reutilizável. Mova o carretel vazio para baixo, carregue em cima, prenda a ponta do papel e gire até as marcas vermelhas. Feche a tampa, avance, volte a manivela e teste a trava. Ver trajeto mostra o avanço com a tampa fechada. Repita por 12 quadros ou reinicie o filme. Não há fotos.|El transporte usa un rollo 120 reutilizable. Baja la bobina vacía, carga arriba, inserta el papel y gira hasta las marcas rojas. Cierra la tapa, avanza, devuelve la manivela y prueba el bloqueo. Ver recorrido muestra el avance con la tapa cerrada. Repite 12 fotogramas o reinicia la película. No se toman fotos.|フィルム送りには再利用できる120ロールを使います。空スプールを下へ移し、上に装填。紙の先端を差して赤い印まで巻きます。裏蓋を閉じて巻き上げ、クランクを戻しロックを試験。経路表示で裏蓋を閉じても送りを確認できます。12コマ繰り返すかリセットします。撮影は行いません。
+Use 1–7 for tools, T for test, Tab and Enter to interact, arrows to rotate or adjust, Home on the model to recenter and Escape to close a panel. Assist highlights the next tool and target.|1–7 escolhe ferramentas, T testa, Tab e Enter interagem, setas giram ou ajustam, Home centraliza e Esc fecha o painel. O guia indica ferramenta e alvo.|1–7 elige herramientas, T prueba, Tab y Enter interactúan, las flechas giran o ajustan, Inicio centra y Esc cierra el panel. La guía indica herramienta y objetivo.|1～7 で工具、T で試験、Tab と Enter で操作、矢印で回転や調整、Home で中央に戻し、Esc でパネルを閉じます。ガイドが次の工具と対象を示します。
+Type I exterior study with simplified parts based on several variants. Procedures and bench values are fictional. Do not use this puzzle as a repair guide.|Estudo do exterior Tipo I com peças simplificadas de várias versões. Procedimentos e valores fictícios. Não use como guia de reparo.|Estudio exterior del Tipo I con piezas simplificadas de varias versiones. Procedimientos y valores ficticios. No lo uses como guía de reparación.|タイプIの外観と複数機種を参考に簡略化した部品です。手順と数値は架空です。実際の修理には使用しないでください。
+Support each proposed repair with an observation. Record your diagnosis in Work order, obtain approval and return the tested camera. The upper lens feeds the finder. Check the lower lens, slow return, selector, covering, focus travel and near chart. Check for past repairs beneath the covering. Test the advance and back in Film transport.|Registre uma observação por reparo. Anote o diagnóstico na ordem, peça aprovação e entregue a câmera testada. A lente superior alimenta o visor. Confira a inferior, o retorno lento, o seletor, o couro, o foco e o alvo próximo. Procure reparos sob o couro. Teste o avanço e a tampa em Transporte de filme.|Registra un indicio por reparación. Anota el diagnóstico en la orden, pide aprobación y entrega la cámara probada. La lente superior alimenta el visor. Revisa la inferior, el retorno lento, el selector, el cuero, el enfoque y el blanco cercano. Busca reparaciones bajo el cuero. Prueba el avance y la tapa en Transporte de película.|修理ごとに根拠を記録し、伝票で診断と承認を済ませ、試験後に返却します。上レンズはファインダー用です。下レンズ、戻りの遅れ、ダイヤル、貼り革、ピント、近距離チャートを確認。革の下に修理跡がないか調べ、フィルム送りで巻き上げと裏蓋を試験します。
+Dear Workshop,|Olá, pessoal da oficina,|Querido taller,|工房の皆様へ
+This was Dad’s Autocord. I’m using it to make portraits of the people who still work at his print shop. The dial stopped clicking. On slow settings I hear a second sound long after I expect it.|Esta era a Autocord do meu pai. Faço retratos de quem ainda trabalha na gráfica dele. O seletor parou de clicar. Em velocidades baixas, o segundo som demora demais.|Esta era la Autocord de papá. Hago retratos de quienes siguen trabajando en su imprenta. El dial ya no hace clic. A velocidades lentas, el segundo sonido tarda demasiado.|父のオートコードで、今も印刷所で働く人たちを撮っています。ダイヤルの音が消え、低速で二度目の音が遅くなりました。
+There’s a mist on the bottom lens. The focus lever feels stiff, so I left it alone. Up close I keep cutting off the top of the lettering on the shop sign, even when I can see it in the finder.|A lente inferior está embaçada. Não mexi na alavanca de foco porque está dura. De perto, corto o topo das letras da placa mesmo quando aparecem no visor.|La lente inferior está empañada. No toqué la palanca de enfoque porque está dura. De cerca corto la parte superior de las letras del letrero aunque se vean en el visor.|下のレンズが曇り、ピントレバーも重いので触らずにいます。近くではファインダーに見えていても看板の文字の上が切れます。
+Please replace the cracked front leather, but leave the little marks on the body. I know which ones were his.|Troquem o couro rachado da frente, mas deixem as marquinhas no corpo. Sei quais eram dele.|Cambiad el cuero frontal agrietado, pero dejad las marcas del cuerpo. Sé cuáles eran suyas.|ひび割れた前の革は替えてください。父が付けた傷は分かるので残してください。
+The front leather is cracked. The original finish underneath will stay intact.|Couro rachado. O acabamento original será preservado.|Cuero agrietado. Se conservará el acabado original.|貼り革にひび。元の仕上げは保持。
+Checked the shutter release on the bench.|Botão testado na bancada.|Disparador probado en el banco.|レリーズ試験済み。
+The shutter leaves close late.|Lâminas fecham tarde.|Las láminas cierran tarde.|羽根の閉じが遅い。
+The setting lever moves without a click.|Seletor gira sem clicar.|Selector sin clic.|クリック音なし。
+Cleared surface haze from the lower lens. The upper lens feeds the finder.|Névoa removida da lente inferior. A superior alimenta o visor.|Velo eliminado de la lente inferior. La superior alimenta el visor.|下レンズの曇りを除去。上はファインダー用。
+The control cover separates from the standard that carries the two lenses.|A tampa se separa do suporte das duas lentes.|La tapa se separa del soporte de los dos objetivos.|操作カバーは二つのレンズの台から分離。
+Traced the silent selector to a weak detent. It is independent of the sticky leaves.|A trava fraca tirou o clique. Não depende das lâminas presas.|El retén débil anuló el clic. Es independiente del roce de las láminas.|クリック音消失は爪の弱り。羽根の粘りとは別。
+Cleared the leaves. The shutter now closes promptly.|Lâminas limpas. Obturador fecha sem atraso.|Láminas limpias. El obturador cierra sin retraso.|羽根清掃。遅れ解消。
+Fitted a new spring detent. The selector clicks at each stop.|Trava nova. Clique em cada posição.|Retén nuevo. Clic en cada posición.|ばね爪を交換。各位置で音を確認。
+Serviced the threaded focus drive. Both lenses now move together freely.|Foco revisado. As duas lentes se movem livremente.|Enfoque revisado. Ambas lentes se mueven libremente.|整備で両レンズが滑らかに連動。
+Confirmed focus against the reference target.|Foco confirmado no alvo.|Enfoque confirmado en la carta.|基準チャートでピント確認。
+Checked the near framing offset. The upper and lower lenses see the sign from different heights.|Enquadramento próximo conferido. As lentes veem a placa de alturas diferentes.|Encuadre cercano comprobado. Las lentes ven el letrero desde alturas distintas.|近距離のずれを確認。上下レンズで看板を見る高さが違います。
+Replaced the front leather and kept the original body finish.|Couro trocado, acabamento original preservado.|Cuero sustituido, acabado original conservado.|元の仕上げを残して貼り革交換。
+Rosa, the tick is back and the shutter closes on time. The lower glass is clear and the lever moves freely. I saved the wear on the body, just as you asked.|Rosa, o clique voltou e o obturador fecha na hora. A lente está limpa e a alavanca livre. Preservei as marcas como pediu.|Rosa, el clic ha vuelto y el obturador cierra a tiempo. La lente está limpia y la palanca libre. Conservé las marcas como pediste.|ローザさん、クリック音とタイミングが戻りました。レンズは透明でレバーも軽くなり、傷はご希望通り残しました。
+One thing to watch at the print shop — the finder looks from higher up. At close range the lower lens sees less of the top of the sign. Leave a little space above the letters.|Na gráfica, lembre que o visor fica mais alto. De perto, a lente inferior vê menos do topo. Deixe espaço acima das letras.|En la imprenta recuerda que el visor está más alto. De cerca, la lente inferior ve menos de la parte superior. Deja espacio sobre las letras.|印刷所ではファインダーの方が高い点に注意。近くでは看板の上が切れやすいので文字の上に余白を。
+Shutter leaves|Lâminas|Láminas|シャッター羽根
+Spring detent|Trava de mola|Retén de muelle|ばね爪
+The overlapping leaves open and shut late. They control how long light can pass.|As lâminas controlam a passagem de luz e fecham tarde.|Las láminas controlan el paso de luz y cierran tarde.|重なる羽根は光を通す時間を決めます。動作に遅れがあります。
+A pin should spring into the notches as the selector turns. This one slides straight past.|O pino deveria encaixar nas ranhuras, mas passa direto.|El pasador debería encajar en las muescas, pero pasa de largo.|回転時にピンが溝に入るはずですが、通り過ぎます。
+The lower glass forms the image on film. Surface haze scatters light and lowers contrast.|A lente inferior forma a imagem. A névoa dispersa a luz e reduz o contraste.|La lente inferior forma la imagen. El velo dispersa la luz y reduce el contraste.|下レンズが像を結びます。曇りは光を散乱させ、コントラストを下げます。
+Fault study|Estudo de falha|Estudio del fallo|故障調査
+Where did the click go?|Cadê o clique?|¿Dónde está el clic?|クリック音はどこへ？
+Rosa heard a delay and lost the click between settings. Which part explains the missing click?|Rosa percebeu um atraso e perdeu o clique do seletor. Qual peça explica a falta do clique?|Rosa notó un retraso y perdió el clic del selector. ¿Qué pieza explica la falta del clic?|ローザは遅れとクリック音の消失に気付きました。音が消えた原因はどの部品？
+Examine the parts above. You can change your mind.|Examine as peças acima. Você pode mudar de ideia.|Examina las piezas. Puedes cambiar de opinión.|上の部品を調べてください。選び直せます。
+The casting holds the lens carrier and film gate in alignment.|O chassi alinha o suporte das lentes à janela do filme.|El chasis alinea los objetivos con la ventanilla.|本体がレンズ台とフィルム開口部の位置を保ちます。
+The mirror folds the viewing path up to the focusing screen.|O espelho desvia a luz para a tela de foco.|El espejo dirige la luz a la pantalla de enfoque.|鏡で光を上のピントグラスに送ります。
+These controls transmit motion to the shutter and aperture.|Transmitem movimento ao obturador e à íris.|Transmiten movimiento al obturador y al diafragma.|シャッターと絞りに動きを伝えます。
+The lever turns the threaded sleeve. The carrier slides along guides.|A alavanca gira a luva roscada. O suporte desliza nas guias.|La palanca gira el manguito. El soporte se desliza por las guías.|レバーがねじ筒を回し、レンズ台がガイド上を移動。
+The upper lens feeds the finder independently of the film gate.|A lente superior leva luz ao visor sem passar pelo filme.|La lente superior alimenta el visor sin pasar por la película.|上レンズはフィルムとは別にファインダーへ光を送ります。
+The lower lens sits in front of the shutter and film gate.|A lente inferior fica à frente do obturador e da janela do filme.|La lente inferior está delante del obturador y la ventanilla.|下レンズはシャッターとフィルム開口部の前にあります。
+The leaves gate the light path. The timing train controls their return.|As lâminas controlam a luz. As engrenagens controlam o retorno.|Las láminas regulan la luz. Los engranajes controlan el retorno.|羽根が光を遮り、調速機構が戻りを制御。
+The crank advances the roll. The counter indexes on the return stroke.|A manivela avança o rolo. O contador muda no retorno.|La manivela avanza el rollo. El contador cambia al volver.|クランクで巻き上げ、戻りでカウンターが進みます。
+The pressure plate keeps the film seated against the guides.|A placa mantém o filme contra as guias.|La placa mantiene la película contra las guías.|圧板がフィルムをガイドに密着させます。
+The rails guide the backing paper from the upper roll to the lower spool.|Os trilhos guiam o papel do rolo superior ao carretel inferior.|Las guías llevan el papel del rollo superior a la bobina inferior.|レールが裏紙を上から下のスプールへ導きます。
+The fascia protects the mechanism and carries the setting scales.|O painel protege o mecanismo e contém as escalas.|El panel protege el mecanismo y lleva las escalas.|前板は機構を守り、設定目盛りを示します。
+Turning the release collar locks the button independently of the cocking mechanism.|O anel trava o botão sem alterar a armação.|El aro bloquea el botón sin alterar el armado.|チャージ機構とは独立して環でボタンをロックします。
+The screen shows the view from the upper lens. A change in focus moves the sharp point on the test target.|A tela mostra a lente superior. O ajuste de foco muda a nitidez do alvo.|La pantalla muestra la vista superior. El enfoque cambia la nitidez de la carta.|上レンズの像を表示。ピントによりチャートの鮮明な位置が変わります。
+The two windows show the selected shutter speed and aperture.|As janelas mostram velocidade e abertura.|Las ventanas muestran velocidad y apertura.|二つの窓に速度と絞りを表示。
+The plunger slides this link between the guides. Its two pins transmit the stroke.|O êmbolo move a haste entre guias. Dois pinos transmitem o movimento.|El émbolo mueve la biela entre guías. Dos pasadores transmiten el movimiento.|押し棒でリンクが動き、二本のピンが動きを伝えます。
+The link rotates this wheel as the plunger moves.|A haste gira a roda quando o êmbolo se move.|La biela gira la rueda al moverse el émbolo.|押し棒に連動してリンクが歯車を回します。
+The indicator shows the simulated trigger stroke.|O indicador mostra o curso simulado do disparador.|El indicador muestra el recorrido simulado del disparador.|作動部の模擬移動量を表示します。
+The blades move together to vary the opening in the lens.|As lâminas se movem juntas para variar a abertura.|Las láminas se mueven juntas para variar la apertura.|羽根が連動し絞り径を変えます。
+Turning the sleeve advances the carrier. Watch its orange index move against the seat.|Girar a luva avança o suporte. Observe o indicador laranja junto à base.|Al girar el manguito avanza el soporte. Observa la marca naranja junto a la base.|筒を回すとレンズ台が進みます。座に対するオレンジの印を観察。
+The rails let the lens carrier move forward without twisting.|Os trilhos deixam o suporte avançar sem girar.|Las guías permiten avanzar sin girar.|レールがレンズ台のねじれを防ぎます。
+Five overlapping leaves move together to uncover the light path.|Cinco lâminas sobrepostas se movem para deixar a luz passar.|Cinco láminas superpuestas se mueven para dejar pasar luz.|重なった5枚の羽根が連動して光路を開きます。
+Adjacent wheels turn in opposite directions. Smaller wheels turn faster.|Rodas vizinhas giram em sentidos opostos. As menores giram mais rápido.|Ruedas contiguas giran en sentidos opuestos. Las pequeñas giran más rápido.|隣の歯車は逆方向、小さい歯車は高速で回転。
+The spring pushes the pin into the selector to give each setting a positive click.|A mola pressiona o pino no seletor e produz o clique.|El muelle presiona el pasador contra el selector y produce el clic.|ばねがピンを押してクリック音を生みます。
+The plate holds the film flat at the gate when the back closes.|A placa mantém o filme plano ao fechar a tampa.|La placa mantiene plana la película al cerrar la tapa.|裏蓋を閉じると圧板がフィルムを平らに保ちます。
+The release moves the trigger link along two guides.|O botão move a haste por duas guias.|El botón mueve la biela por dos guías.|ボタンでリンクが二本のガイドに沿って移動。
+A separate sighting tube frames the scene above the lens.|Um tubo separado enquadra a cena acima da lente.|Un tubo independiente encuadra la escena sobre la lente.|レンズ上の独立した筒で構図を確認。
+Two quarter-turn locks secure the cover over the trigger link.|Dois fechos prendem a tampa sobre a haste.|Dos cierres fijan la tapa sobre la biela.|二つの留め金がリンク上のカバーを固定。
+The top dials turn the reels inside the body.|Os seletores superiores giram as bobinas internas.|Los diales superiores giran los carretes internos.|上のダイヤルで内部リールが回ります。
+The lens barrel sits on the cover above the trigger link.|O tubo da lente fica na tampa acima da haste.|El barril va en la tapa sobre la biela.|鏡筒はリンク上のカバーにあります。
+The rear shell shields the film compartment from light.|A carcaça traseira protege o filme da luz.|La carcasa trasera protege la película de la luz.|背面外装がフィルム室を遮光します。
+This 3D camera needs WebGL 2. Open this page in a browser with hardware acceleration enabled.|A câmera 3D requer WebGL 2. Use um navegador com aceleração de hardware.|La cámara 3D requiere WebGL 2. Usa un navegador con aceleración de hardware.|3D カメラには WebGL 2 が必要です。ハードウェアアクセラレーションを有効にしてください。

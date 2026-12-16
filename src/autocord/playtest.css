@@ -1,0 +1,90 @@
+#keyline #fps{color:var(--teal);white-space:nowrap}
+#keyline #journal{font:inherit;white-space:nowrap;color:#f8dab6}
+#journal .icon{width:15px;height:15px}
+#keyline #journal:hover,#tray #study:hover{color:var(--gold)}
+#keyline #hoverName{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+#keyline>:not(#hoverName){flex-shrink:0}
+#tray #study{color:var(--teal);font-size:12px;margin-left:auto;margin-right:10px}
+#specimen{position:absolute;bottom:14px;right:16px;background:#22262a;z-index:7;display:flex;gap:12px;border-radius:5px;padding:6px 12px}
+#specimen button{color:var(--teal);font-size:14px}
+#stage[data-specimen] :is(#benchViews,#gestures,#quickDrive,#labels,#faults,#threadDetail){display:none}
+#stage[data-specimen] #model{cursor:grab!important}
+#stage[data-pointer=interact] #model{cursor:var(--interaction,grab)!important}
+#sandboxSetup{color:#f5f3ed;background:#24282b;border:1px solid #52585a;border-radius:8px;padding:26px;width:min(590px,94vw);overflow:auto;max-height:92vh}
+#sandboxSetup h2{font-size:28px;margin:0 0 10px}
+#sandboxSetup p{color:#c4cbd0;font-size:14px;margin:10px 0 14px}
+#sandboxSetup button,#sandbox #setFaults{background:#3a4045;color:#ffb26f;padding:9px;font-size:14px}
+#sandboxSetup .practiceSet{margin-top:20px;border-top:1px solid #ffffff26;padding-top:18px}
+#sandboxSetup .practiceSet h3{margin:0}
+#sandboxSetup .faultGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+#sandboxSetup label{font-size:14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+#sandboxSetup input{accent-color:var(--gold);appearance:auto;width:16px;height:16px}
+#sandboxSetup .faultButtons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#sandboxSetup #startDrill{color:#191b1e;background:var(--gold)}
+#sandbox #setFaults{font-size:12px;white-space:nowrap;padding:5px 8px}
+#sandbox .boxTitle{gap:6px;flex-wrap:wrap}
+#desk.welcome #browseNotes{display:none;position:absolute;top:4.5%;left:5%;color:#ffcf98}
+body[data-has-notes] #desk.welcome #browseNotes{display:flex}
+:root:not(:lang(en)) .handleRow button{font-size:11.5px;gap:5px;padding-inline:6px}
+:root:not(:lang(en)) #service #checks{font-size:12px;line-height:1.25}
+:root:not(:lang(en)) .tag span{font-size:11.5px;white-space:nowrap}
+:root:not(:lang(en)) #keyline{gap:12px}
+:root:not(:lang(en)) #lab #stations button{padding-inline:8px;white-space:nowrap}
+:root:not(:lang(en)) #stations .icon{display:none}
+:root:not(:lang(en)) #lab .feedback p{line-height:1.28}
+:root:not(:lang(en)) #filmTools button{font-size:12px}
+:root:not(:lang(en)) #service #job button{padding-inline:6px;gap:5px}
+:root:not(:lang(en)) #service #readReport{font-size:11.5px}
+:root:not(:lang(en)) #service .slots button{font-size:10px}
+:root:not(:lang(en)) #instrumentRow button{padding-inline:6px}
+:root:not(:lang(en)) #service #checks:has(:nth-child(9)){font-size:11px;grid-template-columns:repeat(3,minmax(0,1fr))}
+:root:not(:lang(en)) #service #checks span{white-space:normal}
+@media(max-width:1270px){
+  :root:not(:lang(en)) .brand b,:root:not(:lang(en)) #keyline span:not(#hoverName){display:none}
+  :root:not(:lang(en)) #lab #stations button{font-size:12px;padding-inline:6px}
+  :root:not(:lang(en)) header{gap:6px;padding-inline:9px}
+  :root:not(:lang(en)) nav button{padding-inline:5px}
+  :root:not(:lang(en)) #lab #help .icon,:root:not(:lang(en)) #guideMode .icon{display:none}
+}
+@media(max-height:750px){
+ :root:not(:lang(en)) #lab #service>section:not(.feedback),:root:not(:lang(en)) #lab #service>.actions{padding-block:6px}
+ :root:not(:lang(en)) #service #physical .sectionTitle{margin-bottom:5px}
+ :root:not(:lang(en)) #service .feedback{min-height:46px}
+ :root:not(:lang(en)) #service .feedback p{font-size:12px}
+}
+#desk .menuBase #manageSaves{color:#efeee4;font:500 13px var(--mono);gap:9px;border:1px solid #ffffff29;border-radius:4px;background:#0b141380;min-height:34px;padding:6px 12px}
+#desk .menuBase #manageSaves:hover{color:#ffc485;background:#233934}
+#manageSaves svg{color:#ffac60;width:16px;height:16px}
+#desk .menuBase span:before{display:none}
+#version{color:#ffbe82}
+#backups{width:min(510px,94vw);padding:28px;background:#22272b;border:1px solid #4c5355;border-radius:9px;color:white}
+#backups h2{font-size:30px;letter-spacing:-.035em;margin:12px 0}
+#backups p{font-size:16px;color:#c4cbd0;line-height:1.4;margin:8px 0}
+#backups .saveButtons{display:flex;gap:9px;margin:19px 0 12px}
+#backups button{font-size:15px;padding:11px 13px;background:#373e43;border-radius:5px}
+#backups button:hover{background:#525d61}
+#backups button:disabled{opacity:.4}
+#backups #exportSave,#backups #restoreSave{background:#ffa050;color:#141a1b}
+#backups #saveNotice{display:block;margin-top:18px;white-space:pre-line;color:#ffc286;font-size:15px}
+#backups .saveButtons:last-child{border-top:1px solid var(--line);padding-top:18px;margin-bottom:0;justify-content:space-between}
+@media(max-width:750px){.menuBase span:not(#version){display:none}}
+
+.betaTag{display:inline-flex;align-items:center;letter-spacing:.09em;font:500 12px/1.2 var(--mono);text-transform:uppercase;background:#ff9a4714;color:#ffaf6d;border:1px solid #ff9a4780;border-radius:4px;padding:3px 7px}
+#desk #about{font-size:14px;background:transparent;padding:6px 0;min-height:34px;gap:8px}
+#desk #about:hover{color:#ffbb80}
+#desk #version{font:500 13px var(--mono);border-left:1px solid #ffffff42;padding-left:12px;margin-left:4px}
+#desk.about{width:min(535px,94vw);padding:clamp(22px,3vw,36px)}
+#desk.about .wordmark{font-size:23px;gap:9px}
+#desk.about h2{font-size:clamp(38px,4vw,56px);margin:4px 0;letter-spacing:-.06em}
+#desk.about h2 span{color:var(--gold)}
+#desk.about .byline{color:#d1d9d7;font-size:16px;margin-bottom:28px}
+#desk.about .code{font-size:13px}
+#desk.about section{border-top:1px solid var(--line);margin-top:12px;padding-top:14px}
+#desk.about h3{font:500 14px var(--mono);margin-bottom:8px}
+#desk.about ul{padding-left:18px;margin:0;font-size:15px;line-height:1.45;color:#c5cecb}
+#desk.about li+li{margin-top:5px}
+#desk.about li::marker{color:#92caba}
+#desk.about a{color:#9edecf;text-underline-offset:4px;font-weight:580;font-size:15px;margin-right:auto}
+#desk.about a:hover{color:#d3fbee}
+#desk.about #closeAbout{min-width:92px}
+@media(max-width:550px){#desk .menuBase #about #version{display:none}}

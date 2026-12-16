@@ -1,0 +1,291 @@
+Driver|Chave|Destornillador|ドライバー
+Hand|Mão|Mano|手
+Clean|Limpar|Limpiar|清掃
+Lubricate|Lubrificar|Lubricar|注油
+Replace|Trocar|Sustituir|交換
+Adjust|Ajustar|Ajustar|調整
+Screws A|Parafusos A|Tornillos A|ねじ A
+Screws B|Parafusos B|Tornillos B|ねじ B
+Taking lens|Lente de captura|Objetivo de toma|撮影レンズ
+Viewing lens|Lente do visor|Objetivo visor|ファインダーレンズ
+Leaf shutter|Obturador central|Obturador central|レンズシャッター
+Detent|Trava|Retén|爪
+Helicoid|Helicoide|Helicoide|ヘリコイド
+Focus lever|Alavanca de foco|Palanca de enfoque|ピントレバー
+Bent focus arm|Braço de foco torto|Brazo de enfoque doblado|ピントアーム変形
+Jammed winder|Avanço travado|Avance atascado|巻き上げ不良
+Displaced shutter leaf|Lâmina deslocada|Lámina desplazada|シャッター羽根のずれ
+Cracked glass|Vidro trincado|Cristal agrietado|ガラス割れ
+Stripped fastener|Parafuso espanado|Tornillo pasado|ねじ山破損
+Selector click|Clique do seletor|Clic del dial|クリック音
+Leather|Couro|Cuero|貼り革
+Parallax|Paralaxe|Paralaje|視差
+Light seal|Vedação|Sellado|遮光材
+Advance|Avanço|Avance|巻き上げ
+Fasteners|Parafusos|Tornillos|固定ねじ
+Body|Corpo|Cuerpo|本体
+Finder|Visor|Visor|ファインダー
+Controls|Controles|Mandos|操作部
+Focus|Foco|Enfoque|ピント
+Shutter|Obturador|Obturador|シャッター
+Winder|Avanço|Avance|巻き上げ機構
+Back|Tampa traseira|Tapa trasera|裏蓋
+Film gate|Janela do filme|Ventanilla|フィルム開口部
+Focus drive|Mecanismo de foco|Mando de enfoque|ピント機構
+Film advance|Avanço do filme|Avance de película|フィルム送り
+Aperture|Abertura|Apertura|絞り
+Sandbox camera|Câmera do modo livre|Cámara del modo libre|自由モードのカメラ
+Parts|Peças|Piezas|部品
+Tray|Bandeja|Bandeja|トレイ
+Find part or ID|Buscar peça ou ID|Buscar pieza o ID|部品名か ID で検索
+Find part|Buscar peça|Buscar pieza|部品を検索
+Assembly status|Estado da montagem|Estado del montaje|組立状態
+All|Todas|Todas|すべて
+Installed|Instalado|Instalado|取付済み
+Removed|Removido|Retirado|取外し済み
+Damaged|Danificado|Dañado|破損
+Model parts|Peças do modelo|Piezas del modelo|機種別部品
+No matching parts|Nenhuma peça encontrada|Sin coincidencias|該当部品なし
+Isolate|Isolar|Aislar|単体表示
+Remove|Remover|Retirar|取り外す
+Refit|Recolocar|Montar|取り付ける
+Exploded view|Vista explodida|Vista de despiece|分解図
+Test mechanism|Testar mecanismo|Probar mecanismo|機構試験
+Test travel|Testar curso|Probar recorrido|動作範囲
+Disassemble all|Desmontar tudo|Desmontar todo|全分解
+Refit all|Montar tudo|Montar todo|全組立
+Check assembly|Verificar montagem|Verificar montaje|組立確認
+See body|Ver corpo|Ver cuerpo|本体を見る
+See tray|Ver bandeja|Ver bandeja|トレイを見る
+out|fora|fuera|取り外し
+Seated|Encaixado|Encajado|装着
+Intact|Intacto|Intacto|正常
+Show all|Ver tudo|Ver todo|全体表示
+travel|de curso|de recorrido|移動量
+Assembly complete. All modeled parts are seated and intact.|Montagem completa. Todas as peças encaixadas e intactas.|Montaje completo. Todas las piezas encajadas e intactas.|組み立て完了。すべての部品が正常に取り付けられています。
+blocked|bloqueado|bloqueado|動作不可
+unavailable|indisponível|no disponible|利用不可
+ready|pronto|listo|準備完了
+Move the slider to test travel.|Mova o controle para testar o curso.|Mueve el control para probar el recorrido.|スライダーで動きを確認。
+Faults|Falhas|Fallos|故障
+Fault lab|Simular falhas|Simular fallos|故障の設定
+Disable a component in the selected mechanism. Test its travel, find the fault and replace the part.|Danifique uma peça do mecanismo. Teste o curso, localize a falha e troque a peça.|Daña una pieza del mecanismo. Prueba el recorrido, localiza el fallo y sustituye la pieza.|選んだ機構の一部を故障させます。動きを試して不具合を見つけ、部品を交換しましょう。
+Add fault|Criar falha|Crear fallo|故障を追加
+Restore camera|Restaurar câmera|Restaurar cámara|カメラを復元
+Choose faults for a fresh repair camera. Leave all unchecked for a working camera. This replaces your practice repair only.|Escolha falhas para um novo treino. Sem falhas, a câmera funciona normalmente. Só o reparo de treino será substituído.|Elige fallos para una práctica nueva. Sin fallos, la cámara funciona bien. Solo se reemplaza la reparación de práctica.|練習用カメラの故障を選びます。未選択なら正常です。練習用の修理状態だけが置き換わります。
+Start repair|Iniciar reparo|Iniciar reparación|修理開始
+No faults.|Sem falhas.|Sin fallos.|故障なし。
+Main casting|Chassi|Chasis|本体鋳物
+Inner side wall|Parede lateral interna|Pared lateral interna|側面内壁
+Front bulkhead|Divisória frontal|Tabique frontal|前面隔壁
+Light tunnel wall|Parede do túnel óptico|Pared del túnel óptico|光路壁
+Base plate|Placa da base|Placa base|底板
+Top trim|Friso superior|Moldura superior|上部飾り
+Top casting|Chassi superior|Chasis superior|上部鋳物
+Tripod mount|Encaixe do tripé|Montura de trípode|三脚座
+Thread insert|Bucha roscada|Inserto roscado|ねじブッシュ
+Socket collar|Aro do soquete|Aro de conexión|ソケット環
+Foot|Pé|Pie|脚
+Side plate|Placa lateral|Placa lateral|側板
+Side leather|Couro lateral|Cuero lateral|側面貼り革
+Strap bracket|Suporte da alça|Soporte de correa|ストラップ金具
+Strap lug|Olhal da alça|Anilla de correa|吊り金具
+Lug cap|Tampa do olhal|Tapa de anilla|金具キャップ
+Slotted screw|Parafuso de fenda|Tornillo ranurado|すり割りねじ
+Accessory shoe|Sapata de acessórios|Zapata de accesorios|アクセサリーシュー
+Shoe rail|Trilho da sapata|Guía de zapata|シューレール
+Edge trim|Friso da borda|Moldura del borde|縁飾り
+Mirror box floor|Base da caixa do espelho|Base de caja del espejo|ミラー室底板
+Reflex mirror|Espelho reflex|Espejo réflex|反射鏡
+Mirror clip|Presilha do espelho|Clip de espejo|鏡押さえ
+Screen support|Suporte da tela|Soporte de pantalla|スクリーン台
+Retaining frame|Moldura de fixação|Marco de sujeción|押さえ枠
+Finder fascia|Painel do visor|Panel del visor|ファインダー前板
+Badge surround|Moldura do emblema|Marco del emblema|銘板枠
+Nameplate|Placa de identificação|Placa de identificación|銘板
+Hood base|Base do capuz|Base del capuchón|フード台
+Focusing screen|Tela de foco|Pantalla de enfoque|ピントグラス
+Side blind|Anteparo lateral|Pantalla lateral|側面遮光板
+Rear blind|Anteparo traseiro|Pantalla trasera|後部遮光板
+Finder hood|Capuz do visor|Capuchón del visor|ファインダーフード
+Hood leather|Couro do capuz|Cuero del capuchón|フード貼り革
+Sight flap|Aba da mira|Solapa de mira|透視窓蓋
+Sight leather|Couro da mira|Cuero de mira|透視窓貼り革
+Hood latch|Fecho do capuz|Cierre del capuchón|フード留め
+Transfer wheel|Engrenagem de transmissão|Rueda de transmisión|伝達歯車
+Axle|Eixo|Eje|軸
+Thrust washer|Arruela de encosto|Arandela de empuje|スラスト座金
+Crank base|Base da manivela|Base de manivela|クランク台
+Outer bezel|Aro externo|Aro exterior|外枠
+Hub plate|Placa do cubo|Placa de buje|ハブ板
+Hub insert|Inserto do cubo|Inserto de buje|ハブ芯
+Crank scale|Escala da manivela|Escala de manivela|クランク目盛り
+Hub trim|Friso do cubo|Moldura de buje|ハブ飾り
+Crank hub|Cubo da manivela|Buje de manivela|クランクハブ
+Winding arm|Braço de avanço|Brazo de avance|巻き上げアーム
+Grip pivot|Pivô da empunhadura|Pivote de empuñadura|つまみ支点
+Crank grip|Empunhadura da manivela|Empuñadura de manivela|クランクつまみ
+Hub cap|Tampa do cubo|Tapa de buje|ハブ蓋
+Hub pin|Pino do cubo|Pasador de buje|ハブピン
+Crank rest|Apoio da manivela|Apoyo de manivela|クランク受け
+Rest pin|Pino de apoio|Pasador de apoyo|受けピン
+Drive washer|Arruela de transmissão|Arandela de transmisión|駆動座金
+Counter bezel|Aro do contador|Aro de contador|計数窓枠
+Frame counter|Contador de quadros|Contador de fotogramas|枚数計
+Interlock window|Janela da trava|Ventana de bloqueo|ロック確認窓
+Indicator flag|Marcador|Indicador|表示片
+Back shell|Carcaça traseira|Carcasa trasera|裏蓋外装
+Pressure spring|Mola de pressão|Muelle de presión|圧力ばね
+Pressure plate|Placa de pressão|Placa de presión|圧板
+Door seal|Vedação da tampa|Junta de tapa|裏蓋遮光材
+Plate clip|Presilha da placa|Clip de placa|板留め
+Roll shield|Proteção do rolo|Protector del rollo|フィルム保護板
+Rear leather|Couro traseiro|Cuero trasero|背面貼り革
+Dial bezel|Aro do seletor|Aro del dial|ダイヤル枠
+Film reminder scale|Escala de filme|Escala de película|フィルム覚え目盛り
+Reminder knob|Botão de lembrete|Mando recordatorio|覚えダイヤル
+Hinge sleeve|Bucha da dobradiça|Casquillo de bisagra|蝶番筒
+Hinge pin|Pino da dobradiça|Pasador de bisagra|蝶番軸
+Latch|Fecho|Cierre|留め金
+Latch insert|Inserto do fecho|Inserto del cierre|留め金芯
+Spool knob seat|Base do botão do carretel|Base del mando de bobina|スプールノブ台
+Spool knob|Botão do carretel|Mando de bobina|スプールノブ
+Knob rim|Aro do botão|Aro del mando|つまみ縁
+Knob cap|Tampa do botão|Tapa del mando|つまみ蓋
+Knob grip|Pegador do botão|Agarre del mando|つまみ握り
+Rear casting|Chassi traseiro|Chasis trasero|後部鋳物
+Side baffle|Defletor lateral|Deflector lateral|側面遮光壁
+Gate baffle|Defletor da janela|Deflector de ventanilla|開口部遮光壁
+Rear lens seat|Assento da lente traseira|Asiento de lente trasera|後玉座
+Rear retainer|Retentor traseiro|Retén trasero|後部押さえ
+Rear glass|Vidro traseiro|Cristal trasero|後部ガラス
+Chamber wall|Parede da câmara|Pared de cámara|フィルム室壁
+Chamber crossbar|Travessa da câmara|Travesaño de cámara|フィルム室横桟
+Rail support|Suporte do trilho|Soporte de guía|レール台
+Film guide|Guia do filme|Guía de película|フィルムガイド
+Inner rail|Trilho interno|Carril interior|内レール
+Outer rail|Trilho externo|Carril exterior|外レール
+Edge strip|Faixa da borda|Tira del borde|縁帯
+Start dot|Ponto inicial|Punto inicial|開始位置マーク
+Rail screw|Parafuso do trilho|Tornillo de guía|レールねじ
+Spool pin|Pino do carretel|Pasador de bobina|スプールピン
+Spindle bracket|Suporte do eixo|Soporte de eje|軸受け金具
+Guide roller|Rolete guia|Rodillo guía|ガイドローラー
+Roller end cap|Tampa do rolete|Tapa de rodillo|ローラー端蓋
+Spool shaft|Eixo do carretel|Eje de bobina|スプール軸
+Spool flange|Flange do carretel|Brida de bobina|スプールつば
+Spool rim|Aro do carretel|Aro de bobina|スプール縁
+Spool key|Encaixe do carretel|Llave de bobina|スプールキー
+Supply seat|Base do rolo|Asiento del rollo|供給側受け
+Carrier casting|Chassi do suporte|Bastidor del soporte|繰り出し枠
+Carrier plate|Placa do suporte|Placa del soporte|支持板
+Guide rail|Trilho guia|Carril guía|ガイドレール
+Guide bridge|Ponte guia|Puente guía|ガイド橋
+Control support|Suporte do controle|Soporte del mando|操作部支持台
+Bridge bush|Bucha da ponte|Casquillo de puente|橋部ブッシュ
+Brace|Reforço|Refuerzo|補強材
+Upper bush|Bucha superior|Casquillo superior|上ブッシュ
+Threaded sleeve|Luva roscada|Manguito roscado|ねじ筒
+Index collar|Aro indicador|Aro indicador|指標環
+Sleeve collar|Aro da luva|Aro del manguito|筒環
+Bearing ring|Anel do mancal|Anillo de cojinete|軸受け環
+Drive arm|Braço de acionamento|Brazo impulsor|駆動アーム
+Arm rivet|Rebite do braço|Remache del brazo|アームリベット
+Drive sector|Setor de acionamento|Sector impulsor|駆動扇形歯車
+Distance scale|Escala de distância|Escala de distancia|距離目盛り
+Lever pivot|Pivô da alavanca|Pivote de palanca|レバー支点
+Focus arm|Braço de foco|Brazo de enfoque|ピントアーム
+Lever grip|Ponta da alavanca|Empuñadura de palanca|レバーつまみ
+Grip cap|Tampa da empunhadura|Tapa de empuñadura|握り蓋
+Fixed seat|Base fixa|Asiento fijo|固定座
+Seat collar|Aro da base|Aro del asiento|座環
+Lower guide pin|Pino guia inferior|Pasador guía inferior|下ガイドピン
+Guide bush|Bucha guia|Casquillo guía|ガイドブッシュ
+Upper barrel|Tubo superior|Tubo superior|上部鏡筒
+Upper guide pin|Pino guia superior|Pasador guía superior|上ガイドピン
+Shutter body|Corpo do obturador|Cuerpo del obturador|シャッター本体
+Shutter rim|Aro do obturador|Aro del obturador|シャッター枠
+Timing plate|Placa de temporização|Placa de temporización|調速板
+Timing sector|Setor de temporização|Sector de temporización|調速扇形歯車
+Sector guide|Guia do setor|Guía del sector|扇形歯車ガイド
+Timing wheel|Roda de temporização|Rueda de temporización|調速歯車
+Gear retainer|Retentor de engrenagem|Retén de engranaje|歯車押さえ
+Return wire|Fio de retorno|Alambre de retorno|戻し線
+Wire post|Pino do fio|Poste de alambre|線留め支柱
+Locator pin|Pino de posição|Pasador de posición|位置決めピン
+Pin bush|Bucha do pino|Casquillo de pasador|ピンブッシュ
+Blade housing|Alojamento das lâminas|Caja de láminas|羽根室
+Blade spacer|Espaçador das lâminas|Separador de láminas|羽根間隔板
+Rear mask|Máscara traseira|Máscara trasera|後部マスク
+Shutter leaf|Lâmina do obturador|Lámina del obturador|シャッター羽根
+Detent bracket|Suporte da trava|Soporte del retén|爪支持金具
+Detent seat|Base da trava|Asiento del retén|爪座
+Detent spring|Mola da trava|Muelle del retén|爪ばね
+Index pin|Pino indicador|Pasador indicador|指標ピン
+Front cover|Tampa frontal|Tapa frontal|前カバー
+Fascia plate|Painel frontal|Panel frontal|前板
+Fastener seat|Assento do parafuso|Asiento de tornillo|ねじ座
+Bridge bezel|Aro da ponte|Aro de puente|橋部枠
+Mount base|Base do encaixe|Base de montura|取付台
+Mount trim|Friso do encaixe|Moldura de montura|取付飾り
+Lens surround|Moldura da lente|Marco de lente|レンズ枠
+Inner trim|Friso interno|Moldura interior|内飾り
+Settings window|Janela de ajustes|Ventana de ajustes|設定窓
+Index socket|Encaixe do indicador|Alojamiento del indicador|指標受け
+Index dot|Ponto indicador|Punto indicador|指標点
+Front leather|Couro frontal|Cuero frontal|前面貼り革
+Setting lever|Alavanca de ajuste|Palanca de ajuste|設定レバー
+Lever cap|Tampa da alavanca|Tapa de palanca|レバー蓋
+Release barrel|Tubo do disparador|Tubo del disparador|レリーズ筒
+Release lock|Trava do disparador|Bloqueo del disparador|レリーズロック
+Release button|Botão disparador|Botón disparador|レリーズボタン
+Release insert|Inserto do disparador|Inserto del disparador|レリーズ芯
+Flash socket|Conector do flash|Conector de flash|フラッシュ端子
+Insulator|Isolante|Aislante|絶縁体
+Contact collar|Aro do contato|Aro de contacto|接点環
+Lens barrel|Tubo da lente|Barril del objetivo|鏡筒
+Inner barrel|Tubo interno|Tubo interior|内筒
+Element spacer|Espaçador óptico|Separador óptico|レンズ間隔環
+Rear element|Elemento traseiro|Elemento trasero|後玉
+Retaining seat|Base de fixação|Base de sujeción|押さえ座
+Bayonet ring|Anel de baioneta|Anillo de bayoneta|バヨネット環
+Mount collar|Aro do encaixe|Aro de montura|マウント環
+Engraved ring|Anel gravado|Anillo grabado|刻印環
+Bayonet lug|Ressalto da baioneta|Saliente de bayoneta|バヨネット爪
+Glass retainer|Retentor do vidro|Retén de cristal|ガラス押さえ
+Spacer ring|Anel espaçador|Anillo separador|間隔環
+Inner lip|Borda interna|Borde interior|内縁
+Front glass|Vidro frontal|Cristal frontal|前玉
+Top deck|Painel superior|Panel superior|天板
+Bottom plate|Placa inferior|Placa inferior|底板
+Strap loop|Argola da alça|Anilla de correa|吊り環
+Case pin|Pino da carcaça|Pasador de carcasa|外装ピン
+Shoe insert|Inserto da sapata|Inserto de zapata|シュー中板
+Format plate|Placa de formato|Placa de formato|形式板
+Enamel badge|Emblema esmaltado|Emblema esmaltado|琺瑯バッジ
+Finder tube|Tubo do visor|Tubo del visor|ファインダー筒
+Finder window|Janela do visor|Ventana del visor|ファインダー窓
+Rewind dial|Seletor de rebobinar|Dial de rebobinado|巻き戻しダイヤル
+Dial cap|Tampa do seletor|Tapa de dial|ダイヤル蓋
+Dial screw|Parafuso do seletor|Tornillo de dial|ダイヤルねじ
+Winding dial|Seletor de avanço|Dial de avance|巻き上げダイヤル
+Reel|Bobina|Carrete|リール
+Lock A|Fecho A|Cierre A|ロック A
+Lock socket|Encaixe do fecho|Alojamiento del cierre|ロック受け
+Corner cap|Canto protetor|Tapa de esquina|角蓋
+Lock B|Fecho B|Cierre B|ロック B
+Link guide|Guia da haste|Guía de biela|リンクガイド
+Star wheel|Roda estrela|Rueda de estrella|星形歯車
+Guide spindle|Eixo guia|Eje guía|ガイド軸
+Plunger collar|Aro do êmbolo|Aro del émbolo|押し棒環
+Plunger|Êmbolo|Émbolo|押し棒
+Lamp seat|Base da lâmpada|Base de lámpara|ランプ座
+Click indicator|Indicador de clique|Indicador de clic|クリック表示
+Link housing|Alojamento da haste|Caja de biela|リンク室
+Link recess|Rebaixo da haste|Hueco de biela|リンク溝
+Link seat|Base da haste|Asiento de biela|リンク座
+Trigger link|Haste do disparador|Biela de disparo|作動リンク
+Link pin|Pino da haste|Pasador de biela|リンクピン
+Barrel trim|Friso do tubo|Moldura del tubo|鏡筒飾り
+Ring pin|Pino do anel|Pasador de anillo|環ピン
+Aperture leaf|Lâmina da íris|Lámina del diafragma|絞り羽根
