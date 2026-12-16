@@ -2,7 +2,8 @@ import { defective } from './intake'
 import { foldingFinder } from './finder'
 import { distancePlate, settingsWindow } from './trim'
 import { shutterLeaves } from './shutter'
-import { speeds, apertures, screwTravel } from './handling'
+import { settings,screwTravel,type Setting } from './handling'
+import { fraction,selectorAngle,mountY,selectorRadius,high,low } from './travel'
 import { interior } from './interior'
 import { piece } from './geometry'
 import * as T from 'three'
@@ -219,7 +220,7 @@ export function createBody(){
   brass.onBeforeCompile=satin.onBeforeCompile
   brass.color.setHex(0xc7964a)
   const std=group(root,0,0,3.1)
-  const upper=1.92, lower=-2.55, mid=-.72
+  const upper=1.92, lower=mountY, mid=-.72
   function plate(parent:Parent,m:T.Material,w:number,h:number,d:number,z:number,holes:number[][]=[]){
     return add(parent,new T.Mesh(casting(w,h,d,holes),m),0,mid,z)
   }
@@ -396,11 +397,36 @@ export function createBody(){
     else{
       const ctx=surface(1024)
       ctx.scale(2,2)
-      lettering(ctx,'1  2  4  8  15  30  60  125  250  500',224,2.8,.17,17,'#171717')
-      lettering(ctx,'CITIZEN – MVL',224,4.19,3.14,17,'#201f1c')
-      label(ring,ink(ctx.canvas),r*2,r*2,0,0,.299)
-      arc(ring,black,r-.24,.075,.019,1.03,1.27,.291)
-      arc(ring,black,r-.24,.075,.019,2.78,.79,.291)
+      // The slot, engraved ticks, handle and pick path share the same arc.
+      for(const key of ['speed','aperture'] as const){
+        const angle=key==='speed'?pi-high:low
+        const rail=arc(ring,satin,selectorRadius+.115,.23,.32,angle-.046,high-low+.092,-.075)
+        const slot=arc(ring,flat,selectorRadius+.061,.122,.014,angle-.025,high-low+.05,.248)
+        for(const mesh of [rail,slot]){
+          mesh.userData.handle=key
+          mesh.userData.track=true
+        }
+        const marks=settings[key]
+        ctx.save()
+        ctx.translate(256,256)
+        ctx.fillStyle='#191b1a'
+        ctx.font='bold 13px sans-serif'
+        ctx.textAlign='center'
+        ctx.textBaseline='middle'
+        marks.forEach((n,i)=>{
+          const a=selectorAngle(key,i/(marks.length-1))
+          ctx.save()
+          ctx.rotate(-a)
+          ctx.fillRect(234,-1,8,2)
+          ctx.translate(219,0)
+          ctx.rotate(a)
+          ctx.fillText(String(n),0,0)
+          ctx.restore()
+        })
+        ctx.restore()
+      }
+      lettering(ctx,'CITIZEN – MVL',224,3.90,2.39,16,'#201f1c')
+      label(ring,ink(ctx.canvas),r*2,r*2,0,0,.299).userData.scaleMarks=true
     }
     const cell=piece(action(group(std,0,y,1.04),top?'viewing':'lens'),top?'Viewing lens':'Taking lens','Lens barrel')
     const family=top?'Viewing lens':'Taking lens'
@@ -439,11 +465,16 @@ export function createBody(){
       cleaningGlass.add(closeup)
     }
   }
-  const selectors:T.Group[]=[]
+  const selectors={} as Record<Setting,T.Group>
   for(const s of [-1,1]){
-    const lever=piece(group(board,s*1.95,-.74,1.79),'Controls','Setting lever')
-    selectors.push(lever)
-    lever.userData.handle=s<0?'speed':'aperture'
+    const key=s<0?'speed':'aperture'
+    const pivot=group(board,0,lower,1.79)
+    selectors[key]=pivot
+    pivot.userData.handle=key
+    const lever=piece(group(pivot,selectorRadius,0,0),'Controls','Setting lever')
+    box(lever,satin,.47,.195,.072,-.155,0,-.042,.026)
+    box(lever,red,.125,.044,.012,-.321,0,0,.005)
+    disk(lever,steel,.092,.17,0,0,-.093)
     disk(lever,chrome,.259,.3,0,0,.12)
     rim(lever,satin,.225,.026,0,0,.265)
     rim(lever,steel,.174,.013,0,0,.285)
@@ -451,11 +482,13 @@ export function createBody(){
     const stud=piece(group(lever,0,0,.284),'Controls','Lever cap')
     add(stud,new T.Mesh(new T.SphereGeometry(.17,40,16),s<0?red:satin),0,0,0).scale.z=.24
   }
-  for(const [x,y] of [[2.87,-1.7],[.88,-5]] as const){
-    const dot=piece(group(board),'Cover','Index socket')
-    rim(dot,satin,.132,.021,x,y,1.652)
-    disk(dot,chrome,.158,.18,x,y,1.57)
-    piece(add(board,new T.Mesh(new T.SphereGeometry(.109,36,16),red),x,y,1.653),'Cover','Index dot').scale.z=.44
+  // Flush witness marks are stationary, unlike the two knurled controls.
+  for(const x of [-1.85,1.85]){
+    const dot=piece(group(board,x,-3.98,1.696),'Cover','Index socket')
+    dot.userData.fixed=true
+    rim(dot,steel,.076,.012,0,0,0)
+    disk(dot,flat,.076,.014,0,0,0)
+    piece(disk(dot,satin,.057,.009,0,0,.008),'Cover','Index dot')
   }
   const fire=piece(group(std,-2.95,-4.34,1.44),'Controls','Release barrel')
   disk(fire,chrome,.54,.47,0,0,.17)
@@ -466,6 +499,7 @@ export function createBody(){
   box(collar,chrome,.19,.245,.15,0,.551,0,.041)
   box(collar,red,.075,.112,.018,0,.56,.083)
   fire.userData.handle='catch'
+  disk(fire,red,.037,.016,0,.391,.54)
   const release=piece(group(fire,0,0,.473),'Controls','Release button')
   release.userData.handle='press'
   rim(release,chrome,.346,.018,0,0,.113)
@@ -492,15 +526,14 @@ export function createBody(){
   let lastCounter=''
   crank.rotation.z=.35
   const rests=new Map(slots.map(id=>[id,parts[id]!.position.clone()]))
-  function update(s:CameraState, press:number, travel:Record<Slot,number>,cycle:number,m:Motion,cutaway:boolean,showPath:boolean,opening=0) {
+  function update(s:CameraState, press:number, travel:Record<Slot,number>,cycle:number,m:Motion,cutaway:boolean,showPath:boolean,opening=0,controls={speed:fraction('speed',s.handling),aperture:fraction('aperture',s.handling),catch:Number(!s.handling.locked)}) {
     const h=s.handling
     updateHood(s,opening)
     updateSettings(h)
     takingGlass.uniforms.opening!.value=cycle*Math.sqrt(3.5/h.aperture)
-    collar.rotation.z=h.locked?0:-pi/2
+    collar.rotation.z=-controls.catch*pi/2
     release.position.z=.473-press*.125
-    selectors[0]!.position.y=-.74+(speeds.indexOf(h.speed)-7)*.067
-    selectors[1]!.position.y=-.74+(apertures.indexOf(h.aperture)-3)*.12
+    for(const key of ['speed','aperture'] as const)selectors[key].rotation.z=selectorAngle(key,controls[key])
     spring.rotation.z=s.renewed.includes('detent')?0:-.8
     spring.scale.x=s.renewed.includes('detent')?1:.53
     sweep(cycle,s.clear)

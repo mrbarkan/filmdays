@@ -45,6 +45,14 @@ export function catalog(root:T.Group,prefix='',style=()=> 'amber'){
         units.push(unit)
       }
       node.userData.uid=unit.id
+      // Preserve control ownership when flattening the service model.
+      for(let parent:T.Object3D|null=node;parent;parent=parent.parent){
+        const grip=parent.userData.handle??parent.userData.control
+        if(['speed','aperture','press','catch','lever','cock','hood'].includes(grip)){
+          node.userData.grip=grip
+          break
+        }
+      }
       const clone=node.clone(false)
       clone.visible=true
       node.matrixWorld.decompose(clone.position,clone.quaternion,clone.scale)
@@ -55,7 +63,7 @@ export function catalog(root:T.Group,prefix='',style=()=> 'amber'){
         clean.needsUpdate=true
         clone.material.uniforms.grime.value=clean
       }
-      if(name==='Frame counter'||name==='Counter lettering'||name==='Settings window'||name==='Focusing screen'){
+      if(name==='Frame counter'||name==='Counter lettering'){
         const old=clone.material as T.MeshBasicMaterial
         if(old.map){
           const c=document.createElement('canvas')
@@ -172,7 +180,7 @@ export function catalog(root:T.Group,prefix='',style=()=> 'amber'){
       if(position)o.position.fromArray(position)
       else{
         o.position.copy(u.center)
-        if(motion.travel&&!broken)move(u,motion.id,motion.travel)
+        if(!broken&&(motion.travel||!prefix))move(u,motion.id,motion.travel)
         o.position.addScaledVector(u.axis,spread)
       }
       if(flat){

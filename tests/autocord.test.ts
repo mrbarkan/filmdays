@@ -1,3 +1,5 @@
+import { fraction,markedValue,projectedTrack,scaleAt,selectorAngle,trackPoint } from '../src/autocord/travel'
+import { settings } from '../src/autocord/handling'
 import { faults, orders, receive, service } from '../src/autocord/orders'
 import { translate } from '../src/autocord/language'
 import { readFileSync } from 'node:fs'
@@ -564,4 +566,44 @@ it('keeps the three offline dictionaries aligned, including case text and all na
   }
   for(const o of orders)for(const s of [o.title,o.note,o.reply])expect(keys.has(s.toLowerCase())).toBe(true)
   for(const m of Object.values(mechanisms))for(const name of [m.name,...m.requires])expect(keys.has(name.toLowerCase()),name).toBe(true)
+})
+
+it('maps every engraved setting to the matching pivot, direction and mechanical stop',()=>{
+  for(const key of ['speed','aperture'] as const){
+    let s=initial()
+    for(const value of settings[key]){
+      s=change(s,{type:'handle',control:key,value}).state
+      const t=fraction(key,s.handling)
+      const a=selectorAngle(key,t)
+      const mark=scaleAt({x:.5+.43*Math.cos(a),y:.5+.43*Math.sin(a)})!
+      expect(mark.key).toBe(key)
+      expect(markedValue(key,mark.t)).toBe(value)
+    }
+    expect(trackPoint(key,0)[1]).toBeGreaterThan(trackPoint(key,1)[1])
+    const stop=change(s,{type:'handle',control:key})
+    expect(stop.cue).toBe('blocked')
+    expect(stop.state).toBe(s)
+  }
+  expect(scaleAt({x:.5,y:.5})).toBeUndefined()
+  expect(scaleAt({x:.5,y:.07})).toBeUndefined()
+})
+
+it('keeps the grab offset along projected control paths, including mirrored and oblique views',()=>{
+  for(const side of [-1,1])for(const key of ['speed','aperture','catch','lever'] as const){
+    const project=([x,y,z]:[number,number,number])=>({x:120+side*(60*x+z*20),y:180-y*55+z*6})
+    const start=project(trackPoint(key,.3))
+    const locate=projectedTrack(key,.3,{x:start.x+7,y:start.y-4},project)
+    for(const t of [0,.25,.54,.91,1]){
+      const pt=project(trackPoint(key,t))
+      expect(locate(pt.x+7,pt.y-4)).toBeCloseTo(t,3)
+    }
+  }
+})
+
+it('operates the back directly on the repair bench without changing stations',()=>{
+  const s=initial()
+  expect(change(s,{type:'transport',op:'back'}).cue).toBe('blocked')
+  const r=change(s,{type:'transport',op:'back',direct:true})
+  expect(r.state.station).toBe('repair')
+  expect(r.state.film.open).toBe(true)
 })

@@ -143,6 +143,7 @@ export function observe(t:Ticket,s:CameraState,a:Action,r:Result):Ticket{
   if(t.phase==='returned'||r.cue==='blocked'||a.type==='station'||a.type==='select'||a.type==='model'||s.station==='sandbox')return t
   // Do not allocate sets, regenerate a walk-in or rebuild the journal on
   // each intermediate sample of a continuous motion.
+  if(a.type==='handle'&&a.drag==='continue')return t
   if(a.type==='rack'&&(a.position<=55||examined(t).includes('drive')||r.state.damage.focus))return t
   const checked=new Set(examined(t)),identified=new Set(t.identified)
   const record=(...items:Fault[])=>items.forEach(f=>checked.add(f))

@@ -9,7 +9,11 @@
 #specimen button{color:var(--teal);font-size:14px}
 #stage[data-specimen] :is(#benchViews,#gestures,#quickDrive,#labels,#faults,#threadDetail){display:none}
 #stage[data-specimen] #model{cursor:grab!important}
-#stage[data-pointer=interact] #model{cursor:var(--interaction,grab)!important}
+#handHint,#stage[data-pointer=interact] #gestures{display:none}
+@media(min-width:1151px){
+  #stage[data-pointer=interact]:not([data-macro],[data-specimen]) #gestures:not([hidden]) + #handHint{display:block;background:#1e2226c7;border-radius:5px;font-size:12px;color:white;padding:7px 11px}
+}
+#stage[data-pointer=interact] #model{cursor:var(--interaction,default)!important}
 #sandboxSetup{color:#f5f3ed;background:#24282b;border:1px solid #52585a;border-radius:8px;padding:26px;width:min(590px,94vw);overflow:auto;max-height:92vh}
 #sandboxSetup h2{font-size:28px;margin:0 0 10px}
 #sandboxSetup p{color:#c4cbd0;font-size:14px;margin:10px 0 14px}

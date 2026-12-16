@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.7 · #003. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.8 · #004. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -34,7 +34,7 @@ Start with [New game](docs/previews/sprint4-menu.png). At the [service desk](doc
 
 | Difficulty | Finding parts and selecting tools | Damage on customer cameras |
 | --- | --- | --- |
-| Apprentice | Named points, step-by-step instructions and tool prompts. Interact can select the tool for you. | Protected |
+| Apprentice | Named points, step-by-step instructions and tool prompts. | Protected |
 | Technician | Inspect a numbered point to reveal its name. Ask for a hint twice for more detail. Choose tools yourself. | One damaged part at a time, with focus overtravel protected |
 | Master | Numbered points, service notes and inspection feedback. Identify parts and choose tools independently. | All simulated damage types and focus overtravel enabled |
 
@@ -122,11 +122,13 @@ Open the [simulator](http://localhost:5173/autocord/) on a desktop browser with 
 
 In practice, **Assist** toggles the next step, highlighted tools and component explanations. With Assist off or in Master, dragging the stiff lever far beyond its stop can bend the arm. View navigation and tool changes do not consume undo steps. History spans the stations until you reload, restart a customer job or leave for the main menu.
 
+With **[E · Interact](docs/previews/controls-macro.png)**, drag the red shutter speed or silver aperture lever along the lens rim. Up gives a slower speed or a wider aperture. Tap a mark to set it directly. Drag the release collar a quarter turn, then press the center. The camera stays in place even if your hand slips off a control. Use **W** to orbit and **A** to pan. Select **Q** to use a specific repair tool.
+
 ### Sandbox
 
 1. Choose **Sandbox** at the top. The camera menu above the part list switches between the Autocord (374 parts) and [FD-001 · Silent Click](docs/previews/autocord-silent.png) (69 parts). Both keep their own changes. Rosa’s repair stays separate.
 2. Click a part, search by name or ID, or spread the [exploded view](docs/previews/autocord-exploded.png). Press **I** or double-click a row to see the selected part alone. Use **Show all** to return.
-3. Press **E** and drag a component out. Click it again to refit it, or use **Remove** / **Refit** or Delete. **Force** deforms a selected part or cracks its glass. Use the Damaged filter to find it and **Replace** to restore it.
+3. Press **E** and drag a component out. On the assembled Autocord, E operates seated controls. Use **Q** and **Remove** to lift one of those parts. Click it again to refit it, or use **Remove** / **Refit** or Delete. **Force** deforms a selected part or cracks its glass. Use the Damaged filter to find it and **Replace** to restore it.
 4. Choose a mechanism in the bottom bar, select **Show mechanism** and move the slider below the menu. Try the [focus drive](docs/previews/autocord-path-focus.png), [shutter](docs/previews/autocord-path-shutter.png) or winder. Silent Click has a trigger link, film advance and aperture. Remove a drive part and try the slider again to identify the interruption.
 5. **Disassemble all** lays out a [parts tray](docs/previews/autocord-strip.png). **See body** and **See tray** switch between seated and removed parts. **Refit all** returns the parts to their seats and preserves damage. **Check assembly** reports missing and damaged pieces.
 

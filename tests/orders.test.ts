@@ -301,3 +301,14 @@ it('validates every imported slot, rolls failed writes back and keeps unrelated 
   expect(loaded.current()?.ticket.id).toBe(b.t.id)
   expect(loaded.jobs.get(c.t.id)?.ticket).toEqual(c.t)
 })
+
+it('records one selector check for a sweep through several marked settings',()=>{
+  const j=job()
+  const before=j.t.actions
+  j.act({type:'handle',control:'speed',value:60,drag:'start'})
+  j.act({type:'handle',control:'speed',value:30,drag:'continue'})
+  j.act({type:'handle',control:'speed',value:15,drag:'continue'})
+  expect(j.s.handling.speed).toBe(15)
+  expect(j.t.observed).toContain('selector')
+  expect(j.t.actions).toBe(before+1)
+})

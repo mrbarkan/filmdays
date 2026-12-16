@@ -81,6 +81,7 @@ get('lab').innerHTML=`${rack}${kit}
         <button id="in" title="Zoom in" aria-label="Zoom in">${line('M5 12h14M12 5v14')}</button>
       </div>
       <div id="gestures">Drag to rotate · Scroll to zoom</div>
+      <div id="handHint">Drag a control · W to orbit</div>
       <div class="group" id="quickDrive" hidden><button id="showDrive">Focus drive ↗</button><input id="quickRack" aria-label="Focus travel" type="range" min="0" max="100"></div>
       ${extraViews}
       <div class="group" id="benchViews"><button id="lookDown" hidden>Look down</button><button id="macro" aria-pressed="false">Macro</button><button id="hold" aria-pressed="false">${icon('hand')}<span>Pick up</span></button></div>
@@ -144,6 +145,7 @@ ${sandboxShelf}${shelves}
   <p>F8 adds a bench snapshot to your notebook. Double-click a component with Select to center it. Examine lets you rotate a tray part. Home restores the view.</p>
   <p id="jobNotes" hidden></p>
   <p>Q selects, W orbits and E interacts. A pans and S opens the loupe. Scroll to adjust magnification. D applies force on your next click and can break a part. Hold Shift to pan, ⌘ / Ctrl to interact or Option / Alt for the loupe. Undo with ⌘ / Ctrl + Z. Add Shift to redo.</p>
+  <p>Use E to drag the red speed lever or silver aperture lever. Up gives a slower speed or a wider aperture. Tap a mark to set it. Turn the lock collar and press the center to test the release. Use W to rotate the camera.</p>
   <p>Sandbox has two independent cameras. Switch models above the parts list. Select any component or search by name. Drag with Interact to detach and move it. Click again with Interact to refit. Delete toggles removal, I isolates the selection. Use the exploded view to reach buried parts. Choose a mechanism on the shelf. Show mechanism hides unrelated parts. Move the second slider to test travel. Missing or broken drive parts block travel. Check assembly lists incomplete groups.</p>
   <p>Explore freely. Pick up the camera, open the finder and move Focus to bring the 10 ft chart into view. Click the hood, crank, release collar and button directly, or use Camera controls. Cock and unlock in either order. Try different speeds and listen to the return. The release runs a mechanical check without taking a photograph.</p>
   <p>On a customer job, I opens Instruments. Each button takes one reading. Compare the shutter interval, selector click and lever travel with the reference. The far chart tests focus. The near chart tests vertical framing. Click a part under the loupe to inspect it. Press Q to return to Select.</p>
@@ -400,7 +402,8 @@ function dispatch(a:Action){
   const previous=ticket
   const clearHint=hintStep>0
   const result=service(ticket,state,a,catalog)
-  journal.record({action:a,cue:result.cue,message:result.message},a.type==='rack'?'rack':a.type==='tune'?a.gauge:'')
+  const sweep=a.type==='handle'&&a.drag?a.control:undefined
+  journal.record({action:a,cue:result.cue,message:result.message},a.type==='rack'?'rack':a.type==='tune'?a.gauge:sweep??'')
   if(ticket){
     if(a.type==='reset'){
       ticket=receive(orderOf(ticket),ticket.level).ticket
@@ -411,12 +414,12 @@ function dispatch(a:Action){
   if(!(ticket&&a.type==='reset')&&result.state!==state&&a.type!=='station'&&a.type!=='model'&&a.type!=='select'&&(
     a.type==='rack'?state.position!==result.state.position||state.damage!==result.state.damage:
     a.type==='tune'?state[a.gauge]!==result.state[a.gauge]:JSON.stringify(state)!==JSON.stringify(result.state))){
-    const gesture=a.type==='rack'?'rack':a.type==='tune'?a.gauge:undefined
+    const gesture=a.type==='rack'?'rack':a.type==='tune'?a.gauge:sweep
     history.push(state,gesture)
     updateHistory()
   }
   state=result.state
-  const continuous=a.type==='rack'||a.type==='tune'
+  const continuous=a.type==='rack'||a.type==='tune'||!!sweep
   if(result.cue!=='blocked'){
     if(continuous&&before.damage===state.damage)scheduleSave()
     else save()
@@ -429,7 +432,7 @@ function dispatch(a:Action){
     status.textContent=result.message
     status.classList.remove('warning')
   }
-  if(a.type==='transport'||a.type==='maintain'||a.type==='reset'){
+  if(a.type==='transport'&&state.station==='film'||a.type==='maintain'||a.type==='reset'){
     get('filmStatus').textContent=a.type==='reset'?'Check the advance and return.':result.message
     get('filmStatus').classList.toggle('warning',result.cue==='blocked'||result.cue==='failed')
   }else if(a.type!=='station'&&state.station==='repair'){
@@ -613,7 +616,7 @@ status.textContent='Ready for inspection.'
 render()
 const model=get<HTMLCanvasElement>('model')
 if(model.getContext('webgl2',{alpha:true,antialias:true})){
-  sync=mount(model,()=>state,dispatch,()=>!motion,moving=>{transportBusy=moving},units=>{catalog=units},()=>guided,saves.prefs,saves.preferences,()=>ticket?.level??'practice',()=>ticket?guidance(ticket,state):next(state),journal.record)
+  sync=mount(model,()=>state,dispatch,()=>!motion,moving=>{transportBusy=moving},units=>{catalog=units},()=>guided,saves.prefs,saves.preferences,()=>ticket?.level??'practice',journal.record)
   menu.home()
   language(saves.prefs.language)
 }else{

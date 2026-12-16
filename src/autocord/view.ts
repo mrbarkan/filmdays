@@ -10,8 +10,10 @@ import { silentClickBody } from './silent'
 import { catalog } from './catalog'
 import { sandbox } from './sandbox'
 import { setupPointer, type PointerMode } from './pointer'
-import type { Component } from './workspace'
-import { cyclesShutter,next, type Failure, type Tool } from './simulation'
+import { probe,type Component } from './workspace'
+import { cyclesShutter,change,type Failure } from './simulation'
+import { fraction,scaleAt,projectedTrack,markedValue,type Track } from './travel'
+import { liftAt } from './drive'
 import * as T from 'three'
 import { createBody } from './model'
 import { filmPosition, operationName, type Operation } from './transport'
@@ -25,7 +27,7 @@ const home={yaw:.47, pitch:.18, zoom:1}
 export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:(a:Action)=>void,
                       reduced:()=>boolean, onBusy:(busy:boolean)=>void,
                       register:(units:Component[])=>void, assist:()=>boolean,
-                      prefs:Preferences,savePreferences:()=>void,level:()=>string,help:()=>ReturnType<typeof next>,record:(action:unknown,key?:string)=>void) {
+                      prefs:Preferences,savePreferences:()=>void,level:()=>string,record:(action:unknown,key?:string)=>void) {
   const meter=frameMeter()
   let preview:Preview|undefined
   let snapshot:((photo:string)=>void)|undefined
@@ -80,6 +82,12 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   const neutral={...read(),lubricated:true,clear:true,renewed:['leather','detent'] as const}
   body.update(neutral,0,{left:0,right:0,board:0,lens:0,detent:0,leather:0},0,
     {door:0,crank:0,advance:0,feed:0,spool:1,load:0,lever:12},false,false)
+  // The parts sandbox has its own demonstration pose, separate from a job.
+  let demo:CameraState=neutral
+  let demoCrank=0,demoHood=0,finger=0
+  const physical=()=>read().station==='sandbox'?demo:read()
+  const controls={speed:fraction('speed',neutral.handling),aperture:fraction('aperture',neutral.handling),catch:0}
+  let handFraming:{opening:number,elevation:number}|undefined
   const furniture=workstation(renderer,env,body.parts,request,prefs,savePreferences)
   const primary=catalog(body.root,'',()=>prefs.highlight)
   const second=catalog(silentClickBody(),'F-',()=>prefs.highlight)
@@ -151,6 +159,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     }
   },true)
   const preset=(side:boolean)=>{
+    handFraming=undefined
     anchor=undefined
     const s=read()
     const rear=facingGate(s)
@@ -192,7 +201,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     if(!raf)raf=requestAnimationFrame(draw)
   }
   function hidden(key:Part){
-    return !!specimen||mouse.current()==='loupe'||mouse.current()==='force'||mouse.current()==='pan'||read().station!=='repair' || !labels || !visible(read(),key) || read().complete || (macro && !['shutter','detent','lens','helicoid'].includes(key))
+    return !!specimen||mouse.current()==='interact'||mouse.current()==='loupe'||mouse.current()==='force'||mouse.current()==='pan'||read().station!=='repair' || !labels || !visible(read(),key) || read().complete || (macro && !['shutter','detent','lens','helicoid'].includes(key))
   }
   function draw(time:number){
     raf=0
@@ -293,19 +302,34 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       step('crank',f.turns*tau+(f.stroke==='forward'?strokeAngle:0),65)
     }
     setBusy(winding)
-    motion.lever=toward(motion.lever,s.position)
+    const grip=drag?.grip
+    const physicalState=physical().handling
+    const pressed=drag?.mode==='interact'&&drag.part==='press'
+    for(const k of ['speed','aperture','catch'] as const){
+      const goal=k==='catch'?Number(!physicalState.locked):fraction(k,physicalState)
+      controls[k]=grip?.key===k&&drag?.moved?grip.t:toward(controls[k],goal)
+    }
+    // A press under the pointer stays down. Only automated tests and panel
+    // clicks play an entire press cycle on their own.
+    if(!pressed)finger=toward(finger,0)
+    const depth=Math.max(finger,Math.sin(Math.PI*press))
+    motion.lever=grip?.key==='lever'?s.position:toward(motion.lever,s.position)
     opening=toward(opening,Number(s.handling.hood&&!free))
-    body.update(s,Math.sin(Math.PI*press),travel,cycle,motion,cutaway,s.station==='film'&&showPath,opening)
+    if(!free)body.update(s,depth,travel,cycle,motion,cutaway,s.station==='film'&&showPath,opening,controls)
     rig.visible=free
     body.root.visible=!free&&!specimen
     body.root.rotation.set(pose.pitch*(1-blend),pose.yaw*(1-blend),-lift*.055*(1-blend))
     if(free){
       const {id,travel:t}=work.motion
-      if(t&&library===primary){
+      if(library===primary){
         const shutter=id==='shutter'?t:0
-        body.update({...neutral,film:{...neutral.film,spool:'bottom'}},shutter,
-          {left:0,right:0,board:0,lens:0,detent:0,leather:0},shutter,
-          {door:0,crank:id==='winder'?t*strokeAngle:0,advance:0,feed:0,spool:1,load:0,lever:id==='focus'?12+88*t:12},false,false)
+        demoHood=toward(demoHood,Number(demo.handling.hood))
+        const gap=demo.film.turns*tau-demoCrank
+        if(instant||Math.abs(gap)<=elapsed/65)demoCrank=demo.film.turns*tau
+        else{demoCrank+=Math.sign(gap)*elapsed/65;again=true}
+        body.update({...demo,film:{...demo.film,spool:'bottom'}},shutter||depth,
+          {left:0,right:0,board:0,lens:0,detent:0,leather:0},shutter||cycle,
+          {door:0,crank:t&&id==='winder'?t*strokeAngle:demoCrank,advance:0,feed:0,spool:1,load:0,lever:t&&id==='focus'?12+88*t:demo.position},false,false,demoHood,controls)
         body.root.position.set(0,0,0)
         body.root.rotation.set(0,0,0)
         body.root.updateMatrixWorld(true)
@@ -322,12 +346,13 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     lastOver=over
     center=toward(center,s.station==='drive'?3.87:0)
     const tilt=Math.min(1,Math.abs(pose.pitch)/(Math.PI/2))
-    const hoodOffset=s.station==='repair'?opening*(2.94*(1-tilt)+1.18*tilt):0
-    elevation=toward(elevation,s.station==='drive'?2.75:s.station==='film'&&f.open?1.65:off(s,'lens')&&s.station==='repair'?1.06:.54-hoodOffset)
+    const autoHood=handFraming?.opening??opening
+    const hoodOffset=s.station==='repair'?autoHood*(2.94*(1-tilt)+1.18*tilt):0
+    elevation=handFraming?.elevation??toward(elevation,s.station==='drive'?2.75:s.station==='film'&&f.open?1.65:off(s,'lens')&&s.station==='repair'?1.06:.54-hoodOffset)
     body.root.position.set(0,elevation*(1-blend)+lift*.22+2.43*blend,0)
     if(center)body.root.position.sub(new T.Vector3(0,0,center).applyQuaternion(body.root.quaternion))
     const ratio=canvas.clientWidth/canvas.clientHeight
-    const stage=pose.zoom*(1.225+lift*.18*(1-opening))*(1-(s.station==='repair'?opening:0)*.31*(1-tilt))*Math.min(1,ratio*1.12)
+    const stage=pose.zoom*(1.225+lift*.18*(1-autoHood))*(1-(s.station==='repair'?autoHood:0)*.31*(1-tilt))*Math.min(1,ratio*1.12)
     camera.zoom=stage*(1-blend)+2.82*blend*Math.min(1,ratio*1.14)
     if(specimen)camera.zoom=pose.zoom*1.25*Math.min(1,ratio)
     const allOut=free&&work.flat
@@ -434,29 +459,44 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   }).observe(canvas)
   const isHandle=(v:string):v is Control=>['hood','cock','catch','press','speed','aperture'].includes(v)
   type Pick=Part|Operation|Control
+  let rail=false,scale:ReturnType<typeof scaleAt>
   let picked='',focusPoint:T.Vector3|undefined
   function pick(e:PointerEvent):Pick|undefined{
     picked=''
+    rail=false
+    scale=undefined
     const rect=canvas.getBoundingClientRect()
     pointer.set(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height)
     ray.setFromCamera(pointer,camera)
     const free=read().station==='sandbox'
+    const direct=mouse.current()==='interact'
+    const seated=free&&direct&&library===primary&&!work.solo&&!work.flat&&!work.spread&&!work.motion.tracing&&!work.motion.travel
     const hit=ray.intersectObject(free?rig:body.root,true).find(item=>{
       if(!item.object.userData.uid&&!item.object.userData.operation&&item.object.userData.debris)return false
       let node:T.Object3D|null=item.object
       while(node){
         if(!node.visible)return false
-        if(node instanceof T.Mesh && node.geometry.type==='PlaneGeometry'&&!node.parent?.userData.operation)return false
+        if(node instanceof T.Mesh && node.geometry.type==='PlaneGeometry'&&!node.parent?.userData.operation){
+          if(!node.userData.scaleMarks||!item.uv||!(seated||direct&&read().station==='repair')||!scaleAt(item.uv))return false
+        }
         node=node.parent
       }
       return true
     })
     picked=hit?.object.userData.uid??''
     focusPoint=hit?(free?rig:body.root).worldToLocal(hit.point.clone()):undefined
-    if(free)return undefined
+    if(hit?.object.userData.scaleMarks&&hit.uv)scale=scaleAt(hit.uv)
+    rail=!!hit?.object.userData.track||!!scale
+    if(free){
+      if(!seated||
+        read().work.loose[picked]||read().work.broken.includes(picked))return undefined
+      return scale?.key??hit?.object.userData.grip as Pick|undefined
+    }
+    if(scale)return scale.key
     let node:T.Object3D|null=hit?.object??null
     while(node){
       const station=read().station
+      if(node.userData.fixed)return undefined
       if(node.userData.handle&&station==='repair'&&(node.userData.handle!=='cock'||read().film.roll==='empty'))return node.userData.handle as Control
       if(node.userData.operation && station!=='drive')return node.userData.operation as Operation
       if(node.userData.control && visible(read(),node.userData.control) && (station==='repair'||station==='drive'&&node.userData.control==='lever'))return node.userData.control as Part
@@ -483,6 +523,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   const loupe=document.querySelector<HTMLButtonElement>('#macro')!
   function setMacro(active:boolean){
     if(macro===active)return
+    stageNode.toggleAttribute('data-macro',active)
     macro=active
     loupe.setAttribute('aria-pressed',String(macro))
     loupe.textContent=macro?'Full view':'Macro'
@@ -509,6 +550,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   document.querySelector<HTMLButtonElement>('#out')!.onclick=()=>zoom(-.15)
   canvas.onwheel=e=>{
     e.preventDefault()
+    if(drag?.mode==='interact')return
     if(mouse.current()==='loupe'){
       power=clamp(power-e.deltaY*.009*prefs.zoom/100,1.5,8)
       request()
@@ -531,6 +573,10 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   function manipulate(id:string,part:Pick|undefined,mode:PointerMode){
     const s=read()
     const u=library.byId.get(id)
+    if(part&&isHandle(part)&&mode!=='force'){
+      operate({type:'handle',control:part})
+      return
+    }
     if(s.station==='sandbox'){
       if(!u)return
       work.select(id)
@@ -552,23 +598,68 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       }
       return
     }
-    if(isHandle(part)){dispatch({type:'handle',control:part});return}
+    if(isHandle(part))return
     if(!(part in parts)){
-      if(s.station!=='film')dispatch({type:'station',station:'film'})
-      dispatch({type:'transport',op:part as Operation})
+      if(s.station!=='film'&&mode!=='interact')dispatch({type:'station',station:'film'})
+      dispatch({type:'transport',op:part as Operation,direct:mode==='interact'})
     }else if(s.station==='repair'){
       const p=part as Part
-      if(mode==='interact'&&(level()==='practice'||level()==='apprentice')){
-        const step=level()==='apprentice'?help():next(s)
-        const tool:Tool=step.part===p&&step.tool?step.tool:
-          p==='left'||p==='right'?'driver':p==='lever'?'adjust':p==='helicoid'?'oil':
-          p==='viewing'||p==='shutter'?'inspect':'hand'
-        if(s.tool!==tool)dispatch({type:'select',tool})
+      if(mode==='interact'){
+        // A fingertip never substitutes a driver, solvent or alignment tool.
+        if(p==='lever'){hover.textContent=controlHint(p);return}
+        if(s.tool!=='hand')dispatch({type:'select',tool:'hand'})
       }
       dispatch({type:'use',part:p})
     }
   }
-  let drag:{mode:PointerMode;uid:string;pan:T.Vector2;start?:T.Vector3;dest?:T.Vector3;pull?:Pull;id:number;x:number;y:number;part?:Pick;position:number;yaw:number;pitch:number;moved:boolean}|undefined
+  function operate(a:Extract<Action,{type:'handle'|'rack'}>){
+    if(read().station!=='sandbox'){dispatch(a);return}
+    const feedback=document.getElementById('sandStatus')!
+    const mechanism=a.type==='rack'?'focus':a.control==='press'?'shutter':a.control==='cock'?'winder':undefined
+    if(mechanism){
+      const check=probe(read().work,library.units,mechanism)
+      if(!check.passed){feedback.textContent=check.message;return}
+    }
+    const result=change(demo,a)
+    demo=result.state
+    if(result.cue!=='blocked'&&cyclesShutter(a,demo))startCycle(demo)
+    feedback.textContent=result.message
+    request()
+  }
+  function controlHint(part:Pick){
+    const s=physical()
+    if(part==='lever')return parts.lever
+    if(isHandle(part))return controlName(part,s.handling)
+    return part in parts?parts[part as Part]:operationName(s.film,part as Operation)
+  }
+  function gripAt(key:Track,e:PointerEvent,absolute=false){
+    const s=physical(),h=s.handling
+    const t=key==='lever'?s.position/100:key==='catch'?Number(!h.locked):scale?.t??fraction(key,h)
+    const bounds=canvas.getBoundingClientRect()
+    const matrix=(read().station==='sandbox'?rig:body.root).matrixWorld
+    const locate=projectedTrack(key,t,{x:e.clientX,y:e.clientY},([x,y,z])=>{
+      const depth=z+3.17+(key==='lever'?0:liftAt(s.position))
+      const pt=new T.Vector3(x,y,depth).applyMatrix4(matrix).project(camera)
+      return {x:bounds.left+(pt.x+1)*bounds.width/2,y:bounds.top+(1-pt.y)*bounds.height/2}
+    },absolute&&!scale)
+    return {key,t,locate,absolute,started:false}
+  }
+  function moveGrip(grip:ReturnType<typeof gripAt>,e:PointerEvent){
+    const {key}=grip
+    const t=grip.t=grip.locate(e.clientX,e.clientY)
+    const s=physical()
+    if(key==='lever'){
+      if(Math.round(t*100)!==s.position)operate({type:'rack',position:t*100,strain:!assist()})
+    }else if(key!=='catch'){
+      const value=markedValue(key,t)
+      if(value!==s.handling[key]){
+        operate({type:'handle',control:key,value,drag:grip.started?'continue':'start'})
+        grip.started=true
+      }
+    }
+    request()
+  }
+  let drag:{grip?:ReturnType<typeof gripAt>;mode:PointerMode;uid:string;pan:T.Vector2;start?:T.Vector3;dest?:T.Vector3;pull?:Pull;id:number;x:number;y:number;part?:Pick;yaw:number;pitch:number;moved:boolean}|undefined
   // Let a drag on the projected lever marker reach the same control. Use
   // canvas capture so hiding the markers mid-gesture cannot lose pointerup.
   const leverMarker=document.querySelector<HTMLButtonElement>('#part-lever')!
@@ -577,12 +668,13 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     e.preventDefault()
     point(e)
     canvas.setPointerCapture(e.pointerId)
-    drag={mode:'select',uid:'',pan:pan.clone(),id:e.pointerId,x:e.clientX,y:e.clientY,part:'lever',position:read().position,yaw:pose.yaw,pitch:pose.pitch,moved:false}
+    drag={grip:gripAt('lever',e),mode:'select',uid:'',pan:pan.clone(),id:e.pointerId,x:e.clientX,y:e.clientY,part:'lever',yaw:pose.yaw,pitch:pose.pitch,moved:false}
     request()
   }
   canvas.onpointerdown=e=>{
     if(drag || e.button>1)return
     point(e)
+    if(specimen&&mouse.current()==='interact')return
     const mode=e.button===1?'pan':specimen?'orbit':mouse.current()
     if(mode==='loupe'){
       // A magnified click is always an inspection, even over a fastener.
@@ -597,13 +689,24 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     }
     canvas.setPointerCapture(e.pointerId)
     const part=specimen?undefined:pick(e),s=read(),f=s.film
-    drag={mode,uid:picked,pan:pan.clone(),id:e.pointerId,x:e.clientX,y:e.clientY,part,position:s.position,yaw:pose.yaw,pitch:pose.pitch,moved:false}
+    drag={mode,uid:picked,pan:pan.clone(),id:e.pointerId,x:e.clientX,y:e.clientY,part,yaw:pose.yaw,pitch:pose.pitch,moved:false}
     if(mode==='pan'||mode==='orbit'||mode==='force')return
-    if(s.station==='sandbox'&&picked&&mode==='interact'&&!work.solo&&!work.flat){
+    if(part==='speed'||part==='aperture'||part==='catch'||part==='lever'){
+      drag.grip=gripAt(part,e,rail)
+      if(rail)moveGrip(drag.grip,e)
+      return
+    }
+    if(mode==='interact'&&part==='press'){
+      finger=physical().handling.locked?.14:1
+      operate({type:'handle',control:'press'})
+      request()
+      return
+    }
+    if(s.station==='sandbox'&&picked&&!part&&mode==='interact'&&!work.solo&&!work.flat){
       work.select(picked)
       drag.start=library.byId.get(picked)!.object.position.clone()
     }
-    if(s.station==='film'&&!busy){
+    if((s.station==='film'||mode==='interact'&&s.station==='repair')&&!busy){
       if(part==='thread'&&f.roll==='loaded')drag.pull={kind:'leader',progress:0,angle:0}
       if(!s.damage.transport&&part==='crank'&&!f.open&&f.roll==='threaded'&&f.stroke!=='locked'&&f.frame<12&&Math.sin(pose.yaw)>.7){
         drag.pull={kind:'crank',progress:0,angle:handleAngle(e)}
@@ -613,18 +716,20 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   canvas.onpointermove=e=>{
     point(e)
     if(!drag){
-      if(specimen){canvas.title='Drag to rotate';return}
+      if(specimen){canvas.title=mouse.current()==='interact'?'':'Drag to rotate';return}
       const key=pick(e)
       const conceal=read().station==='repair'&&['technician','master'].includes(level())
       const unit=conceal?undefined:library.byId.get(picked)
       hover.textContent=unit?unit.id+'  /  '+unit.name:''
       if(picked!==over||mouse.current()==='loupe')request()
       over=picked
-      canvas.title=conceal?'':!key?unit?.name??'Drag to rotate':isHandle(key)?controlName(key,read().handling):key in parts?parts[key as Part]:operationName(read().film,key as Operation)
       const free=read().station==='sandbox'
       const movable=free&&unit&&!work.flat&&!work.solo
-      const interaction=movable?'move':key==='lever'?'ew-resize':key==='thread'?'ns-resize':key||free&&unit?'pointer':unit?'zoom-in':'grab'
-      canvas.style.setProperty('--interaction',interaction)
+      const hand=key==='lever'?'ew-resize':key==='thread'||key==='speed'||key==='aperture'?'ns-resize':
+        key?'pointer':movable?'move':free&&unit?'pointer':'default'
+      const interaction=key==='lever'?'ew-resize':key==='thread'?'ns-resize':key||free&&unit?'pointer':unit?'zoom-in':'grab'
+      canvas.title=conceal?'':key?controlHint(key):unit?.name??(mouse.current()==='interact'?'':'Drag to rotate')
+      canvas.style.setProperty('--interaction',hand)
       canvas.style.cursor=movable?'pointer':interaction
       return
     }
@@ -636,6 +741,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     if(drag.mode==='pan'){pan.set(drag.pan.x+dx,drag.pan.y+dy);request();return}
     if(drag.mode==='orbit'){pose.pitch=drag.pitch;pose.yaw=drag.yaw;rotate(dx*.011,dy*.011);return}
     if(drag.mode==='force')return
+    if(drag.grip){moveGrip(drag.grip,e);return}
     if(drag.start){
       const o=library.byId.get(drag.uid)!.object
       const z=51-o.getWorldPosition(new T.Vector3()).z
@@ -658,11 +764,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       request()
       return
     }
-    if(drag.part==='lever'){
-      const position=drag.position+dx*1650/(canvas.clientHeight*camera.zoom)
-      dispatch({type:'rack',position,strain:!assist()})
-      return
-    }
+    if(drag.mode==='interact')return
     pose.pitch=drag.pitch;pose.yaw=drag.yaw
     rotate(dx*.011,dy*.011)
   }
@@ -696,9 +798,11 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   document.addEventListener('keydown',cancelClick,true)
   canvas.onpointerup=e=>{
     if(!drag || drag.id!==e.pointerId)return
-    const {part,moved,pull,mode,uid,dest}=drag
+    const {part,moved,pull,mode,uid,dest,grip}=drag
     drag=undefined
-    if(pull&&pull.progress>.68)dispatch({type:'transport',op:pull.kind==='leader'?'thread':'crank'})
+    if(grip?.key==='catch'&&moved&&(grip.t>.5)===physical().handling.locked)operate({type:'handle',control:'catch'})
+    if(grip?.absolute||mode==='interact'&&part==='press'){request();return}
+    if(pull&&pull.progress>.68)dispatch({type:'transport',op:pull.kind==='leader'?'thread':'crank',direct:mode==='interact'})
     if(dest){
       // A short drop over the actual seat snaps a loose part back into place.
       const seat=library.shell.localToWorld(library.byId.get(uid)!.center.clone()).project(camera)
@@ -706,7 +810,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       const refit=read().work.loose[uid]&&Math.hypot(dx,dy)<24&&!work.spread&&!work.motion.travel
       work.apply({type:'move',id:uid,position:refit?null:[dest.x,dest.y,dest.z]})
     }
-    if(moved&&!pull&&!dest&&(part!=='lever'||mode==='orbit'||mode==='pan')){
+    if(moved&&!pull&&!dest&&!grip&&(mode==='select'||mode==='orbit'||mode==='pan')){
       record({view:mode==='pan'?'pan':'orbit',...pose,x:pan.x,y:pan.y})
     }
     if(!moved&&mode==='select'&&focusPoint&&uid)selectClick(uid,part,e)
@@ -726,6 +830,16 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     if(e.key==='+'||e.key==='=')zoom(.1)
     if(e.key==='-')zoom(-.1)
     if(e.key==='Home')homeView()
+  }
+  function startCycle(s:CameraState){
+    freeReturn=s.clear
+    cycleAt=performance.now()
+    fireAt=drag?.mode==='interact'&&drag.part==='press'?-Infinity:cycleAt
+    cycleDuration=cycleTime(s.handling.speed,freeReturn,off(s,'lens'))
+  }
+  function resetDemo(){
+    demo=neutral
+    demoHood=demoCrank=finger=0
   }
   function lookDown(){
     setMacro(false)
@@ -758,8 +872,9 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     }
     const restored=a.type==='edit'&&a.edit.type==='restore'
     work.update(assist(),restored||a.type==='reset'||a.type==='load')
-    if(restored)homeView()
+    if(restored){resetDemo();homeView()}
     if(a.type==='load'){
+      resetDemo()
       setBusy(false)
       cycleAt=fireAt=-Infinity
       mouse.choose('select')
@@ -794,7 +909,12 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       drag=undefined
     }
     const open=read().handling.hood
-    if(open!==wasOpen&&read().station==='repair'){
+    const direct=a.type==='transport'?a.direct:mouse.current()==='interact'
+    if(a.type==='handle'&&a.control==='hood'||a.type==='use'&&a.part==='lens'||a.type==='transport'&&a.op==='back'){
+      if(direct)handFraming??={opening,elevation}
+      else handFraming=undefined
+    }
+    if(open!==wasOpen&&read().station==='repair'&&!handFraming){
       if(open)lookDown()
       else{setMacro(false);preset(false)}
     }
@@ -803,12 +923,8 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       fireAt=cycleAt=-Infinity
       for(const id of slots)travel[id]=Number(off(read(),id))
     }
-    if(cyclesShutter(a,read())){
-      freeReturn=read().clear
-      fireAt=cycleAt=performance.now()
-      cycleDuration=cycleTime(read().handling.speed,freeReturn,off(read(),'lens'))
-    }
-    if(a.type==='use' && a.part==='board' && !off(read(),'board'))setMacro(false)
+    if(cyclesShutter(a,read()))startCycle(read())
+    if(!direct && a.type==='use' && a.part==='board' && !off(read(),'board'))setMacro(false)
     if(a.type==='station')pathView(false)
     if(!reduced()&&read().extra?.winding==='found'&&(a.type==='transport'&&a.op==='crank'||a.type==='handle'&&a.control==='cock')){
       // A loose arm kicks back without moving the paper.
@@ -825,10 +941,11 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       }
       if(a.op==='back'||a.op==='clear'){
         pathView(false)
-        preset(!f.open&&f.roll==='threaded')
+        if(!a.direct)preset(!f.open&&f.roll==='threaded')
       }
     }
     if(a.type==='reset'){
+      resetDemo()
       fireAt=cycleAt=-Infinity
       setBusy(false)
       pathView(false)

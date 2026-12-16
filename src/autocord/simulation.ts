@@ -51,7 +51,7 @@ export type CameraState = {
 }
 export type Model='autocord'|'silent'
 export type Action =
-  | {type:'handle',control:Control,value?:number}
+  | {type:'handle',control:Control,value?:number,drag?:'start'|'continue'}
   | {type:'practice',faults:Fault[]}
   | {type:'model',model:Model}
   | {type:'edit',edit:Edit}
@@ -60,7 +60,7 @@ export type Action =
   | {type:'history'}
   | {type:'station',station:Station}
   | {type:'maintain',op:Procedure}
-  | {type:'transport',op:Operation}
+  | {type:'transport',op:Operation,direct?:boolean}
   | {type:'rack',position:number,strain?:boolean}
   | {type:'select'; tool:Tool}
   | {type:'use'; part:Part}
@@ -216,7 +216,7 @@ export function change(s:CameraState,a:Action,catalog:readonly Component[]=[]):R
   }
   const slip=()=>ok({extra:{...s.extra!,winding:'found'}},'Winding arm slips. The spool stays still.','failed')
   if(a.type==='transport'){
-    if(s.station!=='film')return block('Select Film transport first.')
+    if(s.station!=='film'&&!(a.direct&&s.station==='repair'))return block('Select Film transport first.')
     if(s.damage.transport&&a.op==='crank')return block('Jammed winder. Replace or undo.')
     const r=operate(s.film,a.op)
     if(r.blocked)return block(r.message)
@@ -236,7 +236,8 @@ export function change(s:CameraState,a:Action,catalog:readonly Component[]=[]):R
       case 'catch':return set({locked:!h.locked},h.locked?'Release unlocked.':'Release locked.',h.locked?'unlock':'lock')
       case 'aperture':case 'speed':{
         const k=a.control,values=settings[k]
-        const value=a.value??values[(values.indexOf(h[k])+1)%values.length]!
+        const value=a.value??values[values.indexOf(h[k])+1]
+        if(value===undefined)return block('End stop. Drag back to a lower setting.')
         if(!values.includes(value))return block('Choose a marked setting.')
         if(off(s,'board'))return block('The setting levers are on the removed cover.')
         const name=k==='speed'?speedName(value):'f/'+value
