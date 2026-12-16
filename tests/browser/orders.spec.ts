@@ -175,7 +175,7 @@ test('keyboard menu at 1024 × 700, damage limits, live difficulty changes and r
   await page.setViewportSize({width:1280,height:720})
   await click('choose-hand','part-leather')
   const force=async(x:number,y:number)=>{
-    await page.keyboard.press('x')
+    await page.keyboard.press('d')
     await page.mouse.click(x,y)
   }
   await force(550,288)

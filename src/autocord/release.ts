@@ -5,6 +5,9 @@ export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
 
 export const repository='https://github.com/mrbarkan/filmdays'
 export const changelog=[
+  {build:'v0.5.7 · #003',changes:[
+    'The pointer toolbar now uses Q, W, E, A, S and D from top to bottom.',
+  ]},
   {build:'v0.5.6 · #002',changes:[
     'Rotate and zoom the Autocord in Settings. Watch the light, lens highlight and tools change as you adjust them.',
     'Updated dropdowns and added the About screen.',

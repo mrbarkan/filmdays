@@ -2,9 +2,9 @@ export const modes={
   select:['Q','Select','M5 3l14 10-7 1-4 7z'],
   orbit:['W','Orbit','M4 12a8 4 0 1 1 16 0 8 4 0 1 1-16 0M12 3a4 9 0 1 1 0 18 4 9 0 1 1 0-18'],
   interact:['E','Interact','M8 11V4a1.6 1.6 0 0 1 3.2 0v6-2a1.6 1.6 0 0 1 3.2 0v3-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3.2 0v5l-3 5H9l-6-7a1.8 1.8 0 0 1 2-2l3 2z'],
-  pan:['P','Pan','M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M9 19l3 3 3-3M19 9l3 3-3 3'],
-  loupe:['L','Loupe','M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6M10 7v6'],
-  force:['X','Force · can break parts','M13 2L4 14h7l-1 8 10-13h-8z'],
+  pan:['A','Pan','M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M9 19l3 3 3-3M19 9l3 3-3 3'],
+  loupe:['S','Loupe','M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6M10 7v6'],
+  force:['D','Force · can break parts','M13 2L4 14h7l-1 8 10-13h-8z'],
 } as const
 export type PointerMode=keyof typeof modes
 export const modeIds=Object.keys(modes) as PointerMode[]
@@ -30,7 +30,9 @@ export function setupPointer(change:(mode:PointerMode)=>void){
   for(const [i,b] of buttons.entries())b.onclick=()=>choose(modeIds[i]!)
   function keys(e:KeyboardEvent){
     const down=e.type==='keydown'
-    const typing=e.target instanceof HTMLInputElement&&e.target.type!=='range'
+    const typing=e.target instanceof HTMLElement&&(
+      e.target.matches('input:not([type=range]), textarea, select')||e.target.isContentEditable
+    )
     if(!typing&&!document.querySelector('dialog[open]')&&down&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){
       const mode=modeIds.find(id=>modes[id][0]===e.key.toUpperCase())
       if(mode){choose(mode);return}

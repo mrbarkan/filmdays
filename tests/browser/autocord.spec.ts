@@ -365,9 +365,18 @@ test('animated transport protects a stroke against double input and supports a m
 test('studio tools, temporary modifiers, optical loupe and persistent mat colours',async({page})=>{
   const {el,key,click}=bench(page)
   await page.emulateMedia({reducedMotion:'reduce'})
-  for(const [command,mode] of [['w','orbit'],['e','interact'],['l','loupe'],['p','pan'],['q','select']] as const){
+  await expect(page.locator('#pointerBar small')).toHaveText(['Q','W','E','A','S','D'])
+  for(const [command,mode] of [['w','orbit'],['e','interact'],['a','pan'],['s','loupe'],['d','force'],['q','select']] as const){
+    const button=el('pointer-'+mode)
+    await expect(button).toHaveAttribute('aria-keyshortcuts',command.toUpperCase())
+    await expect(button).toHaveAttribute('title',new RegExp('[(]'+command.toUpperCase()+'[)]$'))
     await key(command)
     await expect(el('stage')).toHaveAttribute('data-pointer',mode)
+    await expect(button).toHaveAttribute('aria-pressed','true')
+  }
+  for(const retired of ['p','l','x']){
+    await key(retired)
+    await expect(el('stage')).toHaveAttribute('data-pointer','select')
   }
   await expect(el('part-viewing')).toBeVisible()
   const before=(await el('part-viewing').boundingBox())!.x
@@ -410,7 +419,7 @@ test('studio tools, temporary modifiers, optical loupe and persistent mat colour
 test('studio force, overtravel damage and undo of a full gesture, film and reset',async({page})=>{
   const {el,click,key}=bench(page)
   await page.emulateMedia({reducedMotion:'reduce'})
-  await key('x')
+  await key('d')
   await painted(page)
   await page.mouse.click(550,288)
   await expect(el('faults')).toContainText('Cracked glass')

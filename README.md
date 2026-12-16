@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.6 · #002. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.7 · #003. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -112,10 +112,10 @@ Open the [simulator](http://localhost:5173/autocord/) on a desktop browser with 
 | Key or gesture | Action |
 | --- | --- |
 | Q / W | Select a part or drag to turn the camera / orbit without operating a control |
-| Shift-drag or middle button / P | Pan temporarily / keep Pan active |
+| Shift-drag or middle button / A | Pan temporarily / keep Pan active |
 | Hold ⌘ or Ctrl / E | Interact temporarily / keep Interact active |
-| Hold Option or Alt / L | Use the [moving loupe](docs/previews/autocord-magnified.png) temporarily / keep it active. Scroll for 1.5× to 8× |
-| X, then click | Apply force once. Damage can block movement or a service test. Use Replace or Undo |
+| Hold Option or Alt / S | Use the [moving loupe](docs/previews/autocord-magnified.png) temporarily / keep it active. Scroll for 1.5× to 8× |
+| D, then click | Apply force once. Damage can block movement or a service test. Use Replace or Undo |
 | ⌘ or Ctrl + Z | Undo the last change. Add Shift to redo. A continuous lever drag counts as one change |
 | 1–7 / T | Pick a repair tool / test the shutter or run the approved bench test |
 | Home on the model | Recenter the view. The button between − and + does the same |
