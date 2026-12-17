@@ -58,7 +58,8 @@ function testGlass(){
   let last=''
   function refresh(s:CameraState){
     const {blur,offset}=finderReading(s.position,s.focus,s.parallax)
-    const key=blur+'-'+offset
+    const screen=s.care?.screen,mirror=s.care?.mirror
+    const key=[blur,offset,screen?.length,mirror?.join('.')??'-'].join('/')
     if(last===key)return
     last=key
     out.fillStyle='#e5e1ca';out.fillRect(0,0,512,512)
@@ -68,6 +69,15 @@ function testGlass(){
     out.drawImage(chart.canvas,0,0)
     out.restore()
     out.drawImage(frost.canvas,0,0)
+    if(screen?.length===0){
+      out.strokeStyle='#463c2baa';out.lineWidth=3
+      out.beginPath();out.moveTo(135,145);out.lineTo(214,199);out.lineTo(235,240);out.lineTo(313,292);out.stroke()
+    }
+    if(mirror)for(const [i,[x,y]] of ([[172,211],[354,332],[312,192],[186,320]] as const).entries()){
+      if(!mirror.includes(i)){
+        out.fillStyle='#473a2880';out.beginPath();out.arc(x,y,i+5,0,2*Math.PI);out.fill()
+      }
+    }
     map.needsUpdate=true
   }
   return {map,refresh}
@@ -79,6 +89,7 @@ export function foldingFinder(root:Parent,black:T.Material,hide:T.Material,satin
   const glass=testGlass()
   const screen=piece(group(base,0,.096,0),'Finder','Focusing screen')
   const face=add(screen,new T.Mesh(new T.PlaneGeometry(5.93,5.93),new T.MeshBasicMaterial({map:glass.map})),0,0,0)
+  face.userData.detail=true
   face.rotation.x=-Math.PI/2
   for(const sign of [-1,1]){
     box(base,black,.4,.083,6.5,sign*3.15,.085,0)
@@ -105,6 +116,7 @@ export function foldingFinder(root:Parent,black:T.Material,hide:T.Material,satin
   box(rear,black,6.68,.13,.15,0,5.39,0)
   for(const panel of [rear,...wings.map(w=>w.panel)])panel.userData.handle='hood'
   return (s:CameraState,opening:number)=>{
+    face.visible=s.care?.screen?.length!==1
     hood.rotation.x=opening*Math.PI/2
     const t=T.MathUtils.smoothstep(opening,.46,1)
     for(const {panel,side} of wings){

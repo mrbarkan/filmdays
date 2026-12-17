@@ -1,0 +1,53 @@
+#worksheet{position:absolute;z-index:6;left:16px;top:57px;color:#18302f;box-shadow:0 4px 14px #0c121539;border-radius:6px;max-width:min(94%,340px);font-size:13px}
+#clipGrip{display:flex;align-items:stretch;cursor:grab;touch-action:none;background:#192929;color:#f5f1df;border-radius:5px;overflow:hidden;min-height:33px}
+#clipGrip:active{cursor:grabbing}
+#clipGrip>span{padding:6px 7px;color:#acbdbb;font-size:16px}
+#clipGrip button{font-size:12px;line-height:1.15;padding:6px 9px;border-radius:0}
+#clipGrip #foldSheet{flex:1;padding-left:0}
+#clipGrip #detailEntry{background:#304c46;color:#bff4d9;gap:5px}
+#detailEntry .icon{width:15px;height:15px}
+#clipGrip button:hover,#clipGrip #detailEntry:hover{background:#385d54;color:white}
+#clipGrip button:focus-visible{outline-offset:-3px}
+#worksheet:has(#clipList:not([hidden])) #clipGrip{border-radius:5px 5px 0 0}
+#clipList{background:url(../assets/texture.svg),#faf3df;background-blend-mode:soft-light;padding:6px 12px 10px;border-radius:0 0 5px 5px;max-height:calc(100dvh - 310px);overflow:auto;min-width:256px;scrollbar-width:thin}
+#clipList button{width:100%;justify-content:start;gap:10px;display:flex;border-bottom:1px solid #c9bfaa;border-radius:0;font-size:13px;min-height:28px;color:#223632}
+#clipList button:enabled:hover{background:#e1e8d7}
+#clipList b{font:500 11px var(--mono);color:#806344}
+#clipList em{font:600 14px var(--mono);margin-left:auto;color:#0d7460}
+#clipList em.bad{color:#a54619}
+#clipList #clipOrder{margin-top:7px;color:#22594a;justify-content:center;border:none}
+#detail{width:min(96vw,995px);background:#1e2427;color:#f8f3e7;padding:22px;border:1px solid #535e61}
+.careTop,.careTabs,.careLayout,.careTools{display:flex;gap:8px}
+.careTop{justify-content:space-between;align-items:center}
+#detail button{border:1px solid #4d595d;min-height:36px;font-size:14px;padding:6px 13px;background:#30393c;border-radius:5px}
+#detail button:hover{border-color:#ffb670;color:#ffd6a9}
+#detail h2{font-size:30px;margin:5px 0}
+#detail h3{font-size:23px;line-height:1.12;letter-spacing:-.025em;margin:9px 0 16px}
+#detail small,.careCount{color:#a3d9c8;border:0;padding:0;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.careTabs{margin:12px 0;flex-wrap:wrap}
+.careTabs button{flex:auto}
+#detail button[aria-pressed=true],#detail .careCTA{background:#ffad60;color:#201f1b;border-color:#ffad60}
+.careLayout{background:#142120;align-items:center;border-radius:5px;overflow:hidden}
+.careSide{width:28%;min-width:220px;align-self:stretch;padding:22px;background:#172022}
+#detail p{color:#ebebdd;font-size:15px;margin:12px 0}
+#detail .careSide>button{margin:6px 0;width:100%}
+.careTools{flex-wrap:wrap;margin-bottom:22px}
+.careTools button{flex:auto}
+#partPlate{position:relative;touch-action:none;flex:1;aspect-ratio:3/2;min-width:0;background:linear-gradient(#d1f8db12 1px,transparent 1px),linear-gradient(90deg,#d1f8db12 1px,transparent 1px),radial-gradient(#335851,#143b37);background-size:4% 6%,4% 6%,100%}
+#partPlate svg{display:block;width:100%;filter:drop-shadow(2px 9px 8px #04171599)}
+#detail [data-point]{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffbb71;box-shadow:0 0 0 1px #332516b5,0 0 0 7px #ffad602e,inset 0 0 0 1px #33251694;background:transparent;min-height:0;padding:0;border-radius:50%;width:clamp(30px,4vw,49px);aspect-ratio:1;cursor:crosshair}
+#detail [data-point]:hover{background:#ffa54047;border-color:white}
+#detail [data-point]:focus-visible{outline-offset:4px}
+#desk .billing label+h3{margin-top:14px}
+@media(max-height:760px){#detail{padding:14px}.careSide{padding:16px}.careTabs{margin:8px 0}#detail h2{font-size:24px}#detail button{font-size:13px;padding:6px 9px}}
+#desk #otherFinding{display:block;width:100%;resize:vertical;font:inherit;font-size:14px;border:1px solid #526267;color:#f3f3e9;border-radius:4px;margin-top:7px;background:#151c1e;padding:8px}
+#desk #receiptNote{white-space:pre-wrap;overflow-wrap:anywhere}
+#worksheet{left:auto;right:16px}
+#clipList span{text-align:left;padding:4px 0}
+#clipList small{display:block;font:500 12px/1.3 'DM Sans Variable',sans-serif;color:#455855}
+#clipList:has(.bad) .bad{color:#983f15}
+#stage:has(#tester:not([hidden])) #worksheet:not([style]){right:auto;left:16px}
+.careStroke{position:absolute;width:42px;height:42px;margin:-21px;pointer-events:none;border:2px solid #b4e6d8;border-radius:50%}
+.careStroke.brush{background:repeating-linear-gradient(60deg,#e4b07a 0 2px,transparent 2px 5px);border:0}
+.careStroke.wipe{background:linear-gradient(110deg,transparent,#fff8cf,transparent);border:0}
+@media(max-width:1020px){#worksheet{top:96px}}

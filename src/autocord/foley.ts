@@ -55,6 +55,11 @@ export function score(a:Action,{cue,state:s}:Result,motion=true):Voice[]{
     return [rub(0,211,2450,.18),tap(197,352)]
   }
   if(a.type==='rack')return [rub(0,96,s.lubricated?450:1120,s.lubricated?.052:.096)]
+  if(a.type==='care'){
+    if(a.tool==='air')return [rub(0,162,4500,.09)]
+    if(a.tool==='brush'||a.tool==='wipe')return [rub(0,118,a.tool==='brush'?3100:1450,.09)]
+    if(a.tool!=='inspect')return [tap(0,580),tap(48,1440)]
+  }
   if(a.type==='wipe')return [rub(0,175,2350,.18)]
   if(a.type==='select')return [tap(0,347,11,.094),tap(15,1350,8,.074)]
   if(a.type==='use'&&cue!=='inspect'){

@@ -12,10 +12,12 @@ import { notebook } from './notebook'
 import { language } from './language'
 import { meterButton,setupTester } from './tester'
 import { instrumentPanel } from './instruments'
+import {wear} from './care'
+import {detailBench} from './detail'
 import { library } from './library'
 import { desk } from './desk'
 import { storage,type Preferences } from './saves'
-import { levels,services,notes,observe,orderOf,paperwork,stageOf,guidance,service,receive,type Ticket } from './orders'
+import { type Fault,levels,services,notes,observe,orderOf,paperwork,stageOf,guidance,service,receive,type Ticket } from './orders'
 import { samples, setupSurface } from './surfaces'
 import { pointerBar, glyph } from './pointer'
 import { inspector, sandboxShelf } from './sandbox'
@@ -305,7 +307,7 @@ window.addEventListener('pointercancel',finishGesture,true)
 window.addEventListener('change',flushSave,true)
 window.addEventListener('keyup',finishGesture)
 window.addEventListener('keydown',e=>{
-  if(document.querySelector('#notebook[open],#manual[open]'))return
+  if(document.querySelector('#notebook[open],#manual[open],#detail[open]'))return
   if(!active||menu.open||e.target instanceof HTMLInputElement&&e.target.type==='search')return
   if((e.metaKey||e.ctrlKey)&&['y','z'].includes(e.key.toLowerCase())){
     e.preventDefault()
@@ -324,6 +326,7 @@ function masterHint(s:CameraState){
   return 'Use the service notes and your findings.'
 }
 function render(){
+  detail.update()
   renderControls(state)
   updateHistory()
   const step=ticket?guidance(ticket,state):next(state)
@@ -539,7 +542,7 @@ function dismissIntro(){
   }
   get('firstInspection')?.remove()
 }
-const openBook=library(()=>ticket,dismissIntro,id=>{
+function visitCheck(id:Fault){
   // Send the player to a control. Only a deliberate test records a result.
   if(menu.open)dialog('desk').close()
   const station=id==='seal'?'film':'repair'
@@ -569,6 +572,17 @@ const openBook=library(()=>ticket,dismissIntro,id=>{
   }
   if(target.startsWith('part-'))requestAnimationFrame(showTarget)
   else showTarget()
+}
+const openBook=library(()=>ticket,dismissIntro,visitCheck)
+const detail=detailBench({
+  read:()=>({t:ticket,s:state}),visit:visitCheck,act:dispatch,
+  order:()=>menu.sheet(),motion:()=>motion,
+  quote:id=>{
+    if(!ticket)return
+    ticket=paperwork(ticket,state,{type:'extra',id})
+    save()
+    detail.update()
+  },
 })
 get('help').onclick=()=>openBook(state.station==='sandbox'?(state.sandboxModel==='silent'?'silent':'auto'):ticket?.phase==='inspect'?'sheet':'general')
 document.addEventListener('keydown',e=>{
@@ -635,6 +649,7 @@ const menu=desk({
   },
   update(action){
     if(!ticket)return
+    if(action.type==='note'){ticket=paperwork(ticket,state,action);save();return}
     journal.record(action)
     ticket=paperwork(ticket,state,action)
     guided=ticket.level==='apprentice'
@@ -647,7 +662,7 @@ const menu=desk({
     tester.close()
     journal.clear()
     ticket=job
-    state=camera
+    state=job&&!camera.care?{...camera,care:wear(job)}:camera
     guided=!ticket||ticket.level==='apprentice'
     hintStep=0
     history=timeline<CameraState>()
@@ -666,7 +681,7 @@ get('saveGame').onclick=()=>{
   status.textContent=saves.persistent?'Saved on this browser.':'Storage unavailable. Keep this tab open.'
 }
 setInterval(()=>{
-  if(active&&ticket&&!state.complete&&!document.hidden&&!menu.open&&!document.querySelector('#notebook[open],#manual[open]')){
+  if(active&&ticket&&!state.complete&&!document.hidden&&!menu.open&&!document.querySelector('#notebook[open],#manual[open],#detail[open]')){
     ticket={...ticket,seconds:ticket.seconds+1}
     if(ticket.seconds%10===0)save()
   }
@@ -678,7 +693,7 @@ status.textContent='Ready for inspection.'
 render()
 const model=get<HTMLCanvasElement>('model')
 if(model.getContext('webgl2',{alpha:true,antialias:true})){
-  sync=mount(model,()=>state,dispatch,()=>!motion,moving=>{transportBusy=moving},units=>{catalog=units},()=>guided,saves.prefs,saves.preferences,()=>ticket?.level??'practice',journal.record)
+  sync=mount(model,()=>state,dispatch,()=>!motion,moving=>{transportBusy=moving},units=>{catalog=units},()=>guided,saves.prefs,saves.preferences,()=>ticket?.level??'practice',journal.record,detail.open)
   menu.home()
   language(saves.prefs.language)
 }else{

@@ -576,7 +576,7 @@ export function createBody(){
     crank.rotation.z=.35-m.crank
     loaded.material=s.film.stroke==='free'?flat:red
     filmPath.door.visible=!showPath
-    filmPath.update(s.film,m,defective(s.extra?.seal))
+    filmPath.update(s.film,m,defective(s.extra?.seal),s.care)
     const reading=filmCounter(s.film)
     if(reading!==lastCounter){
       counter.clearRect(0,0,128,128)

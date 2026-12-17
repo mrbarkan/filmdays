@@ -23,6 +23,7 @@ const plates=[
   {key:'silent',number:'03',name:'FD-001 · Silent Click',length:2},
   {key:'fixed',number:'03 A',name:'60 mm ƒ/8',length:2},
   {key:'meter',number:'04',name:'FD ST–01',length:3},
+  {key:'detail',number:'05',length:5},
 ]
 const serial=(n:number)=>String(n).padStart(2,'0')
 

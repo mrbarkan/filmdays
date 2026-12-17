@@ -374,3 +374,67 @@ it('the sheet exposes only intake evidence and includes two more checks for a wa
   expect(inspection(g.t).filter(r=>r.result).map(r=>[r.id,r.flagged])).toEqual([['winding',false],['shutter',true]])
   expect(inspection(receive(walkIn(1),'master').ticket)).toHaveLength(10)
 })
+
+import {careIds,plans,finished,pending,targets} from '../src/autocord/care'
+it('keeps optional work separate, requires evidence and approval and validates the saved steps',()=>{
+  const g=job('master',2)
+  const extra={type:'extra',id:'dust'} as const
+  g.desk(extra)
+  expect(g.t.extras).toBeUndefined()
+  const inspect={type:'care',tool:'inspect',index:0,id:'dust'} as const
+  expect(g.act(inspect).cue).toBe('blocked')
+  g.act({type:'station',station:'film'})
+  g.act({type:'transport',op:'back'})
+  expect(g.act(inspect).cue).toBe('inspect')
+  expect(g.t.observed).toEqual([])
+  g.desk(extra)
+  expect(total(g.t)).toBe(12)
+  expect(g.act({...inspect,tool:'air'}).cue).toBe('blocked')
+  g.desk(extra)
+  expect(total(g.t)).toBe(0)
+  g.desk(extra)
+  g.act({type:'transport',op:'back'})
+  g.act({type:'station',station:'repair'})
+  g.act({type:'test'})
+  g.act({type:'rack',position:100})
+  for(const fault of ['drive','shutter'] as const)g.desk({type:'mark',fault})
+  g.desk({type:'diagnose'})
+  g.desk({type:'approve'})
+  expect(g.t.phase).toBe('approved')
+  expect(total(g.t)).toBe(77)
+  const fixed={...g.s,clear:true,lubricated:true}
+  expect(service(g.t,fixed,{type:'test'},catalog).state.complete).toBe(false)
+  expect(paperwork(g.t,{...fixed,complete:true},{type:'return'}).phase).toBe('approved')
+  g.act({type:'station',station:'film'})
+  g.act({type:'transport',op:'back'})
+  expect(g.act({...inspect,tool:'brush',index:4}).cue).toBe('blocked')
+  expect(g.act({...inspect,tool:'wipe'}).cue).toBe('blocked')
+  expect(validSave({ticket:g.t,camera:{...g.s,care:{dust:[1,1]}}},g.t.id)).toBe(false)
+  expect(validSave({ticket:g.t,camera:{...g.s,care:{dust:[5]}}},g.t.id)).toBe(false)
+  expect(validSave({ticket:{...g.t,extras:['cell']},camera:g.s},g.t.id)).toBe(false)
+  for(const index of [2,0,1,4,5,3])g.act({...inspect,index,tool:plans.dust[index]!.tool})
+  expect(pending(g.t,g.s)).toBeUndefined()
+  expect(service(g.t,{...fixed,care:g.s.care},{type:'test'},catalog).state.complete).toBe(true)
+})
+it('services all five optional parts without skipping layers, refitting an empty barrel or recharging a required seal',()=>{
+  const g=job('master')
+  const t={...g.t,phase:'approved' as const,extras:careIds,discovered:careIds,inspected:true,selected:orders[0]!.faults}
+  let s={...g.s,film:{...g.s.film,open:true},handling:{...g.s.handling,hood:true},tray:['leather','left','right','board','lens'] as const} as typeof g.s
+  for(const id of careIds){
+    const plan=plans[id]
+    for(let i=0;i<plan.length;i++){
+      const index=targets(plan,s.care?.[id]??[]).at(-1)!
+      const move={type:'care',id,index,tool:plan[index]!.tool} as const
+      const r=service(t,s,move,catalog)
+      expect(r.cue,r.message).not.toBe('blocked')
+      s=r.state
+      expect(service(t,s,move,catalog).cue).toBe('blocked')
+      expect(validSave({camera:s,ticket:t},t.id)).toBe(true)
+      if(i===0&&id==='cell')expect(service(t,{...s,tool:'hand'},{type:'use',part:'lens'},catalog).cue).toBe('blocked')
+    }
+    expect(finished(s,id)).toBe(true)
+  }
+  expect(pending(t,s)).toBeUndefined()
+  const leak=receive(walkIn(327),'master')
+  expect(service(leak.ticket,{...leak.camera,film:s.film},{type:'care',id:'seal',tool:'inspect',index:0},catalog).cue).toBe('blocked')
+})

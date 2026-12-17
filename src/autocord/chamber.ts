@@ -2,6 +2,7 @@ import { piece } from './geometry'
 import * as T from 'three'
 import { box, disk, group, ink, label, material, panel, rim } from './geometry'
 import { surface, grain } from './surface'
+import type {CareState} from './care'
 import type { Film } from './transport'
 
 export type Motion={door:number, crank:number, advance:number, feed:number, spool:number, load:number, lever:number}
@@ -153,7 +154,19 @@ export function chamber(root:T.Group,black:T.Material,satin:T.Material,chrome:T.
     }
   }
   const feedIn=end(top),feedOut=end(bottom)
-  function update(f:Film,m:Motion,leak:boolean){
+  const lint=material(0xd6bc89,.12,.92)
+  const flecks=[[-2.3,2.8],[2.2,2.85],[1.1,-2.83],[-3.1,.2],[3.1,-1.8],[-2.4,-2.85]].map(([x,y],i)=>{
+    const speck=group(back,x!,y!,(i===3||i===4) ? .04 : -.34)
+    speck.userData.debris=true
+    for(let j=0;j<6;j++){
+      const flake=box(speck,lint,.036,.081,.019,.092*Math.sin(j*4),.126*Math.cos(j*5),0)
+      flake.userData.debris=true
+      flake.rotation.z=j*1.3
+    }
+    return speck
+  })
+  function update(f:Film,m:Motion,leak:boolean,care?:CareState){
+    flecks.forEach((g,i)=>g.visible=!!care?.dust&&!care.dust.includes(i)&&f.open&&f.roll==='empty')
     split.visible=leak
     hinge.rotation.x=m.door*1.645
     const fraction=m.advance/16

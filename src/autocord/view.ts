@@ -28,7 +28,7 @@ const home={yaw:.47, pitch:.18, zoom:1}
 export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:(a:Action)=>void,
                       reduced:()=>boolean, onBusy:(busy:boolean)=>void,
                       register:(units:Component[])=>void, assist:()=>boolean,
-                      prefs:Preferences,savePreferences:()=>void,level:()=>string,record:(action:unknown,key?:string)=>void) {
+                      prefs:Preferences,savePreferences:()=>void,level:()=>string,record:(action:unknown,key?:string)=>void,detail:(id:'screen'|'dust'|'seal')=>void) {
   const meter=frameMeter()
   let preview:Preview|undefined
   let snapshot:((photo:string)=>void)|undefined
@@ -486,7 +486,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       let node:T.Object3D|null=item.object
       while(node){
         if(!node.visible)return false
-        if(node instanceof T.Mesh && node.geometry.type==='PlaneGeometry'&&!node.parent?.userData.operation){
+        if(node instanceof T.Mesh && node.geometry.type==='PlaneGeometry'&&!node.parent?.userData.operation&&!(node.userData.detail&&read().care&&!free&&read().handling.hood)){
           if(!node.userData.scaleMarks||!item.uv||!(seated||direct&&read().station==='repair')||!scaleAt(item.uv))return false
         }
         node=node.parent
@@ -588,6 +588,13 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   function manipulate(id:string,part:Pick|undefined,mode:PointerMode){
     const s=read()
     const u=library.byId.get(id)
+    if(mode==='select'&&s.care&&!s.complete&&u){
+      if(s.handling.hood&&u.name==='Focusing screen'){detail('screen');return}
+      if(s.film.open&&s.film.roll==='empty'){
+        if(u.name==='Door seal'){detail('seal');return}
+        if(u.family==='Film gate'&&!part){detail('dust');return}
+      }
+    }
     if(part&&isHandle(part)&&mode!=='force'){
       operate({type:'handle',control:part})
       return

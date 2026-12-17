@@ -1,3 +1,4 @@
+import type {CareAction,CareState} from './care'
 import type { Fault } from './orders'
 import { defective, type Intake, type Procedure } from './intake'
 import { capacity,measure,type Pulse } from './photocell'
@@ -26,6 +27,7 @@ export type Station='repair'|'drive'|'film'|'sandbox'
 export type Failure='focus'|'transport'|'shutter'|'optics'|'body'
 export const failures={focus:'Bent focus arm',transport:'Jammed winder',shutter:'Displaced shutter leaf',optics:'Cracked glass',body:'Stripped fastener'} as const
 export type CameraState = {
+  care?:CareState
   drill?:readonly Fault[]
   extra?:Intake
   handling:Handling
@@ -52,7 +54,7 @@ export type CameraState = {
   complete: boolean
 }
 export type Model='autocord'|'silent'
-export type Action =
+export type Action = CareAction
   | {type:'handle',control:Control,value?:number,drag?:'start'|'continue',meter?:boolean}
   | {type:'practice',faults:Fault[]}
   | {type:'model',model:Model}
@@ -170,6 +172,7 @@ export function change(s:CameraState,a:Action,catalog:readonly Component[]=[]):R
   const ok = (patch:Partial<CameraState>,message:string,cue:Cue='adjust',open?:Result['open']):Result =>
     ({state:{...s,...patch},message,cue,open})
   const block = (message:string):Result => ({state:s,message,cue:'blocked'})
+  if(a.type==='care')return block('Open the detail bench.')
   if(a.type==='reset')return ok(initial(),'New work order.','selected')
   if(a.type==='station')return ok({station:a.station},a.station==='repair'?'Back at the repair bench.':'Mechanism selected.','selected')
   if(a.type==='model'){

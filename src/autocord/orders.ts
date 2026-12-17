@@ -1,3 +1,4 @@
+import {careNames,eligible,pending,started,tend,wear,type Care} from './care'
 import { seeded } from './surface'
 import { change, checks, initial, next, off, spots, type Action, type CameraState, type Part, type Result } from './simulation'
 import type { Component } from './workspace'
@@ -64,6 +65,8 @@ export function walkIn(seed:number):Order{
     reply:'Thanks for checking the whole camera. I’d have missed that extra problem.'}
 }
 export type Ticket={
+  otherFinding?:string
+  discovered?:Care[],extras?:Care[]
   seed?:number
   id:string,level:Level,phase:'inspect'|'estimate'|'approved'|'returned',
   checked?:Fault[],observed:Fault[],selected:Fault[],identified:Part[],inspected:boolean,
@@ -73,6 +76,7 @@ export const orderOf=(ticket:Ticket)=>ticket.id===walkInId?walkIn(ticket.seed!):
 export function receive(order:Order,level:Level):{camera:CameraState,ticket:Ticket}{
   const has=(fault:Fault)=>order.faults.includes(fault)
   const camera=initial()
+  if(order.id!=='TRAIN')camera.care=wear(order)
   if(!has('optics'))camera.cleaned=spots.map((_,i)=>i)
   if(!has('leather'))camera.renewed=['leather']
   if(!has('selector'))camera.renewed=[...camera.renewed,'detent']
@@ -92,11 +96,11 @@ export function stageOf(t:Ticket,s:CameraState){
   if(t.phase==='returned')return 'Returned'
   if(s.complete)return 'Collection'
   if(t.phase==='estimate')return 'Estimate'
-  if(t.phase==='approved')return ready(s)?'Test':'Repair'
+  if(t.phase==='approved')return ready(s)&&!pending(t,s)?'Test':'Repair'
   return t.inspected?'Diagnosis':'Inspection'
 }
 export const ready=(s:CameraState)=>!s.tray.length&&Object.values(checks(s)).every(Boolean)&&!Object.keys(s.damage).length
-export const total=(t:Ticket)=>t.selected.reduce((sum,key)=>sum+services[key][2],0)
+export const total=(t:Ticket)=>(t.extras??[]).reduce((sum,id)=>sum+careNames[id][2],0)+t.selected.reduce((sum,key)=>sum+services[key][2],0)
 export const correct=(t:Ticket)=>{
   const needed=orderOf(t).faults
   return needed.length===t.selected.length&&needed.every(f=>t.selected.includes(f))
@@ -106,22 +110,29 @@ export const supported=(t:Ticket)=>t.selected.every(f=>t.observed.includes(f))
 export function diagnosisProblem(t:Ticket){
   if(!t.inspected)return 'Inspect the camera or run a test before diagnosing it.'
   if(!supported(t))return 'A proposed repair has no supporting observation. Check your intake findings.'
-  if(!correct(t))return t.level==='master'?'The findings do not explain the full condition.':'Something is missing. Check the controls, front parts, optics and film transport.'
+  if(t.observed.some(id=>!t.selected.includes(id)))return 'Review the unrecorded findings marked ! on the inspection sheet.'
+  if(!correct(t))return 'Open the inspection sheet and check the rows marked ○.'
   return ''
 }
-export type DeskAction={type:'mark',fault:Fault}|{type:'diagnose'|'revise'|'approve'|'return'|'hint'}|{type:'difficulty',level:Level}
+export type DeskAction={type:'note',value:string}|{type:'extra',id:Care}|{type:'mark',fault:Fault}|{type:'diagnose'|'revise'|'approve'|'return'|'hint'}|{type:'difficulty',level:Level}
 export function paperwork(t:Ticket,s:CameraState,a:DeskAction):Ticket{
   if(t.phase==='returned')return t
   switch(a.type){
     case 'difficulty':return {...t,level:a.level}
     case 'hint':return t.level==='technician'?{...t,hints:t.hints+1}:t
+    case 'note':return {...t,otherFinding:a.value.slice(0,300)}
+    case 'extra':{
+      if(t.phase!=='inspect'||!t.discovered?.includes(a.id)||!eligible(t,s,a.id))return t
+      const list=t.extras??[]
+      return {...t,extras:list.includes(a.id)?list.filter(id=>id!==a.id):[...list,a.id]}
+    }
     case 'mark':
       if(t.phase!=='inspect')return t
       return {...t,selected:t.selected.includes(a.fault)?t.selected.filter(x=>x!==a.fault):[...t.selected,a.fault]}
     case 'diagnose':return t.phase==='inspect'&&!diagnosisProblem(t)?{...t,phase:'estimate'}:t
     case 'revise':return t.phase==='estimate'?{...t,phase:'inspect'}:t
     case 'approve':return t.phase==='estimate'&&correct(t)?{...t,phase:'approved'}:t
-    case 'return':return t.phase==='approved'&&s.complete&&ready(s)&&!s.film.open&&s.film.roll==='empty'?{...t,phase:'returned'}:t
+    case 'return':return t.phase==='approved'&&s.complete&&!pending(t,s)&&ready(s)&&!s.film.open&&s.film.roll==='empty'?{...t,phase:'returned'}:t
   }
 }
 
@@ -141,6 +152,10 @@ export function notes(t:Ticket){
 }
 export function observe(t:Ticket,s:CameraState,a:Action,r:Result):Ticket{
   if(t.phase==='returned'||r.cue==='blocked'||a.type==='station'||a.type==='select'||a.type==='model'||s.station==='sandbox')return t
+  if(a.type==='care'){
+    const found=t.discovered??[]
+    return {...t,actions:t.actions+1,discovered:a.tool==='inspect'&&!found.includes(a.id)?[...found,a.id]:found}
+  }
   // Do not allocate sets, regenerate a walk-in or rebuild the journal on
   // each intermediate sample of a continuous motion.
   if(a.type==='handle'&&a.drag==='continue')return t
@@ -173,13 +188,17 @@ export function service(t:Ticket|null,s:CameraState,a:Action,catalog:Component[]
   if(a.type==='practice'){
     if(t||s.station!=='sandbox'||a.faults.some(f=>!faults.includes(f)))return {state:s,cue:'blocked',message:'Open Sandbox from the main menu.'}
     const {camera}=receive({...orders[0]!,seed:1,faults:a.faults},'apprentice')
-    return {state:{...camera,drill:a.faults,work:s.work,other:s.other,sandboxModel:s.sandboxModel},message:'Practice camera ready.',cue:'selected'}
+    return {state:{...camera,care:undefined,drill:a.faults,work:s.work,other:s.other,sandboxModel:s.sandboxModel},message:'Practice camera ready.',cue:'selected'}
   }
   if(!t)return change(s,a,catalog)
   const block=(message:string):Result=>({state:s,message,cue:'blocked'})
   if(t.phase==='returned')return block('Order returned.')
   if(a.type==='reset')return {state:receive(orderOf(t),t.level).camera,message:'Order restarted.',cue:'selected'}
   if(s.complete&&s.station!=='sandbox'&&a.type!=='station')return block('Ready for collection.')
+  if(a.type==='care')return tend(t,s,a)
+  if(a.type==='use'&&a.part==='lens'&&s.tool==='hand'&&started(s,'cell'))return block('Reassemble the lens module on the detail bench first.')
+  if(started(s,'screen')&&(a.type==='chart'||a.type==='handle'&&a.control==='hood'))return block('Fit the focusing screen first.')
+  if(started(s,'seal')&&a.type==='transport'&&['clear','back','load'].includes(a.op))return block('Fit all four seal strips first.')
   if(a.type==='force'){
     if(t.level==='apprentice')return block('Apprentice protection · No damage.')
     if(t.level==='technician'&&Object.keys(s.damage).length)return block('Replace the damaged part before applying more force.')
@@ -188,6 +207,7 @@ export function service(t:Ticket|null,s:CameraState,a:Action,catalog:Component[]
   if(a.type==='test'&&t.phase!=='approved')a={...a,shutterOnly:true}
   const result=change(s,a,catalog)
   if(result.state.complete&&!s.complete){
+    if(pending(t,s))return {...result,state:{...result.state,complete:false},cue:'failed',message:'Finish the approved work on the detail bench.'}
     return {...result,message:'All checks passed. Ready for '+orderOf(t).customer+'.'}
   }
   if(result.open==='diagnosis')return {...result,open:undefined}
@@ -225,6 +245,7 @@ export function guidance(t:Ticket,s:CameraState):ReturnType<typeof next>{
       return {text:'Inspect screw set A for mismatched hardware.',tool:'inspect',part:'left'}
     }
   }
+  if(pending(t,s))return {text:'Finish the approved work on the detail bench.'}
   // The customer diagnosis replaces the practice bench's single-fault quiz.
   return next({...s,diagnosed:true,tested:true})
 }

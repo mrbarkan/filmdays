@@ -1,3 +1,4 @@
+import {validCare} from './care'
 import { release } from './release'
 import { walkInId,walkIn,faults,levels,orders,correct,ready,type Ticket } from './orders'
 import { initial,off,parts,slots,tools,failures,type CameraState } from './simulation'
@@ -35,7 +36,8 @@ function camera(s:CameraState){
 }
 export function validSave(v:Save,id:string){
   const t=v?.ticket,s=v?.camera
-  if(!t||t.id!==id||!camera(s)||s.drill)return false
+  if(!t||t.id!==id||!camera(s)||s.drill||!validCare(s,t))return false
+  if(t.otherFinding!==undefined&&(typeof t.otherFinding!=='string'||t.otherFinding.length>300))return false
   if(id===walkInId){
     if(!integer(t.seed!,1,9999)||!s.extra)return false
     const needed=walkIn(t.seed!).faults
@@ -66,7 +68,7 @@ export function parseBackup(raw:string):Backup|null{
     const data=JSON.parse(raw) as Backup
     if(data.format!==format||data.schema!==1||typeof data.build!=='string'||typeof data.created!=='string'||
        !Number.isFinite(Date.parse(data.created))||!Array.isArray(data.jobs)||data.jobs.length>orderIds.length)return null
-    if(data.sandbox!==undefined&&(!camera(data.sandbox)||!!data.sandbox.extra!==!!data.sandbox.drill))return null
+    if(data.sandbox!==undefined&&(data.sandbox?.care!==undefined||!camera(data.sandbox)||!!data.sandbox.extra!==!!data.sandbox.drill))return null
     const ids=new Set<string>()
     for(const job of data.jobs){
       const id=job.ticket.id
@@ -105,7 +107,7 @@ export function storage(access:()=>Storage,motion:boolean,build=release){
   }
   let recent=read('recent')
   const practice=read('sandbox')
-  let hasPractice=!!camera(practice)
+  let hasPractice=!!camera(practice)&&practice.care===undefined
   let sandbox:CameraState=hasPractice?practice:initial()
   function backup(version=build):Backup{
     return {format,schema:1,build:version,created:new Date().toISOString(),jobs:[...jobs.values()],
@@ -158,7 +160,7 @@ export function storage(access:()=>Storage,motion:boolean,build=release){
       return last&&last.ticket.phase!=='returned'?last:[...jobs.values()].find(v=>v.ticket.phase!=='returned')
     },
     save(ticket:Ticket|null,state:CameraState){
-      if(!ticket){hasPractice=true;sandbox=state;write('sandbox',state);return}
+      if(!ticket){hasPractice=true;sandbox={...state,care:undefined};write('sandbox',sandbox);return}
       jobs.set(ticket.id,{ticket,camera:state})
       write(ticket.id,{ticket,camera:state})
       if(recent!==ticket.id){recent=ticket.id;write('recent',recent)}

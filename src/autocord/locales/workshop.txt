@@ -392,3 +392,50 @@ The lever reached full travel. Check the timing results.|A alavanca completou o 
 Learn on a practice camera|Aprenda com uma câmera de treino|Practica con una cámara de prueba|練習用カメラで学ぶ
 Skip tutorial|Pular tutorial|Omitir tutorial|練習をスキップ
 Practice an inspection and consult the repair manuals from the main menu or Manual.|Pratique uma inspeção e consulte os manuais no menu principal ou em Manual.|Practica una inspección y consulta los manuales desde el menú principal o Manual.|メインメニューやマニュアルから点検練習と修理資料を開けます。
+Use the floating inspection sheet in every difficulty. Inspect extra wear and quote optional work on the detail bench.|Use a ficha flutuante em todos os níveis. Examine o desgaste e inclua serviços opcionais na bancada de detalhes.|Usa la ficha flotante en todos los niveles. Revisa el desgaste y presupuesta tareas opcionales en la mesa de detalle.|全難易度で点検記録を常時表示できます。精密作業台で摩耗を点検し、追加作業を見積もれます。
+Optional work|Serviços opcionais|Trabajos opcionales|追加作業
+Other findings|Outras observações|Otras observaciones|その他の所見
+No charge|Sem cobrança|Sin cargo|無料
+Detail bench|Bancada de detalhes|Mesa de detalle|精密作業台
+Interior clean|Limpeza interna|Limpieza interior|内部清掃
+Dust in the film chamber.|Poeira na câmara do filme.|Polvo en el compartimento de película.|フィルム室にほこりがあります。
+Seal renewal|Troca da vedação|Cambio de sellos|遮光材交換
+The edge strips are worn but still light-tight.|As tiras estão gastas, mas ainda vedam a luz.|Las tiras están gastadas pero aún bloquean la luz.|遮光材に摩耗がありますが光漏れはありません。
+Lens overhaul|Revisão da lente|Revisión del objetivo|レンズ分解清掃
+Specks inside the lens module.|Partículas dentro do conjunto óptico.|Partículas dentro del objetivo.|レンズ内部にほこりがあります。
+Scratches on the focusing screen.|Riscos na tela de foco.|Arañazos en la pantalla de enfoque.|ピントグラスに傷があります。
+Mirror clean|Limpeza do espelho|Limpieza del espejo|ミラー清掃
+Spots on the finder mirror.|Manchas no espelho do visor.|Manchas en el espejo del visor.|ファインダーミラーに汚れがあります。
+Blower|Soprador|Pera de aire|ブロアー
+Brush|Pincel|Pincel|ブラシ
+Lens cloth|Pano de lente|Paño óptico|クロス
+Lift|Retirar|Retirar|外す
+Name ring|Aro frontal|Aro frontal|銘板リング
+Front element|Elemento frontal|Elemento frontal|前玉
+Spacer|Espaçador|Separador|スペーサー
+Middle element|Elemento central|Elemento central|中玉
+Barrel|Barril|Barril|鏡筒
+Prism practice|Prisma de treino|Prisma de práctica|プリズム練習
+Practice only · Your job stays untouched|Treino · Sua ordem não será alterada|Práctica · Tu encargo no cambia|練習用 · 依頼には影響しません
+Loose training prism. The Autocord uses a mirror.|Prisma avulso para treino. A Autocord usa espelho.|Prisma suelto de práctica. La Autocord usa un espejo.|単体の練習用プリズムです。オートコードはミラーを使用します。
+Practice cleaning|Treinar limpeza|Practicar limpieza|清掃を練習
+Practice replacement|Treinar troca|Practicar sustitución|交換を練習
+Add to estimate|Incluir no orçamento|Añadir al presupuesto|見積もりに追加
+Remove from estimate|Remover do orçamento|Quitar del presupuesto|見積もりから削除
+Inspect the highlighted area.|Inspecione a área destacada.|Inspecciona el área marcada.|印の位置を点検します。
+Select a tool, then sweep or tap the marks.|Escolha a ferramenta e passe sobre as marcas ou toque nelas.|Elige la herramienta y deslízala sobre las marcas o tócalas.|工具を選び、印をなぞるかタップします。
+Check the highlighted part.|Confira a peça destacada.|Revisa la pieza marcada.|印の部品を確認してください。
+Check the tool for this surface.|Confira se a ferramenta serve para esta superfície.|Comprueba la herramienta para esta superficie.|この面に適した工具を確認してください。
+No service needed.|Nenhum serviço necessário.|No hace falta intervenir.|作業は不要です。
+Open the empty back in Film transport.|Abra a tampa sem filme em Transporte do filme.|Abre el respaldo sin película en Transporte de película.|フィルム送りで空の裏蓋を開けます。
+Check light seal in Film transport. Use the work order for a leak.|Teste a vedação no transporte do filme. Registre vazamentos na ordem de serviço.|Comprueba el sellado en Transporte de película. Registra las filtraciones en la orden.|フィルム送りで遮光を確認し、光漏れは作業票に記入します。
+Open the finder in Repair.|Abra o visor em Reparo.|Abre el visor en Reparación.|修理画面でファインダーを開けます。
+Add to the estimate and request approval first.|Inclua no orçamento e peça aprovação primeiro.|Añade al presupuesto y solicita aprobación primero.|見積もりに追加して承認を申請してください。
+Move the taking lens to the tray with Hand.|Use Mão para levar a lente de captura à bandeja.|Usa Mano para llevar el objetivo de toma a la bandeja.|手で撮影レンズをトレイに移してください。
+Reassemble the lens module on the detail bench first.|Remonte a lente na bancada de detalhes primeiro.|Monta primero el objetivo en la mesa de detalle.|精密作業台でレンズを組み直してください。
+Fit the focusing screen first.|Instale a tela de foco primeiro.|Monta primero la pantalla de enfoque.|先にピントグラスを取り付けてください。
+Fit all four seal strips first.|Instale as quatro tiras de vedação primeiro.|Coloca primero las cuatro tiras de sellado.|遮光材を4本とも取り付けてください。
+Finish the approved work on the detail bench.|Conclua os serviços aprovados na bancada de detalhes.|Completa el trabajo aprobado en la mesa de detalle.|精密作業台で承認済みの作業を完了してください。
+Review the unrecorded findings marked ! on the inspection sheet.|Confira as observações com ! ainda não registradas na ficha de inspeção.|Revisa los hallazgos con ! aún sin registrar en la ficha de inspección.|点検記録の「!」で示した未記入の所見を確認してください。
+Open the inspection sheet and check the rows marked ○.|Abra a ficha de inspeção e confira as linhas marcadas com ○.|Abre la ficha de inspección y revisa las filas marcadas con ○.|点検記録で○の付いた項目を点検してください。
+Outside the approved estimate.|Fora do orçamento aprovado.|Fuera del presupuesto aprobado.|承認済み見積もりの対象外です。

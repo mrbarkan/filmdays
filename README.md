@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.6.0 · #008. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.7.0 · #009. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -49,6 +49,13 @@ Start with [New game](docs/previews/sprint4-menu.png). At the [service desk](doc
 3. Check the itemized service prices in fictional credits, then choose **Request approval**. The customer approves a correct estimate. There are no real transactions.
 4. Complete service and reassembly. Run **Final bench test** after approval, with no damaged or loose parts and an empty, closed chamber. You can also test earlier.
 5. Choose **Return camera**, then **Return to customer**. The receipt shows the customer’s response, bench time, action count, hints and approved credits. Use **Work orders** to pick the next job or **Replay** to restart with a new difficulty.
+
+### Optional work and the detail bench
+
+- In every difficulty, drag the grip on the [inspection sheet](docs/previews/detail-worksheet.png) to move it. Click its heading to fold or unfold it. On smaller screens it starts folded. **○** means unchecked, **✓** means passed, **!** means a concern, and **! ✓** means the concern is in your diagnosis.
+- Before sending an estimate, open the empty back in **Film transport**. Click the film gate with **Select** or choose **Detail bench → Interior clean**. Inspect a dust patch and choose **Add to estimate** if you want to offer the service. Check the finder screen and mirror with the hood open. **Other findings** on the work order is a free note that appears on the receipt.
+- Only approved extras affect collection. For interior dust use **Blower** on loose particles, then **Brush** on the remaining marks. Drag across them or focus each mark and press Enter. For a [lens overhaul](docs/previews/detail-lens.png), remove the taking lens to the tray. Lift the six simulated pieces, treat the marked elements and refit the pieces from 06 to 01. Cleaning the outer glass is a separate task.
+- Use **Sandbox → Detail bench** from the main menu to practice all five services and the loose training prism without affecting any job. Practice progress lasts for the open page. The Autocord uses a mirror. Consult **Manual → 05 · Optional work** for more help.
 
 ### Investigating a customer camera
 

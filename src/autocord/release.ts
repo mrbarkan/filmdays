@@ -5,6 +5,9 @@ export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
 
 export const repository='https://github.com/mrbarkan/filmdays'
 export const changelog=[
+  {build:'v0.7.0 · #009',changes:[
+    'Use the floating inspection sheet in every difficulty. Inspect extra wear and quote optional work on the detail bench.',
+  ]},
   {build:'v0.6.0 · #008',changes:[
     'Practice an inspection and consult the repair manuals from the main menu or Manual.',
   ]},

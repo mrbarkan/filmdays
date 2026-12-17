@@ -1,3 +1,4 @@
+import {careNames,finished} from './care'
 import { inspection } from './inspection'
 import { cameraPreview,type Preview } from './preview'
 import { backupDialog } from './backups'
@@ -263,6 +264,12 @@ export function desk(api:Desk){
     const order=orderOf(t),exam=t.phase==='inspect',quote=t.phase==='estimate',done=s.complete
     const lines=t.selected.map(f=>`<div class="quoteLine">${services[f][1]}<b>${services[f][2]}</b></div>`).join('')
     const observations=notes(t).join(' ')
+    const optional=(exam?t.discovered:t.extras)??[]
+    const recommendations=optional.length?'<h3>Optional work</h3>'+optional.map(id=>{
+      const [name,note,price]=careNames[id]
+      return exam?`<label title="${note}"><input type="checkbox" id="extra-${id}" ${t.extras?.includes(id)?'checked':''}>${name} <i>+${price}</i></label>`:
+        `<div class="quoteLine">${finished(s,id)?'✓ ':''}${name}<b>${price}</b></div>`
+    }).join(''):''
     const rows=inspection(t)
     const progress=['Received','Inspect','Diagnose','Estimate','Repair','Test','Return']
     const index=done?6:quote?3:exam?t.inspected?2:1:stageOf(t,s)==='Test'?5:4
@@ -270,16 +277,22 @@ export function desk(api:Desk){
       `<div class="path">${progress.map((v,i)=>`<span class="${i<index?'past':i===index?'here':''}">${v}</span>`).join('')}</div>
       <div class="files"><div class="brief"><h3>${order.customer}</h3><p>“${order.note}”</p>
       <button id="inspectionSheet">${icon('order')} Inspection sheet <b>${rows.filter(row=>row.result).length} / ${rows.length} →</b></button>
-      <h3>Intake findings</h3><p>${observations||'Inspect the parts or run a bench test to collect evidence.'}</p></div>
+      <h3>Intake findings</h3><p>${observations||'Inspect the parts or run a bench test to collect evidence.'}</p>
+      <label for="otherFinding">Other findings · No charge</label>
+      <textarea translate="no" id="otherFinding" maxlength="300" rows="2"></textarea></div>
       <div class="billing">${exam?`<h3>Record diagnosis</h3>
         ${faults.filter(f=>t.seed||f!=='mismatch'&&f!=='seal').map(f=>`<label><input type="checkbox" id="fault-${f}" ${t.selected.includes(f)?'checked':''}>${services[f][0]}${t.level==='apprentice'&&t.observed.includes(f)?'<i>Observed</i>':''}</label>`).join('')}`:
         `<h3>${done?'Ready for collection':quote?'Service estimate':'Approved estimate'}</h3>${lines}
-        <div class="quoteLine sum">Total<b>${total(t)} credits</b></div>
+        ${recommendations}<div class="quoteLine sum">Total<b>${total(t)} credits</b></div>
         <p>${quote?'Present this estimate to the customer for approval.':done?'All checks passed. The camera is assembled and the film chamber is empty.':'The customer approved the work. Run the final bench test when everything is fitted.'}</p>`}
-      </div></div><div id="deskMessage" role="status">${message}</div>
+      ${exam?recommendations:''}</div></div><div id="deskMessage" role="status">${message}</div>
       <div class="deskActions">${btn('backBench',back+'Back to bench')}${quote?btn('revise','Revise'):''}
       ${done?primary('returnCamera','Return to customer'):exam?primary('diagnoseOrder','Prepare estimate'):quote?primary('approve','Request approval'):primary('repairOrder','Continue service')}</div>`,close)
+    const field=d.querySelector<HTMLTextAreaElement>('#otherFinding')!
+    field.value=t.otherFinding??''
+    field.oninput=()=>api.update({type:'note',value:field.value})
     for(const f of faults)on('fault-'+f,()=>{api.update({type:'mark',fault:f});d.querySelector('#deskMessage')!.textContent=''})
+    for(const id of optional)on('extra-'+id,()=>api.update({type:'extra',id}))
     on('inspectionSheet',()=>api.book('sheet'))
     on('backBench',close);on('repairOrder',close)
     on('diagnoseOrder',()=>{
@@ -305,8 +318,11 @@ export function desk(api:Desk){
     page('receipt',heading(o.id+' &nbsp; / &nbsp; Returned','Camera collected')+
       `<div class="receiptMark">${icon('check')}</div><p>“${o.reply}”</p><b>— ${o.customer}</b>
        <div class="summary">${[['Bench time',elapsed(t)],['Actions',t.actions],['Hints',t.hints],['Credits',total(t)]].map(([n,v])=>`<div>${n}<b>${v}</b></div>`).join('')}</div>
+       ${t.extras?.length?'<p>Optional work · '+t.extras.map(id=>careNames[id][0]).join(' · ')+'</p>':''}
+       ${t.otherFinding?'<p>Other findings · <span translate="no" id="receiptNote"></span></p>':''}
        <p>${levels[t.level].name} · ${count} of ${count} checks passed</p>
        <div class="deskActions">${btn('homeDesk','Main menu')}${btn('again','Replay')}${primary('moreJobs',o.seed?'Next walk-in':'Work orders')}</div>`,leave)
+    if(t.otherFinding)d.querySelector('#receiptNote')!.textContent=t.otherFinding
     on('homeDesk',leave)
     on('again',()=>{api.title(true);restart(o,t.level)})
     on('moreJobs',()=>{api.title(true);if(o.seed){difficulty=t.level;choice=preview=walkIn(o.seed%9999+1)}else choice=orders.find(x=>slots.jobs.get(x.id)?.ticket.phase!=='returned')??o;intake()})
