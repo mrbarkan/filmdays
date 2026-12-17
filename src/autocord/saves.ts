@@ -6,7 +6,7 @@ import { settings } from './handling'
 import type { Assembly } from './workspace'
 
 export type Save={ticket:Ticket,camera:CameraState}
-export const defaults={language:'en',highlight:'off',fps:false,rotation:100,zoom:100,light:100,angle:-40,warmth:0,sound:true,motion:true,equipment:true}
+export const defaults={tutorialSeen:false,language:'en',highlight:'off',fps:false,rotation:100,zoom:100,light:100,angle:-40,warmth:0,sound:true,motion:true,equipment:true}
 export type Preferences=typeof defaults
 const prefix='fd.workshop.v1.'
 const integer=(v:number,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=min&&v<=max
@@ -92,7 +92,7 @@ export function storage(access:()=>Storage,motion:boolean,build=release){
   }
   const prefs={...defaults,motion},saved=read('settings')
   if(saved){
-    for(const key of ['motion','sound','equipment','fps'] as const)if(typeof saved[key]==='boolean')prefs[key]=saved[key]
+    for(const key of ['motion','sound','equipment','fps','tutorialSeen'] as const)if(typeof saved[key]==='boolean')prefs[key]=saved[key]
     if(['en','pt-BR','es','ja'].includes(saved.language))prefs.language=saved.language
     if(['off','ice','amber'].includes(saved.highlight))prefs.highlight=saved.highlight
     for(const [key,min,max] of [['rotation',25,200],['zoom',25,200],['light',35,160],['angle',-85,85],['warmth',-100,100]] as const)

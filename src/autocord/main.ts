@@ -12,6 +12,7 @@ import { notebook } from './notebook'
 import { language } from './language'
 import { meterButton,setupTester } from './tester'
 import { instrumentPanel } from './instruments'
+import { library } from './library'
 import { desk } from './desk'
 import { storage,type Preferences } from './saves'
 import { levels,services,notes,observe,orderOf,paperwork,stageOf,guidance,service,receive,type Ticket } from './orders'
@@ -141,8 +142,10 @@ ${sandboxShelf}${shelves}
   <div class="actions"><button class="active close">Return to bench</button></div>
 </dialog>
 <dialog id="diagnosis" aria-label="Shutter diagnosis"><button class="close" aria-label="Close diagnosis">${close}</button>${diagnosisPanel}</dialog>
-<dialog id="manual"><button class="close" aria-label="Close manual">${close}</button>
-  <div class="eyebrow"><i></i>Workshop notes · <span id="manualCase">AC–01</span></div><h2>Clean, lubricate &amp; adjust</h2>
+<dialog id="manual" aria-label="Repair manuals"><button class="close" aria-label="Close manual">${close}</button>
+  <div class="bookRail"><div class="bookBrand" translate="no">${icon('shutter')} FD / SERVICE</div><div class="bookNav"></div><div class="bookArt"></div></div>
+  <div class="bookPane" tabindex="0"><div id="bookPage" translate="no"></div>
+  <div id="controlNotes"><div class="eyebrow"><i></i>Workshop notes · <span id="manualCase">AC–01</span></div><h2>Clean, lubricate &amp; adjust</h2>
   <p>F8 adds a bench snapshot to your notebook. Double-click a component with Select to center it. Examine lets you rotate a tray part. Home restores the view.</p>
   <p id="jobNotes" hidden></p>
   <p>Q selects, W orbits and E interacts. A pans and S opens the loupe. Scroll to adjust magnification. D applies force on your next click and can break a part. Hold Shift to pan, ⌘ / Ctrl to interact or Option / Alt for the loupe. Undo with ⌘ / Ctrl + Z. Add Shift to redo.</p>
@@ -157,7 +160,7 @@ ${sandboxShelf}${shelves}
   <p class="lesson">Focus drive shows a temporary cutaway. Drag the lever or use its slider. The front moves along its guides as the brass thread turns. Removing the taking lens in Repair also exposes the drive. In Master or practice with Assist off, forcing the lever can bend the arm. Service the drive for full travel.</p>
   <p>Film transport uses a reusable 120 roll. Move the empty spool down, load the upper chamber, thread the leader and wind to the red marks. Close the back, wind forward, return the crank and test its interlock. Use Show film path to see each frame advance with the back latched. Repeat for all 12 frames or use Reset film. No images are taken.</p>
   <p>Use 1–7 for tools, T for test, Tab and Enter to interact, arrows to rotate or adjust, Home on the model to recenter and Escape to close a panel. Assist highlights the next tool and target.</p>
-  <small>Type I exterior study with simplified parts based on several variants. Procedures and bench values are fictional. Do not use this puzzle as a repair guide.</small>
+  <small>Type I exterior study with simplified parts based on several variants. Procedures and bench values are fictional. Do not use this puzzle as a repair guide.</small></div></div>
 </dialog>
 <dialog id="confirm"><h2>Restart the repair?</h2><p>This resets the service case, film and both sandbox cameras. You can undo it.</p>
   <div class="actions"><button class="close">Cancel</button><button class="active" id="accept">Restart</button></div>
@@ -302,7 +305,7 @@ window.addEventListener('pointercancel',finishGesture,true)
 window.addEventListener('change',flushSave,true)
 window.addEventListener('keyup',finishGesture)
 window.addEventListener('keydown',e=>{
-  if(document.querySelector('#notebook[open]'))return
+  if(document.querySelector('#notebook[open],#manual[open]'))return
   if(!active||menu.open||e.target instanceof HTMLInputElement&&e.target.type==='search')return
   if((e.metaKey||e.ctrlKey)&&['y','z'].includes(e.key.toLowerCase())){
     e.preventDefault()
@@ -529,7 +532,51 @@ get('guideMode').onclick=()=>{
   render()
   sync({type:'history'})
 }
-get('help').onclick=()=>dialog('manual').showModal()
+function dismissIntro(){
+  if(!saves.prefs.tutorialSeen){
+    saves.prefs.tutorialSeen=true
+    saves.preferences()
+  }
+  get('firstInspection')?.remove()
+}
+const openBook=library(()=>ticket,dismissIntro,id=>{
+  // Send the player to a control. Only a deliberate test records a result.
+  if(menu.open)dialog('desk').close()
+  const station=id==='seal'?'film':'repair'
+  if(state.station!==station)button('mode-'+station).click()
+  let target:string
+  if(id==='seal')target='maintain-probe'
+  else if(id==='winding')target='hand-cock'
+  else if(id==='shutter')target='test'
+  else if(id==='selector'&&!off(state,'board'))target='speed'
+  else if(id==='drive'||id==='focus'||id==='parallax'){
+    button('openInstruments').click()
+    target='probe-'+id
+  }else{
+    const part=id==='selector'?'detent':id==='optics'?'lens':id==='mismatch'?'left':'leather'
+    const lift=part==='left'&&!off(state,'leather')||part==='detent'&&!off(state,'lens')
+    button(lift?'choose-hand':'choose-inspect').click()
+    const key=lift?(part==='left'?'leather':'lens'):part
+    target=(off(state,key)?'tray-':'part-')+key
+    if(!off(state,key)&&button(target).hidden)button('home').click()
+  }
+  const focus=get(target)
+  const showTarget=()=>{
+    if(!focus.getClientRects().length){get('model').focus();return}
+    focus.focus()
+    focus.classList.add('fromSheet')
+    focus.addEventListener('blur',()=>focus.classList.remove('fromSheet'),{once:true})
+  }
+  if(target.startsWith('part-'))requestAnimationFrame(showTarget)
+  else showTarget()
+})
+get('help').onclick=()=>openBook(state.station==='sandbox'?(state.sandboxModel==='silent'?'silent':'auto'):ticket?.phase==='inspect'?'sheet':'general')
+document.addEventListener('keydown',e=>{
+  if(e.key!=='F1'||e.repeat)return
+  e.preventDefault()
+  if(dialog('manual').open)dialog('manual').close()
+  else openBook('tutorial',!active)
+})
 get('reset').onclick=()=>{
   get('confirm').querySelector('p')!.textContent=ticket?'This restarts the current order, including its inspection and estimate. This cannot be undone.':'This resets the practice case, film and both sandbox cameras. You can undo it.'
   dialog('confirm').showModal()
@@ -578,7 +625,7 @@ function configure(patch:Partial<Preferences>){
 }
 const journal=notebook(()=>({ticket,camera:state}),()=>active)
 const menu=desk({
-  notebook:()=>journal.open(),slots:saves,read:()=>({ticket,camera:state}),save,preferences:configure,
+  book:openBook,dismissIntro,notebook:()=>journal.open(),slots:saves,read:()=>({ticket,camera:state}),save,preferences:configure,
   preview:session=>sync({type:'preview',session}),redraw:()=>sync({type:'refresh'}),
   title(on){
     sound.stop()
@@ -619,7 +666,7 @@ get('saveGame').onclick=()=>{
   status.textContent=saves.persistent?'Saved on this browser.':'Storage unavailable. Keep this tab open.'
 }
 setInterval(()=>{
-  if(active&&ticket&&!state.complete&&!document.hidden&&!menu.open&&!document.querySelector('#notebook[open]')){
+  if(active&&ticket&&!state.complete&&!document.hidden&&!menu.open&&!document.querySelector('#notebook[open],#manual[open]')){
     ticket={...ticket,seconds:ticket.seconds+1}
     if(ticket.seconds%10===0)save()
   }

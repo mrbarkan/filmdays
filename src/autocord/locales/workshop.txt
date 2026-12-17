@@ -379,3 +379,16 @@ Click the blades inside the lower ring. For glass, click Lens in the tray.|Cliqu
 Press T to test the shutter with the lens off.|Pressione T para testar o obturador sem a lente.|Pulsa T para probar el obturador sin la lente.|レンズを外したままTでシャッターをテストできます。
 A displaced leaf prevents the shutter from closing.|Uma lâmina deslocada impede o fechamento do obturador.|Una lámina desplazada impide que se cierre el obturador.|羽根のずれでシャッターが閉じません。
 Choosing a tool returns to Select. Master gives clearer feedback on exposed shutter blades.|Escolher uma ferramenta ativa a seleção. O modo Mestre explica melhor o estado das lâminas expostas.|Elegir una herramienta activa la selección. El modo Maestro explica mejor el estado de las láminas expuestas.|工具を選ぶと選択モードに戻ります。マスターで露出した羽根の状態が分かりやすくなりました。
+Inspection tutorial|Tutorial de inspeção|Tutorial de inspección|点検チュートリアル
+Repair manuals|Manuais de reparo|Manuales de reparación|修理マニュアル
+Inspection sheet|Ficha de inspeção|Ficha de inspección|点検記録
+Inspect covering|Inspecionar revestimento|Inspeccionar cubierta|外装を点検
+Inspect lower glass|Inspecionar lente inferior|Inspeccionar lente inferior|下のレンズを点検
+Focus at 10 ft|Focar a 10 pés|Enfocar a 10 pies|10フィートに合焦
+Near target · Height centered.|Alvo próximo · Altura centralizada.|Objetivo cercano · Altura centrada.|近距離チャート · 高さは中央です。
+Refit and test|Remontar e testar|Montar y probar|復元して試験
+Clear glass cannot explain the long pulse.|Vidro limpo não explica o pulso longo.|El cristal limpio no explica el pulso largo.|透明なレンズでは波形の長さを説明できません。
+The lever reached full travel. Check the timing results.|A alavanca completou o curso. Confira os tempos.|La palanca completó el recorrido. Revisa los tiempos.|レバーは正常に動きました。時間測定を確認してください。
+Learn on a practice camera|Aprenda com uma câmera de treino|Practica con una cámara de prueba|練習用カメラで学ぶ
+Skip tutorial|Pular tutorial|Omitir tutorial|練習をスキップ
+Practice an inspection and consult the repair manuals from the main menu or Manual.|Pratique uma inspeção e consulte os manuais no menu principal ou em Manual.|Practica una inspección y consulta los manuales desde el menú principal o Manual.|メインメニューやマニュアルから点検練習と修理資料を開けます。

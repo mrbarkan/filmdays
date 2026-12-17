@@ -5,6 +5,9 @@ export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
 
 export const repository='https://github.com/mrbarkan/filmdays'
 export const changelog=[
+  {build:'v0.6.0 · #008',changes:[
+    'Practice an inspection and consult the repair manuals from the main menu or Manual.',
+  ]},
   {build:'v0.5.11 · #007',changes:[
     'Choosing a tool returns to Select. Master gives clearer feedback on exposed shutter blades.',
   ]},

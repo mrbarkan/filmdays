@@ -1,3 +1,4 @@
+import { inspection } from './inspection'
 import { cameraPreview,type Preview } from './preview'
 import { backupDialog } from './backups'
 import { changelog,release,repository } from './release'
@@ -17,6 +18,8 @@ type Desk={
   preview:(session?:Preview)=>void
   redraw:()=>void
   save:()=>void
+  book:(page:string,home?:boolean)=>void
+  dismissIntro:()=>void
   notebook:()=>void
 }
 const beta='<small translate="no" class="betaTag">Beta</small>'
@@ -56,6 +59,7 @@ export function desk(api:Desk){
   const close=()=>d.close()
   function enter(ticket:Ticket|null,camera:CameraState){
     close()
+    api.dismissIntro()
     api.title(false)
     api.load(ticket,camera)
   }
@@ -78,13 +82,21 @@ export function desk(api:Desk){
       <div class="menuBody">
         <div class="wordmark">${icon('shutter')} Film Days ${beta}</div>
         <h1>Workshop<span>.</span></h1>
+        ${slots.prefs.tutorialSeen?'':`<div id="firstInspection">
+          <button id="introStart">${icon('steps')}<span>Inspection tutorial<em>Learn on a practice camera</em></span></button>
+          <button id="skipIntro" aria-label="Skip tutorial" title="Skip tutorial">×</button></div>`}
         <div class="menuLinks">${save?continued+start:start+continued}
           ${btn('sandboxGame',icon('tray')+'Sandbox'+arrow)}
+          ${btn('library',icon('order')+'Repair manuals'+arrow)}
           ${btn('settings',gear+'Settings'+arrow)}
         </div>
       </div>
       ${languages()}<button id="browseNotes">${icon('order')} Notebook</button><div class="menuBase"><button id="manageSaves">${icon('order')}${slots.persistent?'Local saves':'Storage unavailable · Session only'}</button><span>Minolta Autocord · TLR</span><button id="about">${glyph('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5')}About <span id="version" translate="no">${release}</span></button></div>`,()=>{})
     bindLanguage()
+    focus(save?'#continue':'#newGame')
+    on('introStart',()=>api.book('tutorial',true))
+    on('skipIntro',()=>{api.dismissIntro();focus('#newGame')})
+    on('library',()=>api.book('general',true))
     on('manageSaves',backup)
     on('about',about)
     on('browseNotes',api.notebook)
@@ -251,11 +263,13 @@ export function desk(api:Desk){
     const order=orderOf(t),exam=t.phase==='inspect',quote=t.phase==='estimate',done=s.complete
     const lines=t.selected.map(f=>`<div class="quoteLine">${services[f][1]}<b>${services[f][2]}</b></div>`).join('')
     const observations=notes(t).join(' ')
+    const rows=inspection(t)
     const progress=['Received','Inspect','Diagnose','Estimate','Repair','Test','Return']
     const index=done?6:quote?3:exam?t.inspected?2:1:stageOf(t,s)==='Test'?5:4
     page('paper',heading(t.id+' &nbsp; / &nbsp; '+order.model,order.title)+
       `<div class="path">${progress.map((v,i)=>`<span class="${i<index?'past':i===index?'here':''}">${v}</span>`).join('')}</div>
       <div class="files"><div class="brief"><h3>${order.customer}</h3><p>“${order.note}”</p>
+      <button id="inspectionSheet">${icon('order')} Inspection sheet <b>${rows.filter(row=>row.result).length} / ${rows.length} →</b></button>
       <h3>Intake findings</h3><p>${observations||'Inspect the parts or run a bench test to collect evidence.'}</p></div>
       <div class="billing">${exam?`<h3>Record diagnosis</h3>
         ${faults.filter(f=>t.seed||f!=='mismatch'&&f!=='seal').map(f=>`<label><input type="checkbox" id="fault-${f}" ${t.selected.includes(f)?'checked':''}>${services[f][0]}${t.level==='apprentice'&&t.observed.includes(f)?'<i>Observed</i>':''}</label>`).join('')}`:
@@ -266,6 +280,7 @@ export function desk(api:Desk){
       <div class="deskActions">${btn('backBench',back+'Back to bench')}${quote?btn('revise','Revise'):''}
       ${done?primary('returnCamera','Return to customer'):exam?primary('diagnoseOrder','Prepare estimate'):quote?primary('approve','Request approval'):primary('repairOrder','Continue service')}</div>`,close)
     for(const f of faults)on('fault-'+f,()=>{api.update({type:'mark',fault:f});d.querySelector('#deskMessage')!.textContent=''})
+    on('inspectionSheet',()=>api.book('sheet'))
     on('backBench',close);on('repairOrder',close)
     on('diagnoseOrder',()=>{
       const latest=api.read().ticket!

@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.11 · #007. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.6.0 · #008. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -29,6 +29,12 @@ Choose **English**, **Português (Brasil)**, **Español** or **日本語** at th
 - For a full repair exercise choose any combination of the ten Autocord conditions in **Faults** and select **Start repair**. An empty selection gives you a working camera. This replaces the current practice repair, keeping the two assembly models and customer saves separate. To repeat it, return to Sandbox and choose the conditions again.
 
 ## Play the Workshop
+
+New to inspection? Choose **[Inspection tutorial](docs/previews/library-title.png)** on your first visit. Work through a practice complaint, [compare shutter readings](docs/previews/library-timing.png), choose a diagnosis and repeat the original test. You can skip the invitation. Press **F1** or select **Repair manuals → Inspection tutorial** to return. The lesson uses a separate camera. Closing it keeps your place until you reload the page.
+
+During diagnosis, open **Work order → [Inspection sheet](docs/previews/library-sheet.png)** or **Manual**. Pick any unchecked row to find the control, then perform the check. A tick means the check passed. An exclamation mark identifies a concern. The sheet keeps your original observations after service. You can inspect in any order, including in Master.
+
+Read the [general inspection routine and research](docs/INSPECTION.md). The in-game manuals also cover the [Autocord](docs/previews/library-auto.png), both its lenses, the Citizen MVL shutter, the FD-001, its fixed lens and the ST–01 tester. **Bench controls** contains the original control reference.
 
 Start with [New game](docs/previews/sprint4-menu.png). At the [service desk](docs/previews/sprint4-walk-in.png), read the customer’s note, pick a difficulty and choose **Receive camera**. The three story orders and the rotating walk-in slot all use the Minolta Autocord. Theo’s **Out of register** is a short first job. Rosa’s **The silent click** covers the full repair and Mei’s **A second too late** rewards looking beyond the reported symptom.
 

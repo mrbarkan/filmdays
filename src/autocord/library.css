@@ -1,0 +1,77 @@
+#desk.welcome h1{margin-bottom:clamp(16px,4vh,42px)}
+#desk.welcome .menuLinks button{min-height:clamp(39px,6.6vh,66px);font-size:clamp(16px,1.36vw,21px)}
+#firstInspection{display:flex;border:1px solid #80cbb778;background:#22453f;border-radius:6px;margin-bottom:10px;color:#f1fffa}
+#firstInspection #introStart{flex:1;justify-content:start;text-align:left;gap:14px;font-size:16px;padding:12px 18px}
+#firstInspection .icon{color:#8de2cb}
+#firstInspection em{display:block;color:#bde0d7;font:450 13px/1.35 'DM Sans Variable',sans-serif;margin-top:2px}
+#firstInspection #skipIntro{color:#bde0d7;font-size:21px}
+#desk #inspectionSheet{display:flex;background:#29433e;width:100%;color:#bcf2df;font-size:14px;margin:10px 0 20px;min-height:36px;padding:7px 10px}
+#desk #inspectionSheet b{margin-left:auto;font:500 12px var(--mono)}
+#manual{padding:0;width:min(960px,94vw);height:min(682px,91dvh);overflow:hidden;background:#f6efdd;color:#232d2d;border:1px solid #60645e}
+#manual[open]{display:grid;grid-template-columns:clamp(210px,24vw,258px) 1fr}
+#manual>.close{z-index:1;color:#314b47;background:#ede6d6}
+.bookRail{background:#192e2d;color:#d5e5dd;display:flex;flex-direction:column;overflow:auto;padding:22px 13px 10px}
+.bookBrand,.bookCode{font:500 12px/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.bookBrand{display:flex;align-items:center;gap:9px;color:#ffb36d;margin:0 10px 21px}
+.bookBrand svg{width:25px;height:25px}
+.bookNav{display:grid;gap:3px}
+.bookNav button{justify-content:start;text-align:left;font-size:14px;line-height:1.24;padding:10px;gap:8px;min-height:38px}
+.bookNav b{min-width:36px;font:500 12px var(--mono);color:#94c5b8}
+.bookNav button:hover{background:#36524b}
+.bookNav [aria-pressed=true],.bookNav [aria-pressed=true]:hover{background:#ffab61;color:#202526}
+.bookNav [aria-pressed=true] b{color:#60320d}
+.bookArt{margin-top:auto;color:#b8dbcd;background:linear-gradient(#a1ede70b 1px,transparent 1px),linear-gradient(90deg,#a1ede70b 1px,transparent 1px);background-size:14px 14px}
+.linePlate{width:100%;display:block;height:clamp(120px,24vh,204px)}
+.bookPane{padding:42px clamp(24px,3.7vw,56px) 30px;overflow:auto;background:url(../assets/texture.svg),#f7f2e5;background-blend-mode:soft-light;box-shadow:inset 10px 0 22px -16px #1c1f1b}
+.bookPane:focus-visible{outline:3px solid #37746a;outline-offset:-4px}
+#manual .bookPane :is(.bookCode,.eyebrow){color:#83491e}
+#manual h2{font-size:clamp(26px,3vw,39px);line-height:1.06;margin:11px 0 18px}
+#manual p{font-size:16px;color:#33443f;line-height:1.48}
+#manual small{color:#683f26}
+#manual ol{list-style:none;padding:0;margin:22px 0}
+#manual li,.sheetRow{border-top:1px solid #cfcab9;padding:13px 0;font-size:15px;line-height:1.43;display:flex;gap:16px}
+#manual li b{color:#8e4c18;font:500 14px/1.5 var(--mono)}
+.sheetRow{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;font-size:14px}
+.sheetRow strong{color:#706e67;font-weight:550}
+.sheetRow .issue,.bookPane .retry{color:#a33d1b}
+.sheetRow .pass{color:#11614e}
+.lessonProgress,.lessonActions,.lessonFoot{display:flex;gap:6px}
+.lessonProgress{margin:0 16px 21px 0}
+.lessonProgress i{height:4px;border-radius:4px;flex:1;background:#d8d1bf}
+.lessonProgress i.past{background:#2e7869}
+.lessonProgress i.now{background:#e87824}
+.lessonActions{flex-wrap:wrap;margin-top:24px}
+#bookPage button{border-radius:5px;padding:11px 14px;background:#1d4641;color:white;font-size:14px;min-height:41px}
+#bookPage button:disabled{background:#e6e0d2;color:#706d64}
+#bookPage button.passed{background:#d5e6d9;color:#225b46}
+#bookPage button:enabled:hover{background:#35675e}
+#bookPage button:focus-visible{outline:3px solid #b45218;outline-offset:2px}
+#lessonResult{margin-top:14px;min-height:41px;font-weight:600;line-height:1.4}
+.lessonFoot{align-items:center;justify-content:space-between;margin-top:18px;border-top:1px solid #cfcab9;padding-top:16px}
+#bookPage #restartLesson{background:none;color:#4a5853;text-decoration:underline;padding-left:0}
+#bookPage .lessonFoot button:enabled:last-child{background:#ffa353;color:#271c12}
+#bookPage table{background:#1d3332;color:#d2ebdf;border-spacing:0;width:100%;border-radius:5px;text-align:right;font:500 13px var(--mono)}
+#bookPage :is(th,td){padding:7px 12px}
+#bookPage th{color:#96d6c2;font-weight:500;border-bottom:1px solid #ffffff23}
+@media(max-height:750px){
+  #desk.welcome .menuLinks button{min-height:41px;padding-block:7px}
+  #manual .bookPane{padding-block:28px}
+  #manual p{font-size:15px}
+  #manual .lessonActions{margin-top:14px}
+  .bookRail{padding-top:14px}
+  .bookNav button{padding-block:7px}
+}
+@media(max-width:710px){
+  #manual[open]{display:flex;flex-direction:column}
+  .bookRail{padding:8px 55px 8px 8px;flex:none}
+  .bookNav{display:flex;overflow:auto}
+  .bookNav button{white-space:nowrap}
+  .bookBrand,.bookArt{display:none}
+  #bookPage :is(th,td){padding:6px 4px}
+}
+#bookPage .sheetRow button{padding:0;min-height:0;font:inherit;background:none;color:#225b53;text-align:left;text-decoration:underline;text-decoration-color:#90aea5;text-underline-offset:3px}
+#bookPage .sheetRow button:hover{color:#904418}
+#lab .fromSheet:focus,#instruments .fromSheet:focus{outline:3px solid #ffb469;outline-offset:2px}
+.bookRail .bookNav button{padding-block:7px;min-height:32px}
+.bookRail .bookArt{min-height:0;flex:1;display:grid;place-items:center}
+.bookRail .linePlate{height:100%;min-height:0}

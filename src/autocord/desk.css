@@ -1,6 +1,6 @@
 /* The title uses the live camera on its own pool of bench light. */
 #lab[data-title]{display:block;min-height:0;height:100dvh;overflow:hidden}
-#lab[data-title] > :not(main),#lab[data-title] main > :not(#stage),#lab[data-title] #stage > :not(#model){display:none!important}
+#lab[data-title] > :not(main,#manual),#lab[data-title] main > :not(#stage),#lab[data-title] #stage > :not(#model){display:none!important}
 #lab[data-title] main,#lab[data-title] #stage{display:block;height:100%;width:100%;min-height:0}
 #lab[data-title] #stage{
   background:

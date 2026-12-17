@@ -1,3 +1,4 @@
+import {advance,inspection,lessons,nextLesson,startLesson} from '../src/autocord/inspection'
 import {expect,it} from 'vitest'
 import {orders,levels,receive,service,observe,paperwork,guidance,ready,stageOf,total, type Level} from '../src/autocord/orders'
 import {storage,validSave} from '../src/autocord/saves'
@@ -327,4 +328,49 @@ it('Master distinguishes residue, damage and already clean blades without changi
   expect(clean.state.clear).toBe(true)
   expect(service(ticket,clean.state,action,catalog).message).toBe('Shutter already clean.')
   expect(service(ticket,{...camera,tool:'clean'},action,catalog).message).toMatch(/Check access/)
+})
+
+it('training requires actions and a supported diagnosis, then repeats 1/125 on a clean camera',()=>{
+  let lesson=startLesson()
+  const jobBefore=job('master')
+  const original=structuredClone(jobBefore.s)
+  expect(nextLesson(lesson)).toBe(lesson)
+  expect(advance(lesson,1)).toBe(lesson)
+  for(const panel of lessons){
+    if(panel.id==='quote'){
+      for(const n of [0,2]){
+        lesson=advance(lesson,n)
+        expect(lesson.wrong).toBe(true)
+        expect(nextLesson(lesson)).toBe(lesson)
+      }
+      lesson=advance(lesson,1)
+    }else for(const i of panel.tasks.keys()){
+      const result=advance(lesson,i)
+      expect(result.wrong,result.feedback).toBe(false)
+      expect(result.step).toBe(i+1)
+      lesson=result
+    }
+    if(panel.id==='intake')expect(lesson.feedback).toBe('Finder · Sharp.')
+    lesson=nextLesson(lesson)
+  }
+  expect(lesson.index).toBe(7)
+  expect(lesson.camera.complete).toBe(true)
+  const log=lesson.camera.readings!
+  expect(log.map(p=>p.speed)).toEqual([250,125,125,125])
+  expect(log[1]!.us).toBeGreaterThan(9500)
+  expect(log[3]!.us).toBeLessThan(8200)
+  expect(jobBefore.s).toEqual(original)
+  expect(startLesson().camera.clear).toBe(false)
+})
+
+it('the sheet exposes only intake evidence and includes two more checks for a walk-in',()=>{
+  const g=job('master')
+  expect(inspection(g.t)).toHaveLength(8)
+  expect(inspection(g.t).every(r=>!r.result&&!r.flagged)).toBe(true)
+  g.act({type:'handle',control:'press'})
+  expect(inspection(g.t).every(r=>!r.result)).toBe(true)
+  g.act({type:'handle',control:'cock'})
+  g.act({type:'test'})
+  expect(inspection(g.t).filter(r=>r.result).map(r=>[r.id,r.flagged])).toEqual([['winding',false],['shutter',true]])
+  expect(inspection(receive(walkIn(1),'master').ticket)).toHaveLength(10)
 })
