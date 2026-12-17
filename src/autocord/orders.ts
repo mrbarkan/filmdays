@@ -191,7 +191,14 @@ export function service(t:Ticket|null,s:CameraState,a:Action,catalog:Component[]
     return {...result,message:'All checks passed. Ready for '+orderOf(t).customer+'.'}
   }
   if(result.open==='diagnosis')return {...result,open:undefined}
-  if(t.level==='master'&&result.cue==='blocked'&&a.type==='use')return block('No movement. Check access and tool choice.')
+  if(t.level==='master'&&result.cue==='blocked'&&a.type==='use'){
+    if(a.part==='shutter'&&off(s,'lens')){
+      if(s.damage.shutter)return block('A displaced leaf prevents the shutter from closing.')
+      if(s.clear)return block('Shutter already clean.')
+      return block('Residue slows the overlapping shutter leaves.')
+    }
+    return block('No movement. Check access and tool choice.')
+  }
   return result
 }
 export function guidance(t:Ticket,s:CameraState):ReturnType<typeof next>{

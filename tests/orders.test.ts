@@ -312,3 +312,19 @@ it('records one selector check for a sweep through several marked settings',()=>
   expect(j.t.observed).toContain('selector')
   expect(j.t.actions).toBe(before+1)
 })
+
+it('Master distinguishes residue, damage and already clean blades without changing a blocked job',()=>{
+  const {ticket,camera}=receive(orders[0]!,'master')
+  const exposed={...camera,tray:['leather','left','right','board','lens','detent'] as const}
+  const action={type:'use',part:'shutter'} as const
+  const blocked=service(ticket,{...exposed,tool:'hand'},action,catalog)
+  expect(blocked.cue).toBe('blocked')
+  expect(blocked.message).toMatch(/Residue/)
+  expect(blocked.state.clear).toBe(false)
+  const dirty={...exposed,tool:'clean' as const}
+  expect(service(ticket,{...dirty,damage:{shutter:'SH-001'}},action,catalog).message).toMatch(/displaced/)
+  const clean=service(ticket,dirty,action,catalog)
+  expect(clean.state.clear).toBe(true)
+  expect(service(ticket,clean.state,action,catalog).message).toBe('Shutter already clean.')
+  expect(service(ticket,{...camera,tool:'clean'},action,catalog).message).toMatch(/Check access/)
+})

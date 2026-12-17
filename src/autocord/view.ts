@@ -828,6 +828,11 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     if(moved&&!pull&&!dest&&!grip&&(mode==='select'||mode==='orbit'||mode==='pan')){
       record({view:mode==='pan'?'pan':'orbit',...pose,x:pan.x,y:pan.y})
     }
+    if(!moved&&(mode==='pan'||mode==='orbit')&&part&&read().station==='repair'&&!read().complete){
+      const status=document.getElementById('status')!
+      status.textContent='View mode. Choose a tool or press Q to use the current one.'
+      status.classList.remove('warning')
+    }
     if(!moved&&mode==='select'&&focusPoint&&uid)selectClick(uid,part,e)
     else if(!moved&&mode!=='orbit'&&mode!=='pan')manipulate(uid,part,mode)
     if(mode==='force')mouse.choose('select')

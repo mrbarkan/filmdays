@@ -22,12 +22,19 @@ export function setupPointer(change:(mode:PointerMode)=>void){
   function set(mode:PointerMode){
     active=mode
     for(const [i,b] of buttons.entries())b.setAttribute('aria-pressed',String(mode===modeIds[i]))
-    document.getElementById('stage')!.dataset.pointer=mode
+    const stage=document.getElementById('stage')!
+    stage.dataset.pointer=mode
+    stage.toggleAttribute('data-temporary',mode!==chosen)
     document.getElementById('modeName')!.textContent=modes[mode][1]
     change(mode)
   }
   const choose=(mode:PointerMode)=>{chosen=mode;set(mode)}
   for(const [i,b] of buttons.entries())b.onclick=()=>choose(modeIds[i]!)
+  // Rack clicks and number shortcuts also activate the toolbar buttons.
+  // Internal selections by Interact and the loupe must retain their mode.
+  document.getElementById('repairTools')!.addEventListener('click',e=>{
+    if(e.target instanceof Element&&e.target.closest('button')&&active!=='select')choose('select')
+  },true)
   function keys(e:KeyboardEvent){
     const down=e.type==='keydown'
     const typing=e.target instanceof HTMLElement&&(

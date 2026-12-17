@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.10 · #006. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.5.11 · #007. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -104,6 +104,8 @@ Start anywhere in **Repair**. The buttons in **Camera controls** work with the c
 - Change **Speed** and **Iris** in the panel, or click the small setting levers or [windows](docs/previews/autocord-window.png) to step through the markings. Listen for a missing click. Compare a slow and fast return. The demo stretches timing so you can see and hear the difference. The simulated camera never takes a picture.
 
 ### Service the camera
+
+Choosing a tool from the rack, toolbar or number keys switches back to **Select**. In Master, with the lower lens in the tray, press **4** and click the exposed blades inside the lower brass ring or **Point 07**. One click cleans the blades. Clicking **Lens** in the tray cleans the glass separately. Press **T** to test shutter return before reassembly.
 
 Open **Rosa’s report** for the customer’s observations. After a dry cycle or bench test, reopen it for a visual and audible timing comparison. The shutter can be tested immediately. There is no mandatory first inspection or test.
 

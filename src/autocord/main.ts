@@ -313,6 +313,13 @@ window.addEventListener('keydown',e=>{
 const tester=setupTester(()=>state,dispatch,()=>motion)
 const renderControls=setupControls(dispatch)
 const renderStations=setupStations(()=>state,dispatch,()=>ticket)
+function masterHint(s:CameraState){
+  if(s.tool==='clean'&&off(s,'lens')&&!s.damage.shutter){
+    if(!s.clear)return 'Click the blades inside the lower ring. For glass, click Lens in the tray.'
+    if(s.film.roll==='empty'&&!s.film.open)return 'Press T to test the shutter with the lens off.'
+  }
+  return 'Use the service notes and your findings.'
+}
 function render(){
   renderControls(state)
   updateHistory()
@@ -362,7 +369,7 @@ function render(){
   if(!ticket)get('hint').textContent=state.complete?state.drill?'Service complete.':'Open the service report for Rosa’s collection note.':guided?step.text:'Guidance off · Inspect parts for clues.'
   else{
     get('hint').textContent=guided?step.text:state.complete?'Open Work order for collection.':
-      ticket.level==='master'?'Use the service notes and your findings.':hintStep>1?step.text:hintStep===1?
+      ticket.level==='master'?masterHint(state):hintStep>1?step.text:hintStep===1?
       (ticket.phase!=='approved'?'Compare the intake symptoms with your findings.':step.part?'Check the '+parts[step.part].toLowerCase()+'.':'Check your service results.'):'Inspect a point to identify it.'
   }
   for(const id of toolIds){
