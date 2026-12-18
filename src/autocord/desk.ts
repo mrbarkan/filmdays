@@ -202,7 +202,7 @@ export function desk(api:Desk){
   }
   function options(done:()=>void){
     const p=slots.prefs
-    const switches=[['sound','Mechanical sound'],['motion','Motion'],['fps','Frame rate'],['equipment','Tool rack and parts tray']] as const
+    const switches=[['sound','Mechanical sound'],['motion','Motion'],['fps','Frame rate'],['equipment','Tool rack']] as const
     const sliders=[['light','Lamp brightness',35,160,'%'],['angle','Lamp position',-85,85,'°'],['warmth','Cool to warm',-100,100,''],['rotation','Rotation sensitivity',25,200,'%'],['zoom','Zoom sensitivity',25,200,'%']] as const
     function finish(){
       session.close()

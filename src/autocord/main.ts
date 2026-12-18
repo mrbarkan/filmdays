@@ -71,7 +71,7 @@ get('lab').innerHTML=`${rack}${kit}
     <canvas id="furniture" hidden aria-hidden="true"></canvas>
     <canvas id="model" tabindex="0" aria-label="3D Autocord. Drag or use arrows to rotate. Home resets the view."></canvas>
     <div id="equipmentTargets" role="group" aria-label="Workbench tools and parts" hidden></div>
-    <button id="equipment" aria-pressed="true" hidden>Clear bench</button>
+    <button id="equipment" aria-pressed="true" hidden>Hide tools</button>
     ${pointerBar}${samples}
     <button id="traceDrive" hidden aria-pressed="false">Show mechanism</button>
     <div class="badge" id="phase"></div>
@@ -115,8 +115,11 @@ get('lab').innerHTML=`${rack}${kit}
       <div id="checks"></div>
     </section>
     <section id="tray">
-      <div class="sectionTitle"><h2>Parts tray</h2><button id="study" hidden>Examine ↗</button><span id="count"></span></div>
-      <div class="slots">${slots.map(p=>`<button id="tray-${p}" aria-label="${parts[p]} in tray" disabled>${icon(trayArt[p])}<span>${({board:'Cover',leather:'Skin',lens:'Lens',detent:'Detent',left:'Set A',right:'Set B'})[p]}</span></button>`).join('')}</div>
+      <div class="sectionTitle">
+        <h2><button id="toggleTray" aria-expanded="false" aria-controls="traySlots">${icon('tray')}Parts tray <span id="count"></span>${line('M6 9l6 6 6-6')}</button></h2>
+        <button id="study" hidden>Examine ↗</button>
+      </div>
+      <div class="slots" id="traySlots" hidden>${slots.map(p=>`<button id="tray-${p}" aria-label="${parts[p]} in tray" disabled>${icon(trayArt[p])}<span>${({board:'Cover',leather:'Skin',lens:'Lens',detent:'Detent',left:'Set A',right:'Set B'})[p]}</span></button>`).join('')}</div>
     </section>
     <section class="feedback">
       <p role="status" id="status"></p>
@@ -156,7 +159,7 @@ ${sandboxShelf}${shelves}
   <p>Explore freely. Pick up the camera, open the finder and move Focus to bring the 10 ft chart into view. Click the hood, crank, release collar and button directly, or use Camera controls. Cock and unlock in either order. Try different speeds and listen to the return. The release runs a mechanical check without taking a photograph.</p>
   <p>Press M in Repair to open the shutter speed tester. Drag the top to move it. Choose a speed and press Test, or cock, unlock and press the camera release. The dashed line shows the target. Positive error means a longer pulse. Log stores the last 20 readings for this camera.</p>
   <p>On a customer job, I opens Instruments. Each button takes one reading. Compare the shutter interval, selector click and lever travel with the reference. The far chart tests focus. The near chart tests vertical framing. Click a part under the loupe to inspect it. Press Q to return to Select.</p>
-  <p>Before approval, T checks only shutter return. After approval, Bench test checks an assembled camera. With parts in the tray, Test shutter runs a dry cycle only. Use Macro to watch the exposed leaves in slow motion. Reassemble to sign off. You can start service at any time. Pick a tool from the rack or toolbar and click a part or its label. The tray on the mat works like the small one in the panel. Clear bench hides both 3D organizers. Drag to turn it. Macro centers the lower lens. Reset the view to recover hidden labels.</p>
+  <p>Before approval, T checks only shutter return. After approval, Bench test checks an assembled camera. With parts in the tray, Test shutter runs a dry cycle only. Use Macro to watch the exposed leaves in slow motion. Reassemble to sign off. You can start service at any time. Pick a tool from the rack or toolbar and click a part or its label. Click Parts tray on the right to open or close the tray. Use the icons in close-up views. Hide tools clears the rack. Drag to turn it. Macro centers the lower lens. Reset the view to recover hidden labels.</p>
   <p class="lesson">Driver moves screw sets. Hand lifts assemblies and worn parts. Click an occupied slot with the same tool to refit it. Use Replace in the tray to exchange a damaged part for a fresh one.</p>
   <p class="lesson">Inspect the exposed mechanism for clues. Clean clears deposits. Lubricate frees the threaded focus drive. Use Adjust on the focus lever for both alignment checks. Compare the slowed shutter traces in the report. Test again after reassembly.</p>
   <p class="lesson">Focus drive shows a temporary cutaway. Drag the lever or use its slider. The front moves along its guides as the brass thread turns. Removing the taking lens in Repair also exposes the drive. In Master or practice with Assist off, forcing the lever can bend the arm. Service the drive for full travel.</p>
@@ -370,7 +373,7 @@ function render(){
   get('stamp').hidden=!state.complete||state.station!=='repair'
   get('total').textContent=intake?'':passed+' / '+results.length
   get('checks').innerHTML=intake?'':results.map(([name,pass])=>`<span class="${pass?'pass':''}" role="img" aria-label="${name} ${pass?'passed':'pending'}">${pass?icon('check'):'<i></i>'}${name}</span>`).join('')
-  get('study').hidden=!state.tray.length
+  get('study').hidden=get('traySlots').hidden||!state.tray.length
   get('count').textContent=state.tray.length+' / '+slots.length
   if(!ticket)get('hint').textContent=state.complete?state.drill?'Service complete.':'Open the service report for Rosa’s collection note.':guided?step.text:'Guidance off · Inspect parts for clues.'
   else{
@@ -393,6 +396,7 @@ function render(){
     b.classList.toggle('fresh',fresh)
     b.title=(fresh?'New ':'')+parts[p]+(b.disabled?' · installed':' · in tray')
   }
+  get('toggleTray').classList.toggle('prompt',guided&&!!step.part&&off(state,step.part)&&get('traySlots').hidden)
   test.classList.toggle('active',(guided && !!step.test) || state.complete)
   test.disabled=state.complete&&!ticket
   test.querySelector('span')!.textContent=state.complete?(ticket?'Return camera':'Test passed'):intake||state.tray.length?'Test shutter':passed===results.length?'Final bench test':'Bench test'
@@ -447,6 +451,7 @@ function dispatch(a:Action){
     status.classList.remove('warning')
   }
   if(a.type==='reset'){
+    setTray(false)
     status.textContent=result.message
     status.classList.remove('warning')
   }
@@ -563,6 +568,7 @@ function visitCheck(id:Fault){
     target=(off(state,key)?'tray-':'part-')+key
     if(!off(state,key)&&button(target).hidden)button('home').click()
   }
+  if(target.startsWith('tray-')&&get('traySlots').hidden)target='toggleTray'
   const focus=get(target)
   const showTarget=()=>{
     if(!focus.getClientRects().length){get('model').focus();return}
@@ -584,6 +590,18 @@ const detail=detailBench({
     detail.update()
   },
 })
+// A view preference for this visit only. Never move parts or write a save.
+function setTray(open:boolean){
+  if(open===!get('traySlots').hidden)return
+  get('traySlots').hidden=!open
+  button('toggleTray').setAttribute('aria-expanded',String(open))
+  detail.makeRoom(open)
+}
+button('toggleTray').onclick=()=>{
+  setTray(get('traySlots').hidden)
+  render()
+  sync({type:'refresh'})
+}
 get('help').onclick=()=>openBook(state.station==='sandbox'?(state.sandboxModel==='silent'?'silent':'auto'):ticket?.phase==='inspect'?'sheet':'general')
 document.addEventListener('keydown',e=>{
   if(e.key!=='F1'||e.repeat)return
@@ -662,6 +680,7 @@ const menu=desk({
     tester.close()
     journal.clear()
     ticket=job
+    setTray(false)
     state=job&&!camera.care?{...camera,care:wear(job)}:camera
     guided=!ticket||ticket.level==='apprentice'
     hintStep=0

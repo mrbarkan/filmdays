@@ -78,6 +78,8 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
   scene.add(key,edge,fill,new T.HemisphereLight(0xfff6ee,0xc9ad9e,.31))
   const shadow=document.querySelector<HTMLElement>('#shadow')!
   const hints=document.querySelectorAll<HTMLElement>('[data-anchor]')
+  const sheet=document.getElementById('worksheet')!
+  const sheetRows=document.getElementById('clipList')!
   const pose={...home}
   const target={...home}
   const neutral={...read(),lubricated:true,clear:true,renewed:['leather','detent'] as const}
@@ -400,6 +402,9 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
     }
     const {clientWidth:w,clientHeight:h}=canvas
     const rails=furniture.draw(s,w,h,travel,!!specimen||macro||pose.zoom>1.28||pose.pitch>1.15)
+    // Keep the camera labels beside the docked inspection sheet when the tray is closed.
+    if(!sheet.hidden&&!sheetRows.hidden&&!sheet.style.left&&sheet.offsetLeft>w/2)
+      rails.right=Math.max(rails.right,w-sheet.offsetLeft)
     furniture.closeup(w,h,travel,s)
     // A second off-axis projection resolves detail at the pointer. Copy the
     // matching patch of the chosen mat before compositing the WebGL result.
@@ -454,13 +459,16 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       const left=el.classList.contains('west')
       const space=left?x:canvas.clientWidth-x
       const edge=left?rails.left:rails.right
-      const distance=space-(edge?edge+112:Math.max(left?172:134,canvas.clientWidth*.20))
-      const max=space-(el.firstElementChild as HTMLElement).offsetWidth-18
-      el.style.setProperty('--line',clamp(distance,28,Math.max(28,max))+'px')
+      const labelWidth=(el.firstElementChild as HTMLElement).offsetWidth
+      const distance=space-(edge?edge+Math.max(112,labelWidth+12):Math.max(left?172:134,canvas.clientWidth*.20))
+      const max=space-labelWidth-18
+      const min=edge?12:28
+      el.style.setProperty('--line',clamp(distance,min,Math.max(min,max))+'px')
       el.classList.toggle('compact',max<28)
     }
     if(again)request()
   }
+  new ResizeObserver(()=>request()).observe(sheet)
   new ResizeObserver(()=>{
     const {clientWidth:w,clientHeight:h}=canvas
     renderer.setSize(w,h,false)

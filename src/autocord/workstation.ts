@@ -121,6 +121,7 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
   const canvas=document.getElementById('furniture') as HTMLCanvasElement
   const ctx=canvas.getContext('2d')!
   const targets=document.getElementById('equipmentTargets')!
+  const traySlots=document.getElementById('traySlots')!
   let signature=''
   toggle.onclick=()=>{preferences.equipment=!preferences.equipment;save();refresh()}
   function target(name:string,action:string,title:string,x:number,y:number,w:number,h:number){
@@ -195,17 +196,22 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
     threadKey.color.copy(key.color)
     threadKey.intensity=key.intensity
     const k=preview?Math.min(1.25,(h-100)/420,w/950):Math.min(1.4,(h-130)/420,(w-530)/440)
-    toggle.hidden=preview||s.station!=='repair'||k<.61||detail
+    const rackScale=Math.max(.5,k*.6)
+    const trayScale=Math.min(k,(h-166)/395)
+    const bench=s.station==='repair'&&!detail&&k>=.61
+    const showRack=enabled&&(preview||bench)
+    const showTray=!preview&&bench&&!traySlots.hidden
+    toggle.hidden=preview||!bench
     if(toggle.getAttribute('aria-pressed')!==String(enabled)){
       toggle.setAttribute('aria-pressed',String(enabled))
-      toggle.textContent=enabled?'Clear bench':'Show tools'
+      toggle.textContent=enabled?'Hide tools':'Show tools'
     }
-    targets.hidden=!enabled||toggle.hidden
-    canvas.hidden=!enabled||(!preview&&toggle.hidden)||k<=0
+    targets.hidden=preview||!bench||(!showRack&&!showTray)
+    canvas.hidden=(!showRack&&!showTray)||k<=0
     if(canvas.hidden)return {left:0,right:0}
-    const left=(preview?14:78)+85*k,right=w-17-102*k
-    const bounds={left:left+85*k,right:w-right+102*k}
-    const visible=compartments.filter(({id})=>travel[id]===1&&off(s,id))
+    const left=(preview?14:78)+85*rackScale,right=w-17-102*trayScale
+    const bounds={left:showRack?left+85*rackScale:0,right:showTray?w-right+102*trayScale:0}
+    const visible=showTray?compartments.filter(({id})=>travel[id]===1&&off(s,id)):[]
     if(lastLocale!==preferences.language){
       lastLocale=preferences.language
       for(const {plate,title} of compartments){
@@ -216,11 +222,14 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
         old.dispose()
       }
     }
-    const hash=[lastLocale,preview,w,h,light,angle,warmth,renderer.domElement.width,renderer.domElement.height,s.tool,s.complete,s.extra?.mismatch,...visible.map(v=>v.id),...s.renewed,s.cleaned.length].join('/')
+    const hash=[lastLocale,preview,w,h,light,angle,warmth,renderer.domElement.width,renderer.domElement.height,
+      showRack,showTray,showRack?s.tool:'',s.complete,
+      ...(showTray?[s.extra?.mismatch,...visible.map(v=>v.id),...s.renewed,s.cleaned.length]:[])].join('/')
     if(hash===signature)return bounds
     signature=hash
     for(const {id,holder,b,place} of equipment){
-      place(left,h/2,k)
+      b.hidden=!showRack
+      place(left,h/2,rackScale)
       const picked=s.tool===id
       b.setAttribute('aria-pressed',String(picked))
       b.disabled=s.complete
@@ -229,7 +238,8 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
     }
     for(const entry of compartments){
       const {holder,b,place}=entry
-      place(right,h/2,k)
+      b.hidden=!showTray
+      place(right,h/2+14,trayScale)
       b.disabled=!(holder.visible=visible.includes(entry))
       holder.traverse(n=>{
         if(n.userData.debris)n.visible=n.userData.mismatch?!!s.extra?.mismatch:!s.renewed.includes('leather')
@@ -241,8 +251,11 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
       })
     }
     rack.position.x=left-w/2
-    tray.position.x=right-w/2
-    for(const p of [tray,rack])p.scale.setScalar(k)
+    tray.position.set(right-w/2,-14,0)
+    rack.visible=showRack
+    tray.visible=showTray
+    rack.scale.setScalar(rackScale)
+    tray.scale.setScalar(trayScale)
     Object.assign(front,{left:-w/2,right:w/2,top:h/2,bottom:-h/2})
     front.updateProjectionMatrix()
     renderer.render(scene,front)

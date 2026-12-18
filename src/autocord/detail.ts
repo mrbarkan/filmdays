@@ -36,6 +36,7 @@ export function detailBench(api:Api){
   const fold=box.querySelector<HTMLButtonElement>('#foldSheet')!
   const list=box.querySelector<HTMLElement>('#clipList')!
   let collapsed=innerWidth<1440
+  let tucked=false
   let held:{id:number,x:number,y:number}|undefined
   function place(x:number,y:number){
     box.style.left=Math.min(Math.max(0,stage.clientWidth-box.offsetWidth),Math.max(0,x))+'px'
@@ -57,14 +58,14 @@ export function detailBench(api:Api){
     const {t,s}=api.read()
     box.hidden=!t&&s.station!=='sandbox'
     fold.hidden=!t
-    list.hidden=collapsed||!t
+    list.hidden=collapsed||tucked||!t
     if(!t)return
     const rows=inspection(t)
     const count=rows.filter(r=>r.result).length
     const extras=t.discovered??[]
     const progress=t.extras?.filter(id=>!finished(s,id)).length??0
     const action=t.phase==='approved'&&progress?'Detail bench · '+progress:'Work order'
-    const head=`Inspection sheet · ${count}/${rows.length} ${collapsed?'＋':'−'}`
+    const head=`Inspection sheet · ${count}/${rows.length} ${list.hidden?'＋':'−'}`
     const markup=rows.map((r,i)=>`<button data-row="${r.id}" title="${r.result||'Unchecked'}" ${t.phase!=='inspect'?'disabled':''}>
       <b>${String(i+1).padStart(2,'0')}</b><span>${rowNames[r.id]}${r.result?'<small>'+r.result+'</small>':''}</span><em class="${r.flagged?'bad':''}">${r.flagged?(t.selected.includes(r.id)?'! ✓':'!'):r.result?'✓':'○'}</em></button>`).join('')+
       extras.map(id=>`<button data-extra="${id}"><b>+</b><span>${title(id)}</span><em>${finished(s,id)?'✓':t.extras?.includes(id)?'●':'○'}</em></button>`).join('')+
@@ -73,10 +74,10 @@ export function detailBench(api:Api){
     if(key===last)return
     last=key
     fold.textContent=head
-    fold.setAttribute('aria-expanded',String(!collapsed))
+    fold.setAttribute('aria-expanded',String(!list.hidden))
     list.innerHTML=markup
   }
-  fold.onclick=()=>{collapsed=!collapsed;update()}
+  fold.onclick=()=>{collapsed=!list.hidden;tucked=false;update()}
   list.onclick=e=>{
     const b=(e.target as Element).closest('button')
     if(!b)return
@@ -217,5 +218,5 @@ export function detailBench(api:Api){
       if(plan()[i]?.tool===method)apply(i)
     }
   }
-  return {update,open}
+  return {update,open,makeRoom:(open:boolean)=>{tucked=open&&!box.style.left}}
 }

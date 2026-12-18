@@ -14,7 +14,7 @@ Classic amber|Âmbar clássico|Ámbar clásico|アンバー
 Mechanical sound|Sons mecânicos|Sonidos mecánicos|機械音
 Motion|Animações|Animaciones|アニメーション
 Frame rate|Mostrar FPS|Mostrar FPS|FPS 表示
-Tool rack and parts tray|Ferramentas e bandeja|Herramientas y bandeja|工具台と部品トレイ
+Tool rack|Suporte de ferramentas|Soporte de herramientas|工具台
 Lighting & controls|Luz e controles|Luz y controles|照明と操作
 Lamp brightness|Intensidade da luz|Intensidad de luz|明るさ
 Lamp position|Posição da luz|Posición de la luz|照明の角度
@@ -149,7 +149,7 @@ off|desligado|desactivado|オフ
 Camera workbench|Bancada de reparo|Banco de reparación|カメラ作業台
 Drag or use arrows to rotate. Home resets the view.|Arraste ou use as setas para girar. Home restaura a vista.|Arrastra o usa las flechas para girar. Inicio restablece la vista.|ドラッグか矢印で回転。Home で視点を戻します。
 Workbench tools and parts|Ferramentas e peças|Herramientas y piezas|工具と部品
-Clear bench|Liberar mesa|Despejar|工具を隠す
+Hide tools|Ocultar ferramentas|Ocultar herramientas|工具を隠す
 Show tools|Ver ferramentas|Ver útiles|工具を表示
 Show mechanism|Ver mecanismo|Ver mecanismo|機構を表示
 Show camera|Ver câmera|Ver cámara|全体を表示
@@ -439,3 +439,4 @@ Finish the approved work on the detail bench.|Conclua os serviços aprovados na 
 Review the unrecorded findings marked ! on the inspection sheet.|Confira as observações com ! ainda não registradas na ficha de inspeção.|Revisa los hallazgos con ! aún sin registrar en la ficha de inspección.|点検記録の「!」で示した未記入の所見を確認してください。
 Open the inspection sheet and check the rows marked ○.|Abra a ficha de inspeção e confira as linhas marcadas com ○.|Abre la ficha de inspección y revisa las filas marcadas con ○.|点検記録で○の付いた項目を点検してください。
 Outside the approved estimate.|Fora do orçamento aprovado.|Fuera del presupuesto aprobado.|承認済み見積もりの対象外です。
+Smaller tool rack. Click Parts tray on the right to show or hide the tray.|Suporte de ferramentas menor. Clique em Bandeja à direita para mostrar ou ocultar a bandeja.|Soporte de herramientas más pequeño. Pulsa Bandeja a la derecha para mostrarla u ocultarla.|工具台を小さくしました。右側の部品トレイを押して表示を切り替えます。

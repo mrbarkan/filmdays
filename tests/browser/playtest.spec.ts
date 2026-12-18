@@ -86,7 +86,7 @@ test('select double click centers without operating a part, inspection rotates l
   await expect(p.locator('#status')).toContainText('Hand selected')
   await expect(p.locator('#count')).toHaveText('0 / 6')
   expect((await p.locator('#model').screenshot()).equals(before)).toBe(false)
-  await click('home','part-leather','choose-driver','part-left','study')
+  await click('home','part-leather','choose-driver','part-left','toggleTray','study')
   await expect(p.locator('#studyPart')).toHaveValue('leather')
   await p.selectOption('#studyPart','left')
   await paint(p)
@@ -300,7 +300,7 @@ test('live settings preview reacts to lighting, highlight, tools, orbit and zoom
   await click('resume')
   await expect(p.locator('#stage #model')).toBeVisible()
   await expect(p.locator('#count')).toHaveText('1 / 6')
-  await click('tray-leather')
+  await click('toggleTray','tray-leather')
   await expect(p.locator('#count')).toHaveText('0 / 6')
 })
 
