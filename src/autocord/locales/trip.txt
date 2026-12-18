@@ -1,0 +1,81 @@
+The light leak|A entrada de luz|La filtración de luz|光漏れ
+The missing flag|O aviso que sumiu|La bandera perdida|消えた赤い印
+Always too dark|Sempre escuro demais|Siempre a oscuras|いつも暗すぎる
+There’s an orange streak along the edge of my prints. It’s worst on the beach, in full sun.|Tem uma faixa laranja na borda das minhas fotos. Piora na praia, com sol forte.|Hay una franja naranja en el borde de mis fotos. Empeora en la playa, a pleno sol.|写真の端にオレンジ色の筋が入ります。日差しの強い海辺で特に目立ちます。
+Blue sea all the way to the edge. Just how I remember it.|O mar ficou azul até a borda. Igualzinho à minha lembrança.|El mar se ve azul hasta el borde. Tal como lo recuerdo.|端まで真っ青な海。記憶のとおりです。
+The little red flag used to stop me taking pictures in the dark. Now I can hear the shutter even with the lens covered.|O aviso vermelho me impedia de fotografar no escuro. Agora ouço o disparo até com a lente tampada.|La bandera roja me impedía hacer fotos a oscuras. Ahora oigo el disparo incluso con el objetivo tapado.|暗いと赤い印が出て撮影できませんでした。今はレンズを覆ってもシャッターが切れます。
+There’s my red flag! That should save me a few wasted frames.|Olha o aviso vermelho! Agora vou economizar uns cliques.|¡Ahí está la bandera roja! Ya no desperdiciaré tantos fotogramas.|赤い印が戻った！これでフィルムを無駄にせずに済みます。
+I spent a week in the sun, but every print came back looking like dusk. Even the white lighthouse is grey.|Passei uma semana no sol, mas as fotos parecem de fim de tarde. Até o farol branco ficou cinza.|Pasé una semana al sol, pero las fotos parecen del atardecer. Hasta el faro blanco se ve gris.|一週間ずっと晴れだったのに写真は夕暮れのようです。白い灯台まで灰色です。
+That lighthouse finally looks like it did at noon.|Agora o farol está igual ao que vi ao meio-dia.|Por fin veo el faro tal como era al mediodía.|やっと正午に見た灯台の色になりました。
+Follow step-by-step service prompts.|Siga as orientações passo a passo.|Sigue las instrucciones paso a paso.|手順に沿って作業します。
+Ask for a hint when needed.|Peça uma dica quando precisar.|Pide una pista cuando la necesites.|必要な時にヒントを表示します。
+Use the readings alone. No hints.|Use apenas as leituras. Sem dicas.|Usa solo las lecturas. Sin pistas.|測定値のみで判断。ヒントなし。
+Fixed · 40 mm ƒ/2.8|Fixa · 40 mm ƒ/2.8|Fijo · 40 mm ƒ/2.8|固定式 · 40 mm ƒ/2.8
+Trip 35. Drag or use arrows to rotate. Scroll or use plus and minus to zoom.|Trip 35. Arraste ou use as setas para girar. Use a roda ou as teclas mais e menos para dar zoom.|Trip 35. Arrastra o usa las flechas para girar. Usa la rueda o las teclas más y menos para acercar o alejar.|Trip 35。ドラッグか矢印で回転。スクロールか＋と−で拡大縮小。
+Scroll to zoom|Role para dar zoom|Usa la rueda para ampliar|スクロールで拡大縮小
+Daylight test|Teste de luz|Prueba de luz|日光テスト
+Viewfinder · A|Visor · A|Visor · A|ファインダー · A
+▲ LOCK|▲ TRAVA|▲ BLOQUEO|▲ ロック
+Bench lamp|Luminária|Lámpara|作業灯
+Dim|Penumbra|Tenue|暗所
+Daylight|Luz do dia|Luz del día|日光
+Workshop simulation · Fictional service steps|Simulação · Etapas fictícias de reparo|Simulación · Pasos de reparación ficticios|シミュレーション · 架空の整備手順
+Test in dim light and daylight. A working flag locks the shutter in dim light.|Teste na penumbra e na luz do dia. Na penumbra, o aviso deve travar o obturador.|Prueba con luz tenue y luz del día. Con luz tenue, la bandera debe bloquear el obturador.|暗所と日光でテストします。正常なら暗所で赤い印が出てシャッターがロックされます。
+Sticking aperture|Diafragma preso|Diafragma atascado|絞りの固着
+Meter offset|Desvio do fotômetro|Desajuste del fotómetro|露出計のずれ
+Flag up · Locked|Aviso · Travado|Aviso · Bloqueado|赤い印 · ロック
+No flag · Fired|Sem aviso · Disparou|Sin aviso · Disparo|印なし · 作動
+Orange edge · Fired|Borda laranja · Disparou|Borde naranja · Disparo|端が橙色 · 作動
+Uneven exposure · Fired|Exposição incorreta · Disparou|Exposición errónea · Disparo|露出ずれ · 作動
+Clean frame · Fired|Foto normal · Disparou|Foto normal · Disparo|異常なし · 作動
+Renew both light seals|Trocar as duas vedações|Cambiar ambos sellos|遮光材を2本交換
+Restore blade travel|Destravar as lâminas|Liberar las palas|羽根の動作を回復
+Balance the meter|Ajustar o fotômetro|Ajustar el fotómetro|露出計の調整
+Both checks passed. All parts are fitted.|Testes aprovados. Todas as peças no lugar.|Pruebas superadas. Todas las piezas montadas.|両方の試験に合格。全部品を装着済み。
+Replace top seal|Trocar vedação superior|Cambiar sello superior|上の遮光材を交換
+Replace bottom seal|Trocar vedação inferior|Cambiar sello inferior|下の遮光材を交換
+Free left blade|Soltar lâmina esquerda|Liberar pala izquierda|左の羽根を解放
+Free right blade|Soltar lâmina direita|Liberar pala derecha|右の羽根を解放
+Top seal|Vedação superior|Sello superior|上の遮光材
+Bottom seal|Vedação inferior|Sello inferior|下の遮光材
+Left blade|Lâmina esquerda|Pala izquierda|左の羽根
+Right blade|Lâmina direita|Pala derecha|右の羽根
+Refit camera back|Recolocar tampa traseira|Montar tapa trasera|裏蓋を戻す
+Refit front ring|Recolocar anel frontal|Montar aro frontal|前リングを戻す
+Remove front ring|Retirar anel frontal|Quitar aro frontal|前リングを外す
+Remove camera back|Retirar tampa traseira|Quitar tapa trasera|裏蓋を外す
+Retest · Tray empty|Novo teste · Bandeja vazia|Repetir · Bandeja vacía|再試験 · トレイは空
+Refit the part in the tray before testing.|Recoloque a peça da bandeja antes de testar.|Monta la pieza de la bandeja antes de probar.|試験前にトレイの部品を戻してください。
+Take readings in both dim light and daylight first.|Primeiro, teste na penumbra e na luz do dia.|Primero mide con luz tenue y luz del día.|まず暗所と日光で測定してください。
+That diagnosis doesn’t match the readings. Compare the flag, frame edge and meter.|O diagnóstico não bate com as leituras. Compare o aviso, a borda e o fotômetro.|El diagnóstico no coincide. Compara la bandera, el borde y el fotómetro.|測定値と一致しません。赤い印、写真の端、露出計を確認してください。
+Diagnosis matches both readings.|Diagnóstico confirmado pelas duas leituras.|Ambas lecturas confirman el diagnóstico.|両方の測定値と一致しました。
+Review the two readings.|Confira as duas leituras.|Revisa ambas lecturas.|両方の測定値を確認してください。
+Request approval before service.|Peça aprovação antes do serviço.|Pide aprobación antes de empezar.|整備の前に承認を得てください。
+Estimate approved. You can begin service.|Orçamento aprovado. Pode começar.|Presupuesto aprobado. Puedes empezar.|見積もり承認済み。作業を開始できます。
+Complete service, refit the cover and pass both light tests.|Conclua o serviço, remonte e passe nos dois testes de luz.|Termina la reparación, monta la cubierta y supera ambas pruebas de luz.|整備と組み立てを終え、両方の光量で合格してください。
+Both tests passed. Ready for collection.|Testes aprovados. Pronta para retirada.|Pruebas superadas. Lista para entregar.|両方に合格。引き渡し可能です。
+Camera back moved to the tray.|Tampa traseira na bandeja.|Tapa trasera en la bandeja.|裏蓋をトレイに移しました。
+Front ring moved to the tray.|Anel frontal na bandeja.|Aro frontal en la bandeja.|前リングをトレイに移しました。
+Remove the cover before service.|Retire a tampa antes do serviço.|Retira la cubierta antes de empezar.|整備前にカバーを外してください。
+Refitted. Test both light levels again.|Peça recolocada. Repita os dois testes de luz.|Pieza montada. Repite ambas pruebas de luz.|取り付け完了。両方の光量で再試験してください。
+End of adjustment range.|Limite de ajuste.|Límite de ajuste.|調整の限界です。
+Meter aligned.|Fotômetro ajustado.|Fotómetro ajustado.|露出計の調整完了。
+Compare the needle to the center mark.|Compare a agulha com a marca central.|Compara la aguja con la marca central.|針を中央の印と比較してください。
+Already serviced.|Serviço já feito.|Ya se ha reparado.|整備済みです。
+New seal seated.|Vedação nova no lugar.|Sello nuevo colocado.|新しい遮光材を装着しました。
+Blade moves freely.|A lâmina está livre.|La pala se mueve libremente.|羽根が動くようになりました。
+Check the approved work.|Confira o serviço aprovado.|Consulta el trabajo aprobado.|承認済みの作業を確認してください。
+Choose Light leak to prepare the estimate.|Selecione Entrada de luz para fazer o orçamento.|Elige Filtración de luz para preparar el presupuesto.|「光漏れ」を選んで見積もりを作成します。
+Choose Sticking aperture to prepare the estimate.|Selecione Diafragma preso para fazer o orçamento.|Elige Diafragma atascado para preparar el presupuesto.|「絞りの固着」を選んで見積もりを作成します。
+Choose Meter offset to prepare the estimate.|Selecione Desvio do fotômetro para fazer o orçamento.|Elige Desajuste del fotómetro para preparar el presupuesto.|「露出計のずれ」を選んで見積もりを作成します。
+Review the price and request approval.|Confira o valor e peça aprovação.|Revisa el precio y pide aprobación.|金額を確認し、承認を求めてください。
+Return the camera to its owner.|Devolva a câmera ao cliente.|Devuelve la cámara al cliente.|カメラをお客様に返してください。
+Refit the part from the tray.|Recoloque a peça da bandeja.|Monta la pieza de la bandeja.|トレイの部品を戻してください。
+Remove the camera back.|Retire a tampa traseira.|Quita la tapa trasera.|裏蓋を外してください。
+Remove the front ring.|Retire o anel frontal.|Quita el aro frontal.|前リングを外してください。
+Use − or + to center the needle at zero.|Use − ou + para centralizar a agulha no zero.|Usa − o + para centrar la aguja en cero.|− または + で針をゼロに合わせます。
+Replace both worn strips inside the back.|Troque as duas vedações gastas na traseira.|Cambia los dos sellos gastados en la parte trasera.|背面の遮光材を両方交換してください。
+Free both blades in the front assembly.|Solte as duas lâminas do conjunto frontal.|Libera las dos palas del conjunto frontal.|前面の羽根を両方解放してください。
+Run the final bench test.|Faça o teste final.|Haz la prueba final.|最終試験を実行してください。
+Set the lamp to Dim and press Test shutter.|Selecione Penumbra e pressione Testar obturador.|Elige Tenue y pulsa Probar obturador.|暗所を選び、シャッター試験を押してください。
+Set the lamp to Daylight and press Test shutter.|Selecione Luz do dia e pressione Testar obturador.|Elige Luz del día y pulsa Probar obturador.|日光を選び、シャッター試験を押してください。

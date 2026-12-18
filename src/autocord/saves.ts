@@ -1,3 +1,4 @@
+import {cases,validTrip,type Trip} from '../trip/game'
 import {validCare} from './care'
 import { release } from './release'
 import { walkInId,walkIn,faults,levels,orders,correct,ready,type Ticket } from './orders'
@@ -57,7 +58,7 @@ const orderIds=[...orders.map(o=>o.id),walkInId]
 const format='film-days.autocord'
 export type Backup={
   format:typeof format,schema:1,build:string,created:string,
-  jobs:Save[],sandbox?:CameraState,recent?:string
+  trips?:Trip[],jobs:Save[],sandbox?:CameraState,recent?:string
 }
 
 // Keep format checks independent of the published game version. This is
@@ -74,6 +75,13 @@ export function parseBackup(raw:string):Backup|null{
       const id=job.ticket.id
       if(!orderIds.includes(id)||ids.has(id)||!validSave(job,id))return null
       ids.add(id)
+    }
+    if(data.trips!==undefined){
+      if(!Array.isArray(data.trips)||data.trips.length>cases.length)return null
+      for(const trip of data.trips){
+        if(!validTrip(trip)||ids.has(trip.id))return null
+        ids.add(trip.id)
+      }
     }
     if(!ids.size&&!data.sandbox||data.recent!==undefined&&!ids.has(data.recent))return null
     return data
@@ -105,16 +113,22 @@ export function storage(access:()=>Storage,motion:boolean,build=release){
     const data=read(id)
     if(validSave(data,id))jobs.set(id,data)
   }
+  const trips=new Map<string,Trip>()
+  for(const {id} of cases){
+    const data=read(id)
+    if(validTrip(data)&&data.id===id)trips.set(id,data)
+  }
   let recent=read('recent')
   const practice=read('sandbox')
   let hasPractice=!!camera(practice)&&practice.care===undefined
   let sandbox:CameraState=hasPractice?practice:initial()
   function backup(version=build):Backup{
     return {format,schema:1,build:version,created:new Date().toISOString(),jobs:[...jobs.values()],
-      sandbox:hasPractice?sandbox:undefined,recent:jobs.has(recent)?recent:undefined}
+      trips:trips.size?[...trips.values()]:undefined,
+      sandbox:hasPractice?sandbox:undefined,recent:jobs.has(recent)||trips.has(recent)?recent:undefined}
   }
   const last=read('build')
-  const hasProgress=()=>!!jobs.size||hasPractice
+  const hasProgress=()=>!!jobs.size||!!trips.size||hasPractice
   if(last!==build){
     if(hasProgress())write('previous',backup(typeof last==='string'?last:'legacy'))
     if(persistent)write('build',build)
@@ -125,6 +139,7 @@ export function storage(access:()=>Storage,motion:boolean,build=release){
     const incoming=parseBackup(raw)
     if(!incoming||!persistent)return false
     const entries:[string,unknown][]=incoming.jobs.map(j=>[j.ticket.id,j])
+    for(const trip of incoming.trips??[])entries.push([trip.id,trip])
     if(incoming.sandbox)entries.push(['sandbox',incoming.sandbox])
     if(incoming.recent)entries.push(['recent',incoming.recent])
     if(hasProgress())entries.unshift(['previous',backup()])
@@ -146,11 +161,23 @@ export function storage(access:()=>Storage,motion:boolean,build=release){
       return false
     }
     for(const job of incoming.jobs)jobs.set(job.ticket.id,job)
+    for(const trip of incoming.trips??[])trips.set(trip.id,trip)
     if(incoming.sandbox){sandbox=incoming.sandbox;hasPractice=true}
     if(incoming.recent)recent=incoming.recent
     return true
   }
   return {
+    trips,
+    saveTrip(s:Trip){
+      trips.set(s.id,s)
+      write(s.id,s)
+      if(recent!==s.id){recent=s.id;write('recent',recent)}
+    },
+    currentTrip(){
+      const last=trips.get(recent)
+      if(last&&last.phase!=='returned')return last
+      if(!this.current())return [...trips.values()].find(s=>s.phase!=='returned')
+    },
     prefs,jobs,restore,backup,hasProgress,
     previous:()=>parseBackup(JSON.stringify(read('previous'))),
     get sandbox(){return sandbox},get persistent(){return persistent},

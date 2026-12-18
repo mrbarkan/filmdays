@@ -3,9 +3,10 @@
 // messages composed from multiple observations.
 import messages from './locales/workshop.txt?raw'
 import parts from './locales/parts.txt?raw'
+import trip from './locales/trip.txt?raw'
 import guide from './locales/guide.txt?raw'
 export const languages=['en','pt-BR','es','ja']
-const entries=[messages,parts,guide].flatMap(table=>table.trim().split(/\r?\n/).filter(Boolean).map(line=>line.split('|')))
+const entries=[trip,messages,parts,guide].flatMap(table=>table.trim().split(/\r?\n/).filter(Boolean).map(line=>line.split('|')))
 const phrases=new Map(entries.map(row=>[row[0]!.toLowerCase(),row]))
 const quote=(s:string)=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 const pattern=new RegExp('(?<![a-z])(?:'+[...phrases.keys()].sort((a,b)=>b.length-a.length).map(quote).join('|')+')(?![a-z])','gi')

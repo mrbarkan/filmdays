@@ -27,6 +27,7 @@ export function backupDialog(slots:ReturnType<typeof storage>,refresh:()=>void){
     restore.hidden=!data
     if(!data){message.textContent='Invalid or incompatible save. No changes made.';return}
     const items=data.jobs.map(job=>job.ticket.id)
+    for(const trip of data.trips??[])items.push(trip.id)
     if(data.sandbox)items.push('Sandbox')
     message.textContent=new Date(data.created).toLocaleString(document.documentElement.lang)+' · '+items.join(', ')+
       '\nOnly matching slots will be replaced. Other orders stay intact.'

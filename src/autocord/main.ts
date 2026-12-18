@@ -658,6 +658,7 @@ function configure(patch:Partial<Preferences>){
 }
 const journal=notebook(()=>({ticket,camera:state}),()=>active)
 const menu=desk({
+  tripSound:fire=>fire?sound.returnTest(true):sound.preview(),
   book:openBook,dismissIntro,notebook:()=>journal.open(),slots:saves,read:()=>({ticket,camera:state}),save,preferences:configure,
   preview:session=>sync({type:'preview',session}),redraw:()=>sync({type:'refresh'}),
   title(on){

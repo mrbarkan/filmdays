@@ -2,11 +2,19 @@
 
 **[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.7.2 · #011. Anyone with the link can play without an account.
 
-[Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
+[Open the 3D repair workshop](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
 Made with Codex by MrBarkan · [Source code](https://github.com/mrbarkan/filmdays)
 
 ![Film Days Workshop live camera settings](docs/previews/live-settings.png)
+
+## Local edition · Olympus Trip 35
+
+Run `npm run dev` and open the [workshop](http://localhost:5173/autocord/). Choose **New game → Olympus Trip 35** or use the Trip 35 shortcut on the title screen. The public #011 link above still points to the Autocord release.
+
+Try **TR–02 · The missing flag** on Apprentice. Choose **Dim** and **Test shutter**, then repeat in **Daylight**. In automatic mode the red warning should appear and stop the shutter in low light. Compare both readings, choose a diagnosis and request approval. Click the front ring and blades on the model or use the equivalent service buttons. Refit the ring, repeat both tests and return the camera. [See the repaired flag](docs/previews/trip-35.png).
+
+**TR–01** shows a light leak on the daylight print. **TR–03** uses a meter needle and an underexposed print. Drag or use arrows to rotate, use the wheel or +/− to zoom and press Home to reset the view. Esc returns to work orders. Continue and Local saves include the new jobs. The three Trip guidance levels change prompts and hints. Parts are protected in all three.
 
 ## Playtest edition · Autocord
 

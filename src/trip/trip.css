@@ -1,0 +1,58 @@
+#desk .trTabs{display:flex;gap:6px;float:right;margin-top:1px}
+#desk .trTabs button,#desk.trip button{min-height:34px;font-size:14px;padding:8px 12px;background:#363d41}
+#desk .trTabs button[aria-pressed=true],#desk.trip button[aria-pressed=true]{color:#ffb57e;box-shadow:inset 0 0 0 1px #ffac69;background:#372f28}
+#desk.trip{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:none;border-radius:0;padding:0}
+.trShell{display:grid;grid-template-columns:1fr clamp(345px,30vw,460px);grid-template-rows:62px 1fr;height:100%;min-height:630px;min-width:955px}
+.trHead{grid-column:span 2;display:flex;gap:18px;align-items:center;padding:0 22px;border-bottom:1px solid #ffffff20}
+.trHead strong{font-size:21px;letter-spacing:-.045em}
+.trHead span,.trShell small,.trLegend{color:#c0cbca;font:12px var(--mono)}
+.trHead small{margin-left:auto}
+.trMat{display:grid;position:relative;grid-template-rows:1fr auto auto;min-height:0;min-width:0;background:
+  url(../assets/texture.svg),repeating-linear-gradient(0deg,#d4f9e50e 0 1px,transparent 1px 32px),
+  repeating-linear-gradient(90deg,#d4f9e50e 0 1px,transparent 1px 32px),
+  radial-gradient(ellipse at 48% 38%,#386958,#14342f 88%);background-blend-mode:soft-light,normal,normal,normal;box-shadow:inset 0 0 45px #071d1c85}
+.trMat canvas{width:100%;height:100%;min-height:0;min-width:0;cursor:grab;touch-action:none;filter:drop-shadow(3px 7px 6px #0119139c) drop-shadow(12px 24px 18px #071c1baa);outline-offset:-5px}
+.trMat canvas:active{cursor:grabbing}
+.trLegend{text-align:center;margin:0 0 16px}
+.trViews{position:absolute;top:16px;left:20px;z-index:1;display:flex;gap:4px}
+#desk .trViews button{background:#102923c9}
+.trInstrument{width:min(92%,690px);justify-self:center;background:linear-gradient(#292f31,#171b1d);margin-bottom:22px;padding:16px 22px;display:grid;align-items:center;grid-template-columns:36% 1fr;gap:24px;border-radius:9px;border:1px solid #64716b;box-shadow:0 5px 0 #101314,0 10px 18px #0005}
+#trFinder{position:relative;border:4px solid #101312;border-radius:5px;margin-top:5px;overflow:hidden}
+#trFinder svg{width:100%;height:clamp(76px,12vh,116px);display:block}
+#trFinder b{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:#fb2717;color:white;padding:6px 10px;font:600 13px var(--mono);white-space:nowrap}
+#trLamp{width:100%;margin:12px 0;accent-color:#ffa050;cursor:pointer}
+#trValue{margin-left:auto;font:13px var(--mono)}
+.trButtons{display:flex;gap:6px}
+#desk.trip button.primary{background:#ffa050;color:#1b1c1c}
+#desk.trip button.primary:hover{background:#ffc088}
+#desk.trip .trButtons button.primary{margin-left:auto}
+.trSide{min-height:0;overflow:auto;padding:clamp(17px,2vw,30px);border-left:1px solid #465152}
+.trSide p,.trNotice,#trGuide{font-size:15px;line-height:1.48}
+#desk.trip .orderNote{padding:20px}
+#desk.trip h2{font-size:27px;margin:7px 0 10px}
+#desk.trip h3{margin:18px 0 6px}
+#trStage{margin:24px 0 9px}
+.trReading{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff21;font-size:14px}
+.trBad{color:#ffb782}
+#trWork p{color:#c8d1d1;margin:8px 0}
+#desk #trWork button,.trFixed{margin:9px 6px 0 0}
+.trFixed{display:inline-block;color:#74dbbf}
+#trGuide,.trNotice{margin:16px 0;color:#ffbb82}
+.trNotice{color:#e6eeea}
+.trSide small{display:block;margin-top:20px;color:#a4b3af;font-size:11px}
+.trScale{position:relative;margin:20px 0 6px;height:28px;background:linear-gradient(90deg,transparent 49.5%,#9edbb9 49.5% 50.5%,transparent 50.5%),repeating-linear-gradient(90deg,#888 0 1px,transparent 1px 5%) left bottom/100% 50% no-repeat,#151918}
+.trScale i{position:absolute;width:3px;background:#ff955b;inset-block:0}
+@media(max-height:700px){.trInstrument{padding:10px 16px;margin-bottom:14px}.trLegend{margin-bottom:8px}}
+#desk.trip .orderNote p{color:#313233;margin:0}
+#desk.trip .trHead small{padding:0;border:none}
+#trPrint{position:absolute;right:3%;top:8%;pointer-events:none;z-index:1;width:clamp(104px,15%,176px);background:#efe9d9;padding:7px;transform:rotate(5deg);box-shadow:1px 4px 9px #03171099;text-align:center;font:11px var(--mono);color:#423f39}
+#trPrint div{position:relative;margin-bottom:5px}
+#trPrint svg{display:block;width:100%}
+#trPrint svg path:last-child{display:none}
+#trPrint.trLeak div:after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,#f77c00,#ff411288 17%,transparent 40%);mix-blend-mode:screen}
+#trPrint.trDark svg{filter:brightness(.41)}
+@media(max-width:1120px){#desk.trip .trButtons button{padding-inline:8px}.trInstrument{gap:12px;padding-inline:14px;grid-template-columns:32% 1fr}}
+#desk.trip .trButtons{flex-wrap:wrap}
+#desk.trip .trButtons button{padding-inline:9px}
+#desk.trip .trReading{gap:6px;align-items:baseline}
+#desk.trip .trReading span{text-align:right}

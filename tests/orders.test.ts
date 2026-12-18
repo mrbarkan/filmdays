@@ -1,3 +1,4 @@
+import {cases,move,receiveTrip,reading,validTrip,type Action as TripAction} from '../src/trip/game'
 import {advance,inspection,lessons,nextLesson,startLesson} from '../src/autocord/inspection'
 import {expect,it} from 'vitest'
 import {orders,levels,receive,service,observe,paperwork,guidance,ready,stageOf,total, type Level} from '../src/autocord/orders'
@@ -437,4 +438,68 @@ it('services all five optional parts without skipping layers, refitting an empty
   expect(pending(t,s)).toBeUndefined()
   const leak=receive(walkIn(327),'master')
   expect(service(leak.ticket,{...leak.camera,film:s.film},{type:'care',id:'seal',tool:'inspect',index:0},catalog).cue).toBe('blocked')
+})
+
+
+for(const c of cases)for(const difficulty of Object.keys(levels) as Level[]){
+  it(c.id+' · '+difficulty+' requires evidence, approval, service and fresh readings',()=>{
+    let s=receiveTrip(c,difficulty)
+    const perform=(...actions:TripAction[])=>{
+      for(const a of actions){
+        const [next,msg]=move(s,a)
+        expect(next,msg).not.toBe(s)
+        expect(validTrip(next)).toBe(true)
+        s=next
+      }
+    }
+    const blocked=(...actions:TripAction[])=>{
+      for(const a of actions)expect(move(s,a)[0]).toBe(s)
+    }
+    blocked('finish','approve','open',c.fault)
+    perform('test')
+    blocked(c.fault)
+    s={...s,lamp:0}
+    expect(reading(s).blocked).toBe(c.fault!=='flag')
+    perform('test')
+    blocked(c.fault==='seal'?'flag':'seal')
+    perform(c.fault,'revise',c.fault)
+    blocked('open','first','minus')
+    perform('approve','test','open')
+    expect(s.final).toBe(0)
+    blocked('test','return','finish')
+    if(c.fault==='meter'){
+      blocked('first')
+      perform('minus','minus','minus','plus','minus')
+    }else{
+      blocked('minus')
+      perform('second')
+      blocked('second')
+      perform('first')
+    }
+    perform('refit','test')
+    expect(reading(s).blocked).toBe(true)
+    blocked('finish')
+    s={...s,lamp:100}
+    perform('test','finish','return')
+    blocked('open','return','test','hint')
+  })
+}
+
+it('backs up mixed orders, rejects corrupt Trip jobs and restores Continue after a reload',()=>{
+  const {access}=localFiles(),slots=storage(access,false),g=job()
+  slots.save(g.t,g.s)
+  const trip=receiveTrip(cases[1],'technician')
+  slots.saveTrip(trip)
+  expect(storage(access,false).currentTrip()).toEqual(trip)
+  const copy=storage(localFiles().access,false)
+  const backup=slots.backup()
+  for(const patch of [{level:'bad'},{phase:'returned'},{final:3},{lamp:-1},{trim:1},{open:true}]){
+    expect(copy.restore(JSON.stringify({...backup,trips:[{...trip,...patch}]}))).toBe(false)
+    expect(copy.hasProgress()).toBe(false)
+  }
+  expect(copy.restore(JSON.stringify(backup))).toBe(true)
+  expect(copy.currentTrip()).toEqual(trip)
+  expect(copy.current()?.ticket).toEqual(g.t)
+  copy.save(g.t,g.s)
+  expect(copy.currentTrip()).toBeUndefined()
 })

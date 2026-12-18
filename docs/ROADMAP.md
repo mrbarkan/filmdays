@@ -30,3 +30,7 @@ The current release target is **three cameras and two interchangeable lenses**. 
 | Zoom | Zeiss Contax 35–70 mm, described as f/3.3 | Identify the owner’s exact lens and confirm the aperture marking before modeling |
 
 For expansion, keep equipment definitions separate from customer records. Record body and lens identifiers, the tested pairings and the service checks for each item. Research and validate the selected equipment before representing any mechanism as authentic. The future candidates are outside this implementation.
+
+## Compact milestone · 2026-12-18
+
+The local workshop now uses the Olympus Trip 35 for the compact slot. Three orders share one fixed-lens game model. Its service puzzles are fictional. Technical and rights review remain open before any claim of authenticity or publication. The SLR and separate lens slots are unchanged.

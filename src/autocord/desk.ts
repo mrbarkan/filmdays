@@ -1,3 +1,5 @@
+import {cases,compact,jobFor,receiveTrip,type Trip,type Job} from '../trip/game'
+import {stage,tripBench} from '../trip/bench'
 import {careNames,finished} from './care'
 import { inspection } from './inspection'
 import { cameraPreview,type Preview } from './preview'
@@ -10,6 +12,7 @@ import { type Preferences,type Save,type storage } from './saves'
 import { checks,type CameraState } from './simulation'
 
 type Desk={
+  tripSound:(fire:boolean)=>void
   slots:ReturnType<typeof storage>
   read:()=>{ticket:Ticket|null,camera:CameraState}
   load:(ticket:Ticket|null,camera:CameraState)=>void
@@ -76,9 +79,11 @@ export function desk(api:Desk){
   }
   function home(){
     api.title(true)
+    const trip=slots.currentTrip()
     const save=slots.current()
-    const continued=save?btn('continue',icon('steps')+'<span>Continue<em>'+orderOf(save.ticket).customer+' · '+stageOf(save.ticket,save.camera)+'</em></span>'+arrow,'primary'):'<button disabled>'+icon('steps')+'Continue<em>No open job</em></button>'
-    const start=btn('newGame',icon('tools')+'New game'+arrow,save?'':'primary')
+    const current=trip||save
+    const continued=trip?btn('continue',icon('steps')+'<span>Continue<em>Trip 35 · '+jobFor(trip).customer+' · '+stage(trip)+'</em></span>'+arrow,'primary'):save?btn('continue',icon('steps')+'<span>Continue<em>'+orderOf(save.ticket).customer+' · '+stageOf(save.ticket,save.camera)+'</em></span>'+arrow,'primary'):'<button disabled>'+icon('steps')+'Continue<em>No open job</em></button>'
+    const start=btn('newGame',icon('tools')+'New game'+arrow,current?'':'primary')
     page('welcome',`
       <div class="menuBody">
         <div class="wordmark">${icon('shutter')} Film Days ${beta}</div>
@@ -86,23 +91,24 @@ export function desk(api:Desk){
         ${slots.prefs.tutorialSeen?'':`<div id="firstInspection">
           <button id="introStart">${icon('steps')}<span>Inspection tutorial<em>Learn on a practice camera</em></span></button>
           <button id="skipIntro" aria-label="Skip tutorial" title="Skip tutorial">×</button></div>`}
-        <div class="menuLinks">${save?continued+start:start+continued}
+        <div class="menuLinks">${current?continued+start:start+continued}
           ${btn('sandboxGame',icon('tray')+'Sandbox'+arrow)}
           ${btn('library',icon('order')+'Repair manuals'+arrow)}
           ${btn('settings',gear+'Settings'+arrow)}
         </div>
       </div>
-      ${languages()}<button id="browseNotes">${icon('order')} Notebook</button><div class="menuBase"><button id="manageSaves">${icon('order')}${slots.persistent?'Local saves':'Storage unavailable · Session only'}</button><span>Minolta Autocord · TLR</span><button id="about">${glyph('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5')}About <span id="version" translate="no">${release}</span></button></div>`,()=>{})
+      ${languages()}<button id="browseNotes">${icon('order')} Notebook</button><div class="menuBase"><button id="manageSaves">${icon('order')}${slots.persistent?'Local saves':'Storage unavailable · Session only'}</button><button id="tripShortcut" translate="no">Olympus Trip 35 ↗</button><button id="about">${glyph('M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5')}About <span id="version" translate="no">${release}</span></button></div>`,()=>{})
     bindLanguage()
-    focus(save?'#continue':'#newGame')
+    focus(current?'#continue':'#newGame')
     on('introStart',()=>api.book('tutorial',true))
     on('skipIntro',()=>{api.dismissIntro();focus('#newGame')})
     on('library',()=>api.book('general',true))
     on('manageSaves',backup)
     on('about',about)
     on('browseNotes',api.notebook)
-    on('continue',()=>{if(save)enter(save.ticket,save.camera)})
+    on('continue',()=>{if(trip)enterTrip(trip);else if(save)enter(save.ticket,save.camera)})
     on('newGame',()=>{choice=orders.find(o=>!slots.jobs.has(o.id))??orders[0]!;intake()})
+    on('tripShortcut',()=>tripIntake())
     on('settings',()=>options(home))
     on('sandboxGame',()=>enter(null,{...slots.sandbox,station:'sandbox'}))
   }
@@ -119,13 +125,67 @@ export function desk(api:Desk){
         ${btn('closeAbout','Close','primary')}</div>`,dismiss)
     on('closeAbout',dismiss)
   }
+  const tabs=(trip:boolean)=>`<div class="trTabs" translate="no"><button id="autoTab" aria-pressed="${!trip}">Minolta Autocord</button><button id="tripTab" aria-pressed="${trip}">Olympus Trip 35</button></div>`
+  let compactLevel:Level='apprentice'
+  function tripIntake(job:Job=cases.find(j=>!slots.trips.has(j.id))??cases[0]){
+    const saved=slots.trips.get(job.id)
+    const label=saved?saved.phase==='returned'?'View receipt':'Resume order':'Receive camera'
+    const descriptions={apprentice:'Follow step-by-step service prompts.',technician:'Ask for a hint when needed.',master:'Use the readings alone. No hints.'}
+    page('intake',tabs(true)+heading('Film Days &nbsp; / &nbsp; Service desk','Work orders')+`
+      <div class="files">
+        <div class="orderList">${cases.map(c=>{
+          const slot=slots.trips.get(c.id)
+          return `<button data-compact="${c.id}" aria-pressed="${job===c}"><span>${c.id} · ${slot?stage(slot):'Incoming'}</span><b>${c.title}</b>${c.customer}</button>`
+        }).join('')}</div>
+        <div class="orderNote"><div class="code">${compact.model} · ${compact.lens}</div>
+        <blockquote>“${job.note}”</blockquote><b>— ${job.customer}</b></div>
+      </div>
+      ${saved?`<p class="savedLine">${levels[saved.level].name} · ${stage(saved)} · ${saved.actions} actions</p>`:
+      `<div class="levelList">${titles.map((l,i)=>`<button data-level="${l}" aria-pressed="${compactLevel===l}"><i>${'▮'.repeat(i+1)}</i><b>${levels[l].name}</b><span>${descriptions[l]}</span></button>`).join('')}</div>`}
+      <div class="deskActions">${btn('backDesk',back+'Main menu')}${saved?btn('restartOrder','Start over'):''}${primary('take',label)}</div>`,home)
+    on('autoTab',intake)
+    on('backDesk',home)
+    for(const b of d.querySelectorAll<HTMLButtonElement>('[data-compact]'))b.onclick=()=>{
+      tripIntake(cases.find(j=>j.id===b.dataset.compact))
+      focus('[data-compact][aria-pressed=true]')
+    }
+    chooseLevel(l=>{compactLevel=l;tripIntake(job);focus('[data-level][aria-pressed=true]')})
+    on('restartOrder',()=>restartTrip(job,saved!.level))
+    on('take',()=>enterTrip(saved??receiveTrip(job,compactLevel)))
+    focus('[data-compact][aria-pressed=true]')
+  }
+  function restartTrip(job:Job,level:Level){
+    const cancel=()=>tripIntake(job)
+    page('restartOrder',heading(job.id,'Restart '+job.title+'?')+`
+      <p>This replaces the saved work for ${job.customer}. Other orders stay intact.</p>
+      <div class="levelList">${titles.map(l=>`<button data-level="${l}" aria-pressed="${l===level}"><b>${levels[l].name}</b></button>`).join('')}</div>
+      <div class="deskActions">${btn('cancelStart','Cancel')}${primary('replaceSlot','Restart order')}</div>`,cancel)
+    chooseLevel(l=>restartTrip(job,l))
+    on('cancelStart',cancel)
+    on('replaceSlot',()=>enterTrip(receiveTrip(job,level)))
+  }
+  function enterTrip(s:Trip){
+    const job=jobFor(s),leave=()=>tripIntake(job)
+    if(s.phase==='returned'){
+      page('receipt',heading(job.id+' · '+compact.model,'Camera collected')+`
+        <p>“${job.reply}”</p><b>— ${job.customer}</b>
+        <div class="summary">${[['Checks','2 / 2'],['Actions',s.actions],['Hints',s.hints],['Credits',compact.services[job.fault].price]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>
+        <div class="deskActions">${btn('homeDesk','Main menu')}${btn('again','Replay')}${primary('moreJobs','Work orders')}</div>`,leave)
+      on('homeDesk',home)
+      on('again',()=>restartTrip(job,s.level))
+      on('moreJobs',()=>tripIntake())
+      return
+    }
+    page('trip','',leave)
+    esc=tripBench(d,slots,s,leave,enterTrip,api.tripSound)
+  }
   function intake(){
     const list=[...orders,preview]
     const slot=slots.jobs.get(choice.id)
     const existing=slot?.ticket.seed===choice.seed?slot:undefined
     const canShuffle=choice.id===walkInId&&(!existing||existing.ticket.phase==='returned')
     const finished=existing?.ticket.phase==='returned'
-    page('intake',`${heading('Film Days &nbsp; / &nbsp; Service desk','Work orders')}
+    page('intake',tabs(false)+`${heading('Film Days &nbsp; / &nbsp; Service desk','Work orders')}
       <div class="files">
         <div class="orderList">${list.map(o=>{
           const job=o.seed&&slots.jobs.get(o.id)?.ticket.seed!==o.seed?undefined:slots.jobs.get(o.id)
@@ -140,6 +200,7 @@ export function desk(api:Desk){
       ${existing?`<p class="savedLine">${levels[existing.ticket.level].name} &nbsp; / &nbsp; ${elapsed(existing.ticket)} &nbsp; / &nbsp; ${stageOf(existing.ticket,existing.camera)} · ${existing.camera.tray.length} in tray</p>`:levelList(difficulty)}
       <div class="deskActions">${btn('backDesk',back+'Main menu')}${existing?btn('restartOrder','Start over'):''}
       ${primary('take',finished?'View receipt':existing?'Resume order':'Receive camera')}</div>`,home)
+    on('tripTab',()=>tripIntake())
     for(const b of d.querySelectorAll<HTMLButtonElement>('[data-order]'))b.onclick=()=>{
       choice=list.find(o=>o.id===b.dataset.order)!
       intake()
@@ -158,6 +219,7 @@ export function desk(api:Desk){
       field.onkeydown=e=>{if(e.key==='Enter')d.querySelector<HTMLButtonElement>('#pickCase')!.click()}
       on('pickCase',()=>{if(field.reportValidity())pick(field.valueAsNumber)})
     }
+    focus('[data-order][aria-pressed=true]')
     on('backDesk',home)
     on('restartOrder',()=>restart(choice,existing!.ticket.level))
     on('take',()=>existing?finished?receipt(existing):enter(existing.ticket,existing.camera):start(choice,difficulty))

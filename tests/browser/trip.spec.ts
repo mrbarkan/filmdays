@@ -1,0 +1,81 @@
+import {expect,test} from '@playwright/test'
+
+test('Trip 35 · service, retest, collect and resume independent slots',async({page})=>{
+  test.setTimeout(90000)
+  const errors:string[]=[]
+  page.on('pageerror',error=>errors.push(error.message))
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())})
+  page.on('request',r=>{if(!/^(http:\/\/127\.0\.0\.1:4174\/|data:|blob:)/.test(r.url()))errors.push(r.url())})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await page.goto('/autocord/')
+  const click=async(...ids:string[])=>{
+    for(const id of ids)await page.locator(id.startsWith('#')?id:'[data-trip-action="'+id+'"]').click()
+  }
+  await click('#newGame','#tripTab','#autoTab','#tripTab')
+  for(const [i,fault] of ['seal','flag','meter'].entries()){
+    await page.locator('[data-compact]').nth(i).click()
+    await page.locator('#desk [data-level]').nth(i).click()
+    await click('#take')
+    await page.locator('.trMat canvas').press('ArrowLeft')
+    await page.locator('.trMat canvas').press('Home')
+    await click('test')
+    await expect(page.locator('#trPrint')).toBeVisible()
+    await expect(page.locator('#trPrint')).toHaveClass(['trLeak','','trDark'][i]!)
+    await click('#trDim')
+    await expect(page.locator('#trFinder b')).toBeVisible({visible:i!==1})
+    await click('test')
+    if(i===1)await click('hint')
+    await click(i?'seal':'flag')
+    await expect(page.locator('.trNotice')).toContainText('doesn’t match')
+    await click(fault,'revise',fault,'approve','open','test')
+    await expect(page.locator('.trNotice')).toContainText('Refit')
+    if(i===1){
+      await page.reload()
+      await click('#continue')
+      await expect(page.locator('#trWork')).toContainText('Parts tray · 1')
+    }
+    if(i===2)await click('minus','minus','minus')
+    else await click('second','first')
+    await click('refit','finish')
+    await expect(page.locator('.trNotice')).toContainText('pass both')
+    await expect(page.locator('#trFinder b')).toBeVisible()
+    await click('test','#trBright','test')
+    await expect(page.locator('#trPrint')).toHaveClass('')
+    await click('finish','return')
+    await expect(page.locator('#desk')).toContainText('Camera collected')
+    await click('#moreJobs')
+  }
+  await expect(page.locator('[data-compact] span',{hasText:'Returned'})).toHaveCount(3)
+  await click('#take','#again','#replaceSlot')
+  await page.keyboard.press('Escape')
+  await expect(page.locator('[data-compact] span',{hasText:'Returned'})).toHaveCount(2)
+  expect(errors).toEqual([])
+})
+
+for(const [locale,title] of [['pt-BR','O aviso que sumiu'],['es','La bandera perdida'],['ja','消えた赤い印']] as const){
+  test('Trip 35 · '+locale+' · keyboard lamp and 3D front ring',async({page})=>{
+    await page.setViewportSize({width:1024,height:700})
+    await page.goto('/autocord/')
+    await page.selectOption('#language',locale)
+    await page.click('#tripShortcut')
+    await page.locator('[data-compact]').nth(1).click()
+    await page.click('#take')
+    await expect(page.locator('.trSide h2')).toHaveText(title)
+    await expect(page.locator('#trGuide')).not.toContainText('Set the lamp')
+    await expect(page.locator('.trShell')).toBeInViewport()
+    expect(await page.locator('.trShell').evaluate(el=>el.scrollWidth<=innerWidth)).toBe(true)
+    const testButton=page.locator('[data-trip-action="test"]')
+    await testButton.press('Enter')
+    await page.locator('#trLamp').press('Home')
+    await testButton.press('Enter')
+    await page.click('[data-trip-action="flag"]')
+    await page.click('[data-trip-action="approve"]')
+    await page.click('[data-pose="front"]')
+    const canvas=page.locator('.trMat canvas')
+    await canvas.click()
+    await expect(page.locator('[data-trip-action="refit"]')).toBeVisible()
+    const {width,height}=await canvas.boundingBox() as {width:number,height:number}
+    await canvas.click({position:{x:width/2-7,y:height/2+22}})
+    await expect(page.locator('.trFixed')).toHaveCount(1)
+  })
+}
