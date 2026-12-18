@@ -1,3 +1,4 @@
+import { revealControl } from './controls'
 import './detail.css'
 import {inspection} from './inspection'
 import {illustration} from './detailArt'
@@ -36,7 +37,6 @@ export function detailBench(api:Api){
   const fold=box.querySelector<HTMLButtonElement>('#foldSheet')!
   const list=box.querySelector<HTMLElement>('#clipList')!
   let collapsed=innerWidth<1440
-  let tucked=false
   let held:{id:number,x:number,y:number}|undefined
   function place(x:number,y:number){
     box.style.left=Math.min(Math.max(0,stage.clientWidth-box.offsetWidth),Math.max(0,x))+'px'
@@ -58,7 +58,7 @@ export function detailBench(api:Api){
     const {t,s}=api.read()
     box.hidden=!t&&s.station!=='sandbox'
     fold.hidden=!t
-    list.hidden=collapsed||tucked||!t
+    list.hidden=collapsed||!t
     if(!t)return
     const rows=inspection(t)
     const count=rows.filter(r=>r.result).length
@@ -77,7 +77,7 @@ export function detailBench(api:Api){
     fold.setAttribute('aria-expanded',String(!list.hidden))
     list.innerHTML=markup
   }
-  fold.onclick=()=>{collapsed=!list.hidden;tucked=false;update()}
+  fold.onclick=()=>{collapsed=!collapsed;update()}
   list.onclick=e=>{
     const b=(e.target as Element).closest('button')
     if(!b)return
@@ -199,7 +199,7 @@ export function detailBench(api:Api){
       panel.close()
       const film=area==='dust'||area==='seal'
       document.getElementById(film?'mode-film':'mode-repair')!.click()
-      document.getElementById(film?'film-back':area==='cell'?'choose-hand':'hand-hood')?.focus()
+      revealControl(film?'film-back':area==='cell'?'choose-hand':'hand-hood').focus()
     }
     if('propose'in d){api.quote(area as Care);paint()}
     if('orderLink'in d){panel.close();api.order()}
@@ -218,5 +218,5 @@ export function detailBench(api:Api){
       if(plan()[i]?.tool===method)apply(i)
     }
   }
-  return {update,open,makeRoom:(open:boolean)=>{tucked=open&&!box.style.left}}
+  return {update,open}
 }

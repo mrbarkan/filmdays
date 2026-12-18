@@ -52,7 +52,7 @@ body[data-has-notes] #desk.welcome #browseNotes{display:flex}
 }
 @media(max-height:750px){
  :root:not(:lang(en)) #lab #service>section:not(.feedback),:root:not(:lang(en)) #lab #service>.actions{padding-block:6px}
- :root:not(:lang(en)) #service #physical .sectionTitle{margin-bottom:5px}
+ :root:not(:lang(en)) #service #cameraControls{margin-top:5px}
  :root:not(:lang(en)) #service .feedback{min-height:46px}
  :root:not(:lang(en)) #service .feedback p{font-size:12px}
 }

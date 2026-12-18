@@ -234,7 +234,7 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
         const {pitch,yaw,zoom}=preview.pose
         body.root.rotation.set(pitch,yaw+turn,0)
         camera.zoom=zoom*Math.min(1.13,camera.aspect*.91)
-        furniture.draw(neutral,canvas.clientWidth,canvas.clientHeight,travel,false,true)
+        furniture.draw(neutral,canvas.clientWidth,canvas.clientHeight,false,true)
       }else{
         body.root.rotation.set(.2,.44,-.12)
         camera.zoom=Math.min(1.28,camera.aspect*.86)
@@ -401,8 +401,8 @@ export function mount(canvas: HTMLCanvasElement, read:()=>CameraState, dispatch:
       lastWipe=s.cleaned
     }
     const {clientWidth:w,clientHeight:h}=canvas
-    const rails=furniture.draw(s,w,h,travel,!!specimen||macro||pose.zoom>1.28||pose.pitch>1.15)
-    // Keep the camera labels beside the docked inspection sheet when the tray is closed.
+    const rails=furniture.draw(s,w,h,!!specimen||macro||pose.zoom>1.28||pose.pitch>1.15)
+    // Keep the camera labels beside the docked inspection sheet.
     if(!sheet.hidden&&!sheetRows.hidden&&!sheet.style.left&&sheet.offsetLeft>w/2)
       rails.right=Math.max(rails.right,w-sheet.offsetLeft)
     furniture.closeup(w,h,travel,s)

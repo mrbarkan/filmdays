@@ -1,8 +1,7 @@
-import { translate } from './language'
 import * as T from 'three'
 import type { Preferences } from './saves'
 import { add,box,disk,group,label,material,panel,rim,type Parent } from './geometry'
-import { off,parts,tools,type CameraState,type Slot,type Tool } from './simulation'
+import { tools,type CameraState,type Slot,type Tool } from './simulation'
 import { screwTravel } from './handling'
 import { seeded } from './surface'
 
@@ -97,12 +96,6 @@ function tool(parent:Parent,id:Tool){
   return p
 }
 
-const wells=[
-  ['leather','SKIN',-47,116,135],['board','COVER',47,116,135],
-  ['left','SET A',-47,0,87],['right','SET B',47,0,87],
-  ['lens','LENS',-47,-111,125],['detent','DETENT',47,-111,125],
-] as const
-
 export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record<string,Parent>,refresh:()=>void,preferences:Preferences,save:()=>void){
   const scene=new T.Scene()
   scene.environment=env
@@ -115,19 +108,17 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
   fill.position.set(4,-1,3)
   scene.add(key,fill)
   const enamel=material(0x464d51,.57,.46),felt=material(0x22272b,.04,.88)
-  const rack=group(scene),tray=group(scene)
+  const rack=group(scene)
   const stage=document.getElementById('stage')!
   const toggle=document.getElementById('equipment')!
   const canvas=document.getElementById('furniture') as HTMLCanvasElement
   const ctx=canvas.getContext('2d')!
   const targets=document.getElementById('equipmentTargets')!
-  const traySlots=document.getElementById('traySlots')!
   let signature=''
   toggle.onclick=()=>{preferences.equipment=!preferences.equipment;save();refresh()}
   function target(name:string,action:string,title:string,x:number,y:number,w:number,h:number){
     const b=document.createElement('button')
     b.id='physical-'+name
-    b.dataset.organizer=action.startsWith('tray-')?'tray':'rack'
     b.title=title
     b.setAttribute('aria-label',title)
     b.onclick=()=>document.getElementById(action)!.click()
@@ -150,7 +141,6 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
     box(p,felt,w-5,h-5,2,0,-1,2.4,1)
   }
   shell(rack,170,420)
-  shell(tray,204,395)
   const equipment=(Object.keys(tools) as Tool[]).map((id,i)=>{
     const y=(3-i)*56
     const row=group(rack,0,y)
@@ -160,33 +150,9 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
     label(row,panel(64,80,String(i+1),52,'#dadeda','transparent'),12,15,-67,14,5)
     return {id,holder,...target(id,'choose-'+id,tools[id]+' ('+(i+1)+')',0,y,152,51)}
   })
-  const compartments=wells.map(([id,title,x,y,h])=>{
-    const well=group(tray,x,y)
-    recess(well,90,h)
-    const plate=label(well,panel(240,60,title,40,'#bcc5c7','transparent'),58,14,0,-h/2+12,5)
-    const holder=group(well,0,8,8)
-    const obj=source[id]!.clone()
-    obj.position.setScalar(0)
-    obj.rotation.set(0,0,0)
-    obj.traverse(n=>{n.castShadow=n.receiveShadow=false})
-    if(id==='left'||id==='right')obj.children.forEach((part,i)=>{
-      part.position.set(i?.25:-.25,0,0)
-      part.rotation.set(-.91,.18,i?.45:-.39)
-    })
-    const bounds=new T.Box3().setFromObject(obj)
-    const size=bounds.getSize(new T.Vector3())
-    obj.position.sub(bounds.getCenter(new T.Vector3()))
-    holder.add(obj)
-    holder.scale.setScalar(Math.min(72/size.x,(h-34)/size.y))
-    holder.position.z+=size.z*holder.scale.x/2
-    holder.rotation.x=-.13
-    holder.rotation.z=id==='detent'?.41:-.04
-    return {id,holder,plate,title,...target(id,'tray-'+id,parts[id]+' in tray',x,y,90,h)}
-  })
   // Keep static hardware on its own transparent mat layer. It uses the same
   // renderer and light probe, without redrawing hundreds of parts on orbit.
-  let lastLocale=''
-  function draw(s:CameraState,w:number,h:number,travel:Record<Slot,number>,detail:boolean,preview=false){
+  function draw(s:CameraState,w:number,h:number,detail:boolean,preview=false){
     const {equipment:enabled,light,angle,warmth}=preferences
     const azimuth=angle*Math.PI/360
     key.position.set(1010*Math.sin(azimuth),530,1010*Math.cos(azimuth))
@@ -197,38 +163,22 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
     threadKey.intensity=key.intensity
     const k=preview?Math.min(1.25,(h-100)/420,w/950):Math.min(1.4,(h-130)/420,(w-530)/440)
     const rackScale=Math.max(.5,k*.6)
-    const trayScale=Math.min(k,(h-166)/395)
     const bench=s.station==='repair'&&!detail&&k>=.61
     const showRack=enabled&&(preview||bench)
-    const showTray=!preview&&bench&&!traySlots.hidden
     toggle.hidden=preview||!bench
     if(toggle.getAttribute('aria-pressed')!==String(enabled)){
       toggle.setAttribute('aria-pressed',String(enabled))
       toggle.textContent=enabled?'Hide tools':'Show tools'
     }
-    targets.hidden=preview||!bench||(!showRack&&!showTray)
-    canvas.hidden=(!showRack&&!showTray)||k<=0
+    targets.hidden=preview||!showRack
+    canvas.hidden=!showRack||k<=0
     if(canvas.hidden)return {left:0,right:0}
-    const left=(preview?14:78)+85*rackScale,right=w-17-102*trayScale
-    const bounds={left:showRack?left+85*rackScale:0,right:showTray?w-right+102*trayScale:0}
-    const visible=showTray?compartments.filter(({id})=>travel[id]===1&&off(s,id)):[]
-    if(lastLocale!==preferences.language){
-      lastLocale=preferences.language
-      for(const {plate,title} of compartments){
-        const old=plate.material as T.MeshBasicMaterial
-        const local=translate(title).toLocaleUpperCase(lastLocale)
-        plate.material=panel(240,60,local,Math.min(40,Math.floor(320/local.length)),'#bcc5c7','transparent')
-        old.map?.dispose()
-        old.dispose()
-      }
-    }
-    const hash=[lastLocale,preview,w,h,light,angle,warmth,renderer.domElement.width,renderer.domElement.height,
-      showRack,showTray,showRack?s.tool:'',s.complete,
-      ...(showTray?[s.extra?.mismatch,...visible.map(v=>v.id),...s.renewed,s.cleaned.length]:[])].join('/')
+    const left=(preview?14:78)+85*rackScale
+    const bounds={left:left+85*rackScale,right:0}
+    const hash=[preview,w,h,light,angle,warmth,renderer.domElement.width,renderer.domElement.height,s.tool,s.complete].join('/')
     if(hash===signature)return bounds
     signature=hash
     for(const {id,holder,b,place} of equipment){
-      b.hidden=!showRack
       place(left,h/2,rackScale)
       const picked=s.tool===id
       b.setAttribute('aria-pressed',String(picked))
@@ -236,26 +186,8 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
       holder.rotation.z=picked?.072:0
       holder.position.z=picked?22:15
     }
-    for(const entry of compartments){
-      const {holder,b,place}=entry
-      b.hidden=!showTray
-      place(right,h/2+14,trayScale)
-      b.disabled=!(holder.visible=visible.includes(entry))
-      holder.traverse(n=>{
-        if(n.userData.debris)n.visible=n.userData.mismatch?!!s.extra?.mismatch:!s.renewed.includes('leather')
-        if(n.userData.piece?.name==='Detent spring'){
-          const fresh=s.renewed.includes('detent')
-          n.rotation.z=fresh?0:-.8
-          n.scale.x=fresh?1:.53
-        }
-      })
-    }
     rack.position.x=left-w/2
-    tray.position.set(right-w/2,-14,0)
-    rack.visible=showRack
-    tray.visible=showTray
     rack.scale.setScalar(rackScale)
-    tray.scale.setScalar(trayScale)
     Object.assign(front,{left:-w/2,right:w/2,top:h/2,bottom:-h/2})
     front.updateProjectionMatrix()
     renderer.render(scene,front)
@@ -275,7 +207,7 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
   Object.assign(key.shadow.camera,{left:-1050,right:1050,top:660,bottom:-660,near:10,far:2300})
   key.shadow.normalBias=.6
   key.shadow.bias=-.0002
-  for(const p of [rack,tray])p.traverse(n=>{
+  rack.traverse(n=>{
     if(n instanceof T.Mesh&&!n.material.transparent)n.castShadow=n.receiveShadow=true
   })
   const threadCam=new T.OrthographicCamera(-.49,.49,.49,-.49,.1,6)
@@ -315,7 +247,17 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
     renderer.setViewport(0,0,w,h)
   }
   function specimen(id:Slot,s:CameraState){
-    const object=compartments.find(v=>v.id===id)!.holder.children[0]!.clone()
+    // Only Examine needs a detached model. Start from the camera assembly
+    // and discard its current removal transform before centering the part.
+    const object=source[id]!.clone()
+    object.position.setScalar(0)
+    object.scale.setScalar(1)
+    object.rotation.set(0,0,0)
+    if(id==='left'||id==='right')object.children.forEach((part,i)=>{
+      part.scale.setScalar(1)
+      part.position.set(i?.25:-.25,0,0)
+      part.rotation.set(-.91,.18,i?.45:-.39)
+    })
     object.visible=true
     object.traverse(n=>{
       if(n.userData.debris)n.visible=n.userData.mismatch?!!s.extra?.mismatch:!s.renewed.includes('leather')
@@ -325,7 +267,9 @@ export function workstation(renderer:T.WebGLRenderer,env:T.Texture,source:Record
         n.scale.x=fresh?1:.53
       }
     })
-    const size=new T.Box3().setFromObject(object).getSize(new T.Vector3())
+    const bounds=new T.Box3().setFromObject(object)
+    object.position.sub(bounds.getCenter(new T.Vector3()))
+    const size=bounds.getSize(new T.Vector3())
     const group=new T.Group()
     group.add(object)
     group.scale.setScalar(12/Math.max(size.x,size.y,size.z))

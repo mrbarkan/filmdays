@@ -1,6 +1,6 @@
 # Film Days: Workshop
 
-**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.7.1 · #010. Anyone with the link can play without an account.
+**[Play Film Days Workshop online](https://film-days-workshop.giftedjellyfish4.chatgpt.site)** · Desktop beta · v0.7.2 · #011. Anyone with the link can play without an account.
 
 [Open the 3D Minolta Autocord repair bench](http://localhost:5173/autocord/) or [play the original Workshop puzzle](http://localhost:5173/). See **Play locally on this Mac** below to start the server.
 
@@ -110,7 +110,7 @@ Rosa brought in her father’s camera. The selector has stopped clicking, the sl
 
 ### Try the camera first
 
-Start anywhere in **Repair**. The buttons in **Camera controls** work with the camera on the mat or picked up. You can also click the modeled controls. Apprentice and practice **Assist** suggest a route. You can change modes without losing work.
+Start anywhere in **Repair**. Click **Camera controls** to collapse or expand the panel. The shutter and lock status stay visible while you operate the camera directly. Choosing a worksheet check that needs a hidden control reopens the panel and focuses that control. Apprentice and practice **Assist** suggest a route. You can change modes without losing work.
 
 - **[Open finder](docs/previews/autocord-upright.png)** unfolds the hood and looks down at a [mirrored test chart](docs/previews/autocord-sharp.png). Move Focus to find the sharpest point. Compare the [distance scale](docs/previews/autocord-trim.png) with the chart’s 10 ft reference before and after alignment. Home shows the camera with the hood open. **Look down** returns to the glass.
 - Try **Press release** while locked. Turn the collar or use **Unlock release**. The side crank or **Cock shutter** winds the empty camera. Cocking and unlocking work in either order. The button runs a dry mechanical cycle. Cock again to repeat. With a practice roll, use Film transport to wind and return the crank. The same release then tests the frame interlock.
@@ -128,7 +128,7 @@ Select a tool and click a part or its label. You can start with cleaning, replac
 
 The [compact tool rack](docs/previews/compact-bench.png) sits on the left. **Hide tools** and **Show tools** control just the rack. You can always use the bottom toolbar or keys **1–7** in Repair. With motion on, Driver shows a [magnified view](docs/previews/autocord-screw.png) of each screw turning.
 
-Click **Parts tray** on the right to open or close the [tray](docs/previews/compact-tray.png). The count stays visible even when the tray is closed. Choose a tool, then click a part icon or its matching well on the mat. The docked worksheet folds to make room. In Macro, high zoom, overhead views and narrow windows, use the icons in the sidebar. Resuming a job keeps the removed parts and starts with the tray closed.
+Click **Parts tray** to open the [illustrated tray](docs/previews/sidebar-tray.png) in the right sidebar. Removed parts appear in color. Choose a tool and click the illustration to use it, including in Macro. **Examine** opens a rotatable 3D view of loose parts. Opening the tray leaves the inspection sheet in place. The part count stays visible when the tray is closed. Resuming a job keeps the removed parts and starts with the tray closed.
 
 Use **Replace** on worn parts in the tray, then use their removal tools to refit them. Check focus and parallax on the optical bench once the drive moves freely and the cover is secure. Complete the six checks, empty the tray and chamber, close the back and run **Final bench test**. In practice, **Service report** shows the return note.
 

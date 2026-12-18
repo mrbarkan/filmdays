@@ -90,9 +90,7 @@ h2{font-size:15px;font-weight:630;letter-spacing:-.01em}
 .slots{background:none;padding:0;gap:5px}
 .slots button{height:55px;border-radius:4px;background:#353a40;box-shadow:none;color:var(--gold)}
 .slots button:disabled{color:#a4aab2;background:#1a1d20;border:1px solid var(--line)}
-.slots button:disabled svg{opacity:.52}
 .slots button.fresh:enabled:after{color:var(--teal)}
-.slots svg{height:19px}
 aside>.feedback{margin:auto 21px 0;background:transparent;padding:14px 0 0;border:none;min-height:76px}
 #status,.feedback p[role=status]{font:600 14px/1.4 'DM Sans Variable',sans-serif;color:#f6f7f9}
 #status.warning,.feedback p.warning[role=status]{color:#ff9985}
@@ -159,7 +157,6 @@ dialog p{color:#cdd2d9}
   .sectionTitle{margin-bottom:10px}
   .heading p{line-height:1.32}
   aside>.feedback{margin:auto 18px 0;min-height:62px;padding:11px 0 0}
-  .slots button{height:50px}
   #lab{grid-template-rows:50px minmax(0,1fr) 68px 27px}
 }
 @media(max-width:1230px){
@@ -226,7 +223,7 @@ dialog p{color:#cdd2d9}
 #service .heading h1{margin:6px 0 0}
 #service #readReport{margin-top:5px}
 #physical{padding:15px 20px}
-#physical .sectionTitle{margin-bottom:10px}
+#cameraControls{margin-top:10px}
 #shutterState,#handDistance{font:500 11px var(--mono);color:var(--gold)}
 .handleRow,.dialRow{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .handleRow button{background:#34393f;border:1px solid #ffffff0d;font-size:12px;min-height:32px;justify-content:flex-start;padding:0 9px;gap:7px}
@@ -244,13 +241,12 @@ dialog p{color:#cdd2d9}
   #service .heading h1{font-size:21px}
   #service #readReport{position:absolute;top:8px;right:16px;font-size:12px}
   #physical,#service>section:not(.feedback),#service>.actions{padding:10px 16px}
-  #service .sectionTitle,#physical .sectionTitle{margin-bottom:7px}
+  #service .sectionTitle{margin-bottom:7px}
+  #cameraControls{margin-top:7px}
   #service #checks{gap:5px}
   #service .feedback{padding-top:8px;margin:auto 16px 0}
   .handleRow button{min-height:29px}
   .dialRow{margin:7px 0}
-  #service .slots button{height:44px}
-  #service .slots svg{height:16px}
 }
 #stage #model{filter:drop-shadow(1px 5px 4px #0a0e1166) drop-shadow(var(--cast-x,12px) 22px 17px #090e115e)}
 #stage[data-surface="black"] #model{filter:none}
@@ -269,7 +265,6 @@ dialog p{color:#cdd2d9}
   #service #readReport{top:12px;right:20px}
   #service #checks{gap:8px}
   .handleRow button{min-height:32px}
-  #service .slots button{height:50px}
 }
 
 #stage #furniture {pointer-events:none;filter:drop-shadow(2px 4px 2px #14151680) drop-shadow(5px 9px 10px #10131840)}
@@ -278,16 +273,31 @@ dialog p{color:#cdd2d9}
 #equipmentTargets button{position:absolute;background:transparent;border-radius:4px;border:2px solid transparent}
 #equipmentTargets button[aria-pressed=true]{border-color:#f49545;background:#fd9b4010}
 #equipmentTargets button:not(:disabled):hover{border-color:#ffba79;background:#ffffff0d}
-#stage:is([data-pointer=pan],[data-pointer=loupe],[data-pointer=orbit],[data-pointer=force]) #equipmentTargets button[data-organizer=tray],#stage[data-temporary] #equipmentTargets button,#equipmentTargets button:disabled{pointer-events:none}
+#stage[data-temporary] #equipmentTargets button,#equipmentTargets button:disabled{pointer-events:none}
 #stage #threadDetail{inset:50% 18px auto auto;transform:translateY(-50%);width:162px;height:162px;pointer-events:none;border:4px solid #272b2f;border-radius:50%;box-shadow:0 0 0 1px #cacfd2,0 5px 24px #10131666}
 
-/* Disclosure stays in the sidebar even when the 3D organizers tuck away. */
+/* Sidebar disclosures keep the live readings in the header while folded. */
 #tray .sectionTitle{gap:10px}
-#tray .sectionTitle:has([aria-expanded=false]){margin-bottom:0}
+#service #tray .sectionTitle:has([aria-expanded=false]){margin-bottom:0}
 #tray h2{flex:1;min-width:0}
-#toggleTray{display:flex;justify-content:flex-start;width:100%;gap:9px;min-height:30px;text-align:left}
-#toggleTray .icon{width:18px;height:18px;flex:none}
-#toggleTray #count{margin-left:auto;white-space:nowrap}
-#toggleTray:hover,#toggleTray[aria-expanded=true],#toggleTray.prompt{color:var(--gold)}
-#toggleTray[aria-expanded=true] .icon:last-child{transform:rotate(180deg)}
+#toggleTray,#toggleControls{display:flex;justify-content:flex-start;width:100%;gap:8px;min-height:26px;text-align:left}
+#toggleTray .icon,#toggleControls .icon{width:17px;height:17px;flex:none}
+#toggleTray #count,#toggleControls #shutterState{margin-left:auto;white-space:nowrap}
+#toggleTray:hover,#toggleTray[aria-expanded=true],#toggleTray.prompt,#toggleControls:hover{color:var(--gold)}
+#toggleTray[aria-expanded=true] .icon:last-child,#toggleControls[aria-expanded=true] .icon{transform:rotate(180deg)}
 #tray #study{margin:0;white-space:nowrap}
+#traySlots{grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;border-radius:6px;padding:4px;background:#42474b;box-shadow:inset 0 1px #62686b,0 1px 3px #121415}
+#traySlots button{min-width:0;height:54px;gap:1px;background:#24272a;border:1px solid #17191b;box-shadow:inset 0 2px 4px #10111399,0 1px #60666a;font-size:11px}
+#traySlots button:disabled{background:#1c1f22;color:#adb2b7}
+#service #traySlots .miniature{width:100%;height:33px;filter:drop-shadow(0 1px 1px #0009)}
+#service #traySlots button:disabled .miniature{opacity:.32;filter:grayscale(1)}
+#traySlots button:enabled:hover,#traySlots button.prompt{background:#483626;box-shadow:inset 0 0 0 2px var(--gold)}
+#traySlots button:focus-visible{outline-offset:-2px}
+#traySlots .mismatch .second{fill:url(#left-brass)}
+#traySlots .fresh .wear,#traySlots button:not(.hazy) .haze{display:none}
+#traySlots button:not(.fresh) .spring{transform:rotate(-26deg);transform-origin:30px 18px}
+@media(max-height:789px){
+  #traySlots button{height:43px}
+  #service #traySlots .miniature{height:25px}
+  #toggleControls{min-height:22px}
+}

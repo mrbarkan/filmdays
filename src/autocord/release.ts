@@ -5,6 +5,9 @@ export const release='v'+version+' · #'+String(playtestBuild).padStart(3,'0')
 
 export const repository='https://github.com/mrbarkan/filmdays'
 export const changelog=[
+  {build:'v0.7.2 · #011',changes:[
+    'Use the illustrated parts tray in the sidebar. Click Camera controls to fold or expand them.',
+  ]},
   {build:'v0.7.1 · #010',changes:[
     'Smaller tool rack. Click Parts tray on the right to show or hide the tray.',
   ]},
